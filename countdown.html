@@ -1,0 +1,39 @@
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>Countdown</title>
+<style>body{background:#0a0a0a;color:white;text-align:center;font-family:sans-serif;padding:20px}input{padding:12px;margin:5px;border-radius:10px;border:none;width:80%;font-size:16px}button{padding:12px 20px;border-radius:10px;border:none;cursor:pointer;font-weight:bold;margin:5px;background:#ffcc00}.box{display:inline-block;background:#1e1e1e;padding:15px;margin:5px;border-radius:15px;min-width:70px}.box b{font-size:30px;display:block}</style></head>
+<body>
+<h1>⏰ Countdown</h1>
+<a href="index.html" style="color:#00ffcc;">⬅ Back</a>
+<br><br>
+<input id="title" placeholder="Event name e.g. My Birthday">
+<br><input id="date" type="date">
+<br><button onclick="saveEvent()">Set Countdown</button>
+<h2 id="eventTitle" style="color:#ffcc00;"></h2>
+<div id="count">
+<div class="box"><b id="d">0</b>Days</div>
+<div class="box"><b id="h">0</b>Hours</div>
+<div class="box"><b id="m">0</b>Minutes</div>
+<div class="box"><b id="s">0</b>Seconds</div>
+</div>
+<p id="msg"></p>
+<script>
+let saved=JSON.parse(localStorage.getItem('countdown')||'null');
+function saveEvent(){
+let t=document.getElementById('title').value;
+let d=document.getElementById('date').value;
+if(!t||!d) return alert('Fill name and date!');
+saved={title:t,date:d}; localStorage.setItem('countdown',JSON.stringify(saved)); update();
+}
+function update(){
+if(!saved) return;
+document.getElementById('eventTitle').textContent='🎉 '+saved.title;
+let diff=new Date(saved.date)-new Date();
+if(diff<0){document.getElementById('msg').textContent='🎉 IT IS TODAY! HAPPY DAY!'; return;}
+document.getElementById('d').textContent=Math.floor(diff/86400000);
+document.getElementById('h').textContent=Math.floor(diff/3600000)%24;
+document.getElementById('m').textContent=Math.floor(diff/60000)%60;
+document.getElementById('s').textContent=Math.floor(diff/1000)%60;
+}
+if(saved){document.getElementById('title').value=saved.title; document.getElementById('date').value=saved.date;}
+update(); setInterval(update,1000);
+</script>
+</body></html>
