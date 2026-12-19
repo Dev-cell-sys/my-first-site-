@@ -1,51 +1,21 @@
-<html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>Quiz App</title>
-<style>body{background:#0a0a0a;color:white;text-align:center;font-family:sans-serif;padding:20px}.card{background:#1e1e1e;padding:20px;border-radius:20px;margin:10px}button{padding:12px 20px;border-radius:10px;border:none;cursor:pointer;font-weight:bold;margin:5px;width:80%;font-size:16px;background:#333;color:white}.correct{background:#00cc66!important}.wrong{background:#ff4444!important}</style></head>
-<body>
-<h1>🧠 Quiz App</h1>
-<a href="index.html" style="color:#00ffcc;">⬅ Back</a>
-<div class="card">
-<h2 id="q">Loading...</h2>
-<p id="score">Score: 0</p>
-<div id="opts"></div>
-<p id="msg"></p>
-<button id="nextBtn" onclick="nextQ()" style="background:#ffcc00;display:none;">Next ➡</button>
-<button onclick="restart()" style="background:#00ffcc;">Restart 🔄</button>
-</div>
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quiz App</title><style>body{background:#111;color:#fff;font-family:sans-serif;text-align:center;padding:20px} .box{background:#222;padding:20px;border-radius:15px;max-width:500px;margin:auto} button{display:block;width:100%;margin:8px 0;padding:12px;border:none;border-radius:10px;font-size:16px} .opt{background:#333;color:#fff} .next{background:#00e5a0;font-weight:bold} a{color:#00e5a0}</style></head><body>
+<h1>🧠 Quiz App</h1><a href="index.html">← Back</a><br><br>
+<div class="box"><p id="q">Loading...</p><div id="opts"></div><p id="score">Score: 0</p><p id="msg"></p><button class="next" onclick="nextQ()">Next ➡️</button><button class="next" onclick="restart()">Restart 🔄</button></div>
 <script>
-let qs=[
+const qs=[
 {q:"Wetin be capital of Nigeria?",o:["Lagos","Abuja","Kano","Port Harcourt"],a:1},
 {q:"2 + 2 x 2 = ?",o:["6","8","4","10"],a:0},
-{q:"Who be fastest animal for land?",o:["Lion","Horse","Cheetah","Dog"],a:2},
-{q:"Which color you get if you mix Red + White?",o:["Purple","Pink","Orange","Brown"],a:1},
+{q:"Which planet is called Red Planet?",o:["Venus","Mars","Jupiter","Saturn"],a:1},
+{q:"How many colours dey for rainbow?",o:["5","6","7","8"],a:2},
+{q:"Which animal is fastest?",o:["Cheetah","Lion","Horse","Eagle"],a:0},
 {q:"How many days dey for December?",o:["30","31","29","28"],a:1},
-{q:"Wetin be 10 x 10?",o:["20","100","1000","10"],a:1}
-  {q: "What is the fastest means of getting to Lagos?", o: ["Car", "Bus", "Aeroplane", "Bicycle"], a: 2},
-  {q: "I have a head but no brain, what am I?", o: ["Coin", "Nail", "Pin", "Matchstick"], a: 1},
+{q:"What is the fastest means of getting to Lagos?",o:["Car","Bus","Aeroplane","Bicycle"],a:2},
+{q:"I have a head but no brain, what am I?",o:["Coin","Nail","Pin","Matchstick"],a:1}
 ];
-let idx=0,score=0;
-function showQ(){
-document.getElementById('msg').textContent='';
-document.getElementById('nextBtn').style.display='none';
-document.getElementById('q').textContent=(idx+1)+'. '+qs[idx].q;
-document.getElementById('score').textContent='Score: '+score+' / '+qs.length;
-let h='';
-qs[idx].o.forEach((opt,i)=>{h+='<button onclick="check('+i+',this)">'+opt+'</button><br>';});
-document.getElementById('opts').innerHTML=h;
-}
-function check(i,btn){
-let btns=document.querySelectorAll('#opts button');
-btns.forEach(b=>b.disabled=true);
-if(i===qs[idx].a){btn.classList.add('correct'); score++; document.getElementById('msg').textContent='✅ Correct!';}
-else{btn.classList.add('wrong'); btns[qs[idx].a].classList.add('correct'); document.getElementById('msg').textContent='❌ Wrong! Correct na: '+qs[idx].o[qs[idx].a];}
-document.getElementById('score').textContent='Score: '+score+' / '+qs.length;
-document.getElementById('nextBtn').style.display='inline-block';
-}
-function nextQ(){
-idx++;
-if(idx>=qs.length){document.getElementById('q').textContent='🎉 Finish! Your Score: '+score+' / '+qs.length; document.getElementById('opts').innerHTML=''; document.getElementById('nextBtn').style.display='none'; document.getElementById('msg').textContent=score>=5?'🏆 You be Genius!':score>=3?'👍 Good try!':'😅 Try again!'; return;}
-showQ();
-}
+let idx=0,score=0,answered=false;
+function showQ(){answered=false;document.getElementById('msg').textContent='';let qq=qs[idx];document.getElementById('q').textContent=(idx+1)+'. '+qq.q;let d=document.getElementById('opts');d.innerHTML='';qq.o.forEach((op,i)=>{let b=document.createElement('button');b.className='opt';b.textContent=op;b.onclick=()=>check(i,b);d.appendChild(b)});document.getElementById('score').textContent='Score: '+score+' / '+qs.length;}
+function check(i,b){if(answered)return;answered=true;if(i===qs[idx].a){score++;b.style.background='green';document.getElementById('msg').textContent='Correct! ✅';}else{b.style.background='red';document.getElementById('msg').textContent='Wrong! ❌ Correct na: '+qs[idx].o[qs[idx].a];}document.getElementById('score').textContent='Score: '+score+' / '+qs.length;}
+function nextQ(){idx++;if(idx>=qs.length){document.getElementById('msg').textContent='Finish! Your Score: '+score+' / '+qs.length;document.getElementById('q').textContent='Done! 🎉';document.getElementById('opts').innerHTML='';return;}showQ();}
 function restart(){idx=0;score=0;showQ();}
 showQ();
-</script>
-</body></html>
+</script></body></html>
