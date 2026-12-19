@@ -1,0 +1,33 @@
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>Money Tracker</title>
+<style>body{background:#0a0a0a;color:white;text-align:center;font-family:sans-serif;padding:20px}input,select{padding:12px;margin:5px;border-radius:10px;border:none;width:80%;font-size:16px}button{padding:12px 20px;border-radius:10px;border:none;cursor:pointer;font-weight:bold;margin:5px}.card{background:#1e1e1e;padding:15px;border-radius:15px;margin:10px;text-align:left}</style></head>
+<body>
+<h1>💰 My Money Tracker</h1>
+<a href="index.html" style="color:#00ffcc;">⬅ Back</a>
+<h2>Balance: ₦<span id="bal">0</span></h2>
+<input id="desc" placeholder="Wetin be this? e.g. Transport">
+<input id="amt" type="number" placeholder="Amount ₦">
+<br><select id="type"><option value="in">➕ Income</option><option value="out">➖ Expense</option></select>
+<br><button onclick="addMoney()" style="background:#00ffcc;">Add</button>
+<button onclick="clearAll()" style="background:#ff4444;color:white;">Clear All</button>
+<div id="list"></div>
+<script>
+let data=JSON.parse(localStorage.getItem('money')||'[]');
+function show(){
+let bal=0,html='';
+data.forEach((d,i)=>{bal+=d.type==='in'?d.amt:-d.amt; html+='<div class="card">'+(d.type==='in'?'🟢':'🔴')+' '+d.desc+' - ₦'+d.amt+' <button onclick="del('+i+')">❌</button></div>';});
+document.getElementById('bal').textContent=bal;
+document.getElementById('list').innerHTML=html||'<p>No record yet. Add one!</p>';
+}
+function addMoney(){
+let desc=document.getElementById('desc').value;
+let amt=parseInt(document.getElementById('amt').value);
+let type=document.getElementById('type').value;
+if(!desc||!amt) return alert('Fill desc and amount!');
+data.unshift({desc,amt,type}); localStorage.setItem('money',JSON.stringify(data));
+document.getElementById('desc').value=''; document.getElementById('amt').value=''; show();
+}
+function del(i){data.splice(i,1); localStorage.setItem('money',JSON.stringify(data)); show();}
+function clearAll(){if(confirm('Clear all?')){data=[]; localStorage.removeItem('money'); show();}}
+show();
+</script>
+</body></html>
