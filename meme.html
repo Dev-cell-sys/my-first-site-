@@ -4,45 +4,35 @@
 <h1>📸 Meme Generator</h1>
 <a href="index.html" style="color:#00ffcc;">⬅ Back</a>
 <br><br>
-<input id="top" placeholder="Top Text e.g. ME WHEN NEPA TAKES LIGHT">
-<input id="bottom" placeholder="Bottom Text e.g. MY PHONE IS 1%">
-<br>
-<select id="bg">
-<option value="#ffcc00">🟡 Yellow Background</option>
-<option value="#00ffcc">🟢 Green Background</option>
-<option value="#ff66cc">🩷 Pink Background</option>
-<option value="#333333">⬛ Black Background</option>
-<option value="#0066ff">🟦 Blue Background</option>
-</select>
-<br><select id="emoji">
-<option value="😂">😂 Laughing</option>
-<option value="😭">😭 Crying</option>
-<option value="😡">😡 Angry</option>
-<option value="🤔">🤔 Thinking</option>
-<option value="🔥">🔥 Fire</option>
-<option value="💀">💀 Skull</option>
-</select>
-<br><button onclick="makeMeme()" style="background:#ffcc00;">Generate Meme 🔥</button>
-<button onclick="downloadMeme()" style="background:#00ffcc;">Download 📥</button>
+<input id="top" placeholder="Top Text">
+<input id="bottom" placeholder="Bottom Text">
+<br><select id="bg"><option value="#ffcc00">Yellow</option><option value="#00ffcc">Green</option><option value="#ff66cc">Pink</option><option value="#333333">Black</option></select>
+<br><select id="emoji"><option value="😂">😂</option><option value="😭">😭</option><option value="🔥">🔥</option><option value="💀">💀</option></select>
+<br><button onclick="makeMeme()" style="background:#ffcc00;">Generate</button>
+<br><button onclick="copyMeme()" style="background:#00ffcc;font-size:18px;padding:15px 30px;">📋 COPY MEME</button>
+<button onclick="downloadMeme()" style="background:white;">Download</button>
+<br><p id="msg" style="color:#00ffcc;"></p>
 <br><canvas id="c" width="500" height="500"></canvas>
-<p>Download am, share for WhatsApp Status!</p>
 <script>
 function makeMeme(){
 let cv=document.getElementById('c'), ctx=cv.getContext('2d');
 ctx.fillStyle=document.getElementById('bg').value; ctx.fillRect(0,0,500,500);
-ctx.fillStyle='white'; ctx.font='bold 32px Arial'; ctx.textAlign='center';
-ctx.strokeStyle='black'; ctx.lineWidth=5;
+ctx.fillStyle='white'; ctx.font='bold 30px Arial'; ctx.textAlign='center'; ctx.strokeStyle='black'; ctx.lineWidth=5;
 let top=document.getElementById('top').value.toUpperCase()||'TOP TEXT';
 let bottom=document.getElementById('bottom').value.toUpperCase()||'BOTTOM TEXT';
 ctx.strokeText(top,250,60); ctx.fillText(top,250,60);
 ctx.font='100px Arial'; ctx.fillText(document.getElementById('emoji').value,250,280);
-ctx.font='bold 32px Arial';
-ctx.strokeText(bottom,250,460); ctx.fillText(bottom,250,460);
+ctx.font='bold 30px Arial'; ctx.strokeText(bottom,250,460); ctx.fillText(bottom,250,460);
 }
-function downloadMeme(){
+async function copyMeme(){
 makeMeme();
-let a=document.createElement('a'); a.download='my-meme.png'; a.href=document.getElementById('c').toDataURL(); a.click();
+let cv=document.getElementById('c');
+cv.toBlob(async (blob)=>{
+await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);
+document.getElementById('msg').textContent='COPIED! Go WhatsApp paste am!';
+});
 }
+function downloadMeme(){makeMeme();let a=document.createElement('a');a.download='my-meme.png';a.href=document.getElementById('c').toDataURL();a.click();}
 makeMeme();
 </script>
 </body></html>
