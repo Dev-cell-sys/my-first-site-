@@ -3,15 +3,15 @@
 <body>
 <h1>🎮 Rock Paper Scissors</h1>
 <a href="index.html" style="color:#00ffcc;">⬅ Back to Main Site</a>
-<p id="result" style="font-size:22px;">Pick one!</p>
+<p id="result" style="font-size:22px;">Pick one! <br><button onclick="hard=!hard;document.getElementById('mode').textContent=hard?'HARD 😈':'EASY 😊'" style="font-size:16px;padding:8px;">Toggle Mode</button> <span id="mode">EASY 😊</span></p>
 <button onclick="play('✊')">✊</button>
 <button onclick="play('✋')">✋</button>
 <button onclick="play('✌️')">✌️</button>
 <p>Wins: <b id="w">0</b> | Losses: <b id="l">0</b></p>
 <script>
-let w=0,l=0;
+let w=0,l=0,hard=false;let last="";
 function play(p){
-let c=["✊","✋","✌️"][Math.floor(Math.random()*3)];
+let c; if(hard && last && Math.random()<0.7){ c = last==="✊"?"✋":last==="✋"?"✌️":"✊"; } else { c=["✊","✋","✌️"][Math.floor(Math.random()*3)]; } last=p;
 let r="";
 if(p===c) r="Draw! 🤝";
 else if((p==="✊"&&c==="✌️")||(p==="✋"&&c==="✊")||(p==="✌️"&&c==="✋")){r="You Win! 🎉";w++;}
