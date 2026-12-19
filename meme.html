@@ -1,0 +1,48 @@
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>Meme Generator</title>
+<style>body{background:#0a0a0a;color:white;text-align:center;font-family:sans-serif;padding:20px}input,select{padding:12px;margin:5px;border-radius:10px;border:none;width:80%;font-size:16px}button{padding:12px 20px;border-radius:10px;border:none;cursor:pointer;font-weight:bold;margin:5px}canvas{max-width:100%;border-radius:15px;margin:10px}</style></head>
+<body>
+<h1>📸 Meme Generator</h1>
+<a href="index.html" style="color:#00ffcc;">⬅ Back</a>
+<br><br>
+<input id="top" placeholder="Top Text e.g. ME WHEN NEPA TAKES LIGHT">
+<input id="bottom" placeholder="Bottom Text e.g. MY PHONE IS 1%">
+<br>
+<select id="bg">
+<option value="#ffcc00">🟡 Yellow Background</option>
+<option value="#00ffcc">🟢 Green Background</option>
+<option value="#ff66cc">🩷 Pink Background</option>
+<option value="#333333">⬛ Black Background</option>
+<option value="#0066ff">🟦 Blue Background</option>
+</select>
+<br><select id="emoji">
+<option value="😂">😂 Laughing</option>
+<option value="😭">😭 Crying</option>
+<option value="😡">😡 Angry</option>
+<option value="🤔">🤔 Thinking</option>
+<option value="🔥">🔥 Fire</option>
+<option value="💀">💀 Skull</option>
+</select>
+<br><button onclick="makeMeme()" style="background:#ffcc00;">Generate Meme 🔥</button>
+<button onclick="downloadMeme()" style="background:#00ffcc;">Download 📥</button>
+<br><canvas id="c" width="500" height="500"></canvas>
+<p>Download am, share for WhatsApp Status!</p>
+<script>
+function makeMeme(){
+let cv=document.getElementById('c'), ctx=cv.getContext('2d');
+ctx.fillStyle=document.getElementById('bg').value; ctx.fillRect(0,0,500,500);
+ctx.fillStyle='white'; ctx.font='bold 32px Arial'; ctx.textAlign='center';
+ctx.strokeStyle='black'; ctx.lineWidth=5;
+let top=document.getElementById('top').value.toUpperCase()||'TOP TEXT';
+let bottom=document.getElementById('bottom').value.toUpperCase()||'BOTTOM TEXT';
+ctx.strokeText(top,250,60); ctx.fillText(top,250,60);
+ctx.font='100px Arial'; ctx.fillText(document.getElementById('emoji').value,250,280);
+ctx.font='bold 32px Arial';
+ctx.strokeText(bottom,250,460); ctx.fillText(bottom,250,460);
+}
+function downloadMeme(){
+makeMeme();
+let a=document.createElement('a'); a.download='my-meme.png'; a.href=document.getElementById('c').toDataURL(); a.click();
+}
+makeMeme();
+</script>
+</body></html>
