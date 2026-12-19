@@ -1,0 +1,24 @@
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>Game</title>
+<style>body{background:#0a0a0a;color:white;text-align:center;font-family:sans-serif;padding:20px}button{font-size:40px;padding:15px;margin:10px;border-radius:15px;border:none;cursor:pointer}</style></head>
+<body>
+<h1>🎮 Rock Paper Scissors</h1>
+<a href="index.html" style="color:#00ffcc;">⬅ Back to Main Site</a>
+<p id="result" style="font-size:22px;">Pick one!</p>
+<button onclick="play('✊')">✊</button>
+<button onclick="play('✋')">✋</button>
+<button onclick="play('✌️')">✌️</button>
+<p>Wins: <b id="w">0</b> | Losses: <b id="l">0</b></p>
+<script>
+let w=0,l=0;
+function play(p){
+let c=["✊","✋","✌️"][Math.floor(Math.random()*3)];
+let r="";
+if(p===c) r="Draw! 🤝";
+else if((p==="✊"&&c==="✌️")||(p==="✋"&&c==="✊")||(p==="✌️"&&c==="✋")){r="You Win! 🎉";w++;}
+else{r="You Lose! 😅";l++;}
+document.getElementById("result").textContent="You: "+p+" Computer: "+c+" - "+r;
+document.getElementById("w").textContent=w;
+document.getElementById("l").textContent=l;
+}
+</script>
+</body></html>
