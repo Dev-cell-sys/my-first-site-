@@ -1,7 +1,12 @@
-<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tic Tac Toe</title><style>body{background:#111;color:#fff;font-family:sans-serif;text-align:center;padding:20px}.box{background:#222;padding:20px;border-radius:15px;max-width:350px;margin:auto}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}.cell{background:#333;color:#fff;font-size:40px;height:90px;border:none;border-radius:12px}button{padding:12px;border:none;border-radius:10px;font-size:16px;margin:5px}.play{background:#00e5a0;font-weight:bold;width:100%}a{color:#00e5a0}</style></head><body>
-<h1>❌ Tic Tac Toe ⭕</h1><a href="index.html">← Back</a><br><br>
-<div class="box"><p id="msg">You be X! Your turn!</p><div class="grid" id="grid"></div><p id="score">You: 0 | Computer: 0 | Draw: 0</p><button class="play" onclick="restart()">Restart 🔄</button></div>
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tic Tac Toe</title><style>body{background:#111;color:#fff;font-family:sans-serif;text-align:center;padding:20px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:auto}.cell{background:#333;color:#fff;font-size:40px;height:90px;border:none;border-radius:12px}button{padding:12px;border:none;border-radius:10px}a{color:#00e5a0}</style></head><body>
+<h1>Tic Tac Toe</h1><a href="index.html">Back</a><p id="msg">You be X!</p><div class="grid" id="grid"></div><p id="score">You: 0 | Comp: 0</p><button onclick="restart()">Restart</button>
 <script>
-let board=["","","","","","","","",""],over=false,scores={you:0,comp:0,draw:0};
-let grid=document.getElementById('grid');
-function draw(){grid.innerHTML='';board.forEach((v,i)=>{let
+let b=["","","","","","","","",""],over=false,you=0,comp=0;
+function draw(){let g=document.getElementById('grid');g.innerHTML='';b.forEach((v,i)=>{let x=document.createElement('button');x.className='cell';x.textContent=v;x.onclick=()=>play(i);g.appendChild(x)});}
+function win(p){let w=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];return w.some(c=>c.every(i=>b[i]===p));}
+function play(i){if(b[i]||over)return;b[i]='X';draw();if(win('X')){document.getElementById('msg').textContent='You Win!';you++;upd();over=true;return;}if(b.every(c=>c)){document.getElementById('msg').textContent='Draw!';over=true;return;}setTimeout(cp,400);}
+function cp(){let e=b.map((v,i)=>v===""?i:null).filter(v=>v!==null);let i=e[Math.floor(Math.random()*e.length)];b[i]='O';draw();if(win('O')){document.getElementById('msg').textContent='Computer Win!';comp++;upd();over=true;return;}if(b.every(c=>c)){document.getElementById('msg').textContent='Draw!';over=true;return;}}
+function upd(){document.getElementById('score').textContent='You: '+you+' | Comp: '+comp;}
+function restart(){b=["","","","","","","","",""];over=false;document.getElementById('msg').textContent='You be X!';draw();}
+draw();
+</script></body></html>
