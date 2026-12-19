@@ -1,0 +1,34 @@
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>To-Do</title>
+<style>body{background:#0a0a0a;color:white;text-align:center;font-family:sans-serif;padding:20px}input{padding:12px;margin:5px;border-radius:10px;border:none;width:70%;font-size:16px}button{padding:12px 15px;border-radius:10px;border:none;cursor:pointer;font-weight:bold}.task{background:#1e1e1e;padding:15px;border-radius:15px;margin:10px;text-align:left;display:flex;justify-content:space-between;align-items:center}.done{opacity:0.5;text-decoration:line-through}</style></head>
+<body>
+<h1>📝 My To-Do</h1>
+<a href="index.html" style="color:#00ffcc;">⬅ Back</a>
+<br><br>
+<input id="taskInput" placeholder="Wetin you wan do today?">
+<button onclick="addTask()" style="background:#00ffcc;">Add +</button>
+<br><p id="progress"></p>
+<div id="list"></div>
+<button onclick="clearDone()" style="background:#ff4444;color:white;margin-top:10px;">Clear Done</button>
+<script>
+let tasks=JSON.parse(localStorage.getItem('todos')||'[]');
+function show(){
+let html='';
+tasks.forEach((t,i)=>{
+html+='<div class="task '+(t.done?'done':'')+'"><span onclick="toggle('+i+')" style="cursor:pointer;">'+(t.done?'✅ ':'⬜ ')+t.text+'</span><button onclick="del('+i+')" style="background:#ff4444;color:white;">❌</button></div>';
+});
+document.getElementById('list').innerHTML=html||'<p>No task yet. Add one!</p>';
+let done=tasks.filter(t=>t.done).length;
+document.getElementById('progress').textContent=tasks.length?done+' / '+tasks.length+' done 🎉':'';
+}
+function addTask(){
+let v=document.getElementById('taskInput').value.trim();
+if(!v) return alert('Type task first!');
+tasks.unshift({text:v,done:false}); localStorage.setItem('todos',JSON.stringify(tasks));
+document.getElementById('taskInput').value=''; show();
+}
+function toggle(i){tasks[i].done=!tasks[i].done; localStorage.setItem('todos',JSON.stringify(tasks)); show();}
+function del(i){tasks.splice(i,1); localStorage.setItem('todos',JSON.stringify(tasks)); show();}
+function clearDone(){tasks=tasks.filter(t=>!t.done); localStorage.setItem('todos',JSON.stringify(tasks)); show();}
+show();
+</script>
+</body></html>
