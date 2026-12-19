@@ -41,7 +41,7 @@ function secret(){let p=prompt("Enter password:");if(p=="dev"){alert("Dev na nex
 function updateClock(){document.getElementById("clock").textContent=new Date().toLocaleTimeString()}setInterval(updateClock,1000)
 function toggleDark(){document.body.classList.toggle("dark-mode");let d=document.body.classList.contains("dark-mode");localStorage.setItem("darkMode",d);document.getElementById("darkBtn").textContent=d?"🌙 Dark Mode":"☀️ Light Mode";} if(localStorage.getItem("darkMode")==="true"){document.body.classList.add("dark-mode");} fetch("https://abacus.jasoncameron.dev/hit/dev-cell-sys/my-first-site").then(r=>r.json()).then(d=>{document.getElementById("visitors").textContent=d.value;}).catch(()=>{document.getElementById("visitors").textContent="100+";}); function shareSite(){let url=window.location.href;let text="Check out my website by Dev-cell-sys! 🔥";if(navigator.share){navigator.share({title:"Dev Site",text:text,url:url});}else{ navigator.clipboard.writeText(url); alert("Link copied! Paste am for WhatsApp Status! 📋");}} </script>
 <h2>🏆 Quiz Leaderboard</h2>
-<p>👑 1. You - 6/6</p>
+<p>👑 1. You - 8/8</p>
 <p>🔥 2. Alameen - 4/6</p>
 <p>🔥 3. Yusuf Abubakar - 4/6</p>
 <p>💪 4. Dan Gwallaga - 3/6</p>
