@@ -1,0 +1,5 @@
+t=open('index.html').read()
+t=t.replace('Dev Calculator','Password Generator</h2><p id="pass">Press Generate!</p><button class="btn" onclick="genPass()">Generate Password</button></div><div class="card"><h2>Dev Calculator')
+t=t.replace('function flip','function genPass(){let c="ABCDEFGH123456789";let p="";for(let k=0;k<12;k++){p+=c[Math.floor(Math.random()*c.length)]}document.getElementById("pass").textContent=p} function flip')
+open('index.html','w').write(t)
+print("DONE")
