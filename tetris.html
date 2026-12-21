@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><body style="background:#111;color:#fff;text-align:center;font-family:sans-serif"><h1>Tetris Mini</h1><a href="index.html" style="color:#00e5a0">Back</a><p id="s">Score: 0</p><canvas id="c" width="200" height="400" style="background:#222"></canvas><br><button onclick="mv(-1)">⬅️</button><button onclick="rot()">🔄</button><button onclick="mv(1)">➡️</button><button onclick="drop()">⬇️</button><br><br><button onclick="location.reload()">Restart</button><script>
+let cv=document.getElementById("c"),x=cv.getContext("2d"),W=10,H=20,S=20,bd=Array.from({length:H},()=>Array(W).fill(0)),sc=0,over=false;
+let pieces=[[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[0,0,1],[1,1,1]],[[1,0,0],[1,1,1]],[[0,1,1],[1,1,0]],[[1,1,0],[0,1,1]]];
+let colors=["#0ff","#ff0","#f0f","#f90","#09f","#0f0","#f00"];
+let pi=Math.floor(Math.random()*7),cur=pieces[pi],col=colors[pi],px=3,py=0;
+function collide(p,ox,oy){for(let r=0;r<p.length;r++)for(let c=0;c<p[r].length;c++)if(p[r][c]){let nx=ox+c,ny=oy+r;if(nx<0||nx>=W||ny>=H||(ny>=0&&bd[ny][nx]))return true;}return false;}
+function lock(){for(let r=0;r<cur.length;r++)for(let c=0;c<cur[r].length;c++)if(cur[r][c]&&py+r>=0)bd[py+r][px+c]=col;for(let r=H-1;r>=0;r--){if(bd[r].every(v=>v)){bd.splice(r,1);bd.unshift(Array(W).fill(0));sc+=100;}}pi=Math.floor(Math.random()*7);cur=pieces[pi];col=colors[pi];px=3;py=0;if(collide(cur,px,py)){over=true;document.getElementById("s").textContent="Game Over! Score: "+sc;}}
+function mv(d){if(!collide(cur,px+d,py))px+=d;draw();}
+function rot(){let n=cur[0].map((_,i)=>cur.map(row=>row[i]).reverse());if(!collide(n,px,py))cur=n;draw();}
+function drop(){if(!collide(cur,px,py+1))py++;else lock();draw();}
+function draw(){x.fillStyle="#222";x.fillRect(0,0,200,400);for(let r=0;r<H;r++)for(let c=0;c<W;c++)if(bd[r][c]){x.fillStyle=bd[r][c];x.fillRect(c*S,r*S,S-1,S-1);}for(let r=0;r<cur.length;r++)for(let c=0;c<cur[r].length;c++)if(cur[r][c]){x.fillStyle=col;x.fillRect((px+c)*S,(py+r)*S,S-1,S-1);}document.getElementById("s").textContent="Score: "+sc;}
+setInterval(()=>{if(!over)drop();},500);
+document.addEventListener("keydown",e=>{if(e.key=="ArrowLeft")mv(-1);if(e.key=="ArrowRight")mv(1);if(e.key=="ArrowDown")drop();if(e.key=="ArrowUp")rot();});
+draw();
+</script></body></html>
