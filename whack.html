@@ -1,0 +1,5 @@
+<!DOCTYPE html><html><body style="background:#111;color:#fff;text-align:center;font-family:sans-serif"><h1>Whack-A-Mole</h1><a href="index.html" style="color:#00e5a0">Back</a><p id="s">Score: 0 | Time: 30</p><button onclick="start()" style="font-size:20px;padding:10px 20px">Start Game</button><div id="g" style="display:grid;grid-template-columns:repeat(3,100px);gap:10px;justify-content:center;margin-top:20px"></div><script>
+let sc=0,ti=30,iv,mi=-1,g=document.getElementById("g");
+for(let i=0;i<9;i++){let b=document.createElement("button");b.style.cssText="width:100px;height:100px;font-size:40px";b.onclick=()=>{if(i==mi){sc++;document.getElementById("s").textContent="Score: "+sc+" | Time: "+ti;}};g.appendChild(b);}
+function start(){sc=0;ti=30;clearInterval(iv);iv=setInterval(()=>{ti--;let btns=g.children;for(let b of btns)b.textContent="🕳️";mi=Math.floor(Math.random()*9);btns[mi].textContent="🐹";document.getElementById("s").textContent="Score: "+sc+" | Time: "+ti;if(ti<=0){clearInterval(iv);for(let b of btns)b.textContent="🕳️";alert("Game Over! Score: "+sc);}},800);}
+</script></body></html>
