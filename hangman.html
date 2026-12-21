@@ -11,4 +11,15 @@ let word=words[Math.floor(Math.random()*words.length)];
 let guessed=[],lives=6;
 function draw(){
 document.getElementById('word').innerText=word.split('').map(c=>guessed.includes(c)?c:'_').join(' ');
-document.getElementById('lives').innerText='❤️ Lives: '+lives
+document.getElementById('lives').innerText='❤️ Lives: '+lives;
+if(!document.getElementById('word').innerText.includes('_')) document.getElementById('msg').innerText='🎉 YOU WIN! Word na '+word;
+if(lives<=0) document.getElementById('msg').innerText='💀 GAME OVER! Word na '+word;
+}
+let keys=document.getElementById('keys');
+"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split('').forEach(L=>{
+let b=document.createElement('button');b.innerText=L;b.style.cssText='padding:12px 15px;font-size:18px;border-radius:10px;border:none;background:#222;color:#fff';
+b.onclick=()=>{if(guessed.includes(L)||lives<=0)return;guessed.push(L);b.style.background='#555';
+if(!word.includes(L))lives--;draw();};
+keys.appendChild(b);});
+draw();
+</script></body></html>
