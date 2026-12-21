@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><body style="background:#111;color:#fff;text-align:center;font-family:sans-serif"><h1>Snake V2</h1><a href="index.html" style="color:#00e5a0">Back</a><p id="s">Score: 0</p><p>Eat RED only!</p><canvas id="c" width="400" height="400" style="background:#222"></canvas><br><button onclick="d={x:0,y:-1}">⬆️</button><button onclick="d={x:0,y:1}">⬇️</button><button onclick="d={x:-1,y:0}">⬅️</button><button onclick="d={x:1,y:0}">➡️</button><br><br><button onclick="location.reload()">Restart</button><script>
+let cv=document.getElementById("c"),x=cv.getContext("2d"),sn=[{x:10,y:10}],d={x:1,y:0},f={x:15,y:10},sc=0,pa={x:5,y:5},pb={x:15,y:15};
+function loop(){
+let h={x:sn[0].x+d.x,y:sn[0].y+d.y};
+if(h.x==pa.x&&h.y==pa.y)h={x:pb.x,y:pb.y};
+else if(h.x==pb.x&&h.y==pb.y)h={x:pa.x,y:pa.y};
+if(h.x<0||h.y<0||h.x>=20||h.y>=20||sn.some(p=>p.x==h.x&&p.y==h.y)){document.getElementById("s").textContent="Game Over! Score: "+sc;return;}
+sn.unshift(h);
+if(h.x==f.x&&h.y==f.y){sc++;f={x:Math.floor(Math.random()*20),y:Math.floor(Math.random()*20)};}
+else{sn.pop();}
+document.getElementById("s").textContent="Score: "+sc;
+x.fillStyle="#222";x.fillRect(0,0,400,400);
+x.fillStyle="purple";x.fillRect(pa.x*20,pa.y*20,20,20);
+x.fillStyle="cyan";x.fillRect(pb.x*20,pb.y*20,20,20);
+x.fillStyle="red";x.fillRect(f.x*20,f.y*20,20,20);
+x.fillStyle="lime";sn.forEach(p=>x.fillRect(p.x*20,p.y*20,20,20));
+setTimeout(loop,150);
+}
+loop();
+</script></body></html>
