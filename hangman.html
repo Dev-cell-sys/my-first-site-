@@ -1,0 +1,14 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hangman - Dan Gwallaga</title></head><body style="background:#111;color:#fff;text-align:center;font-family:sans-serif;padding:20px">
+<a href="index.html" style="color:#00e5a0">⬅ Back to Game Center</a>
+<h1>🔤 Hangman</h1><p>First Player: <b style="color:#00e5a0">Dan Gwallaga</b></p>
+<h2 id="word" style="letter-spacing:10px;font-size:32px">_ _ _</h2>
+<p id="lives">❤️ Lives: 6</p><p id="msg">Pick a letter!</p>
+<div id="keys" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:400px;margin:0 auto"></div>
+<br><button onclick="location.reload()" style="padding:15px 30px;font-size:18px;border-radius:12px;background:#00e5a0;border:none;font-weight:bold">🔄 New Word</button>
+<script>
+let words=["DAN","GWALLAGA","FOOTBALL","NIGERIA","ABUJA","GAME","CHAMPION","LAGOS","PYTHON","MANGO"];
+let word=words[Math.floor(Math.random()*words.length)];
+let guessed=[],lives=6;
+function draw(){
+document.getElementById('word').innerText=word.split('').map(c=>guessed.includes(c)?c:'_').join(' ');
+document.getElementById('lives').innerText='❤️ Lives: '+lives
