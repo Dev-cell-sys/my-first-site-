@@ -1,44 +1,29 @@
 <!DOCTYPE html><html><head>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dev Bank</title></head>
-<body style="background:#0a2a1a;color:#fff;text-align:center;font-family:sans-serif;padding:20px">
+<body style="background:#1a237e;color:#fff;font-family:sans-serif;padding:15px;text-align:center">
 <h1>🏦 DEV BANK</h1>
-<p style="color:#aaa">Welcome, Dev 👑</p>
-<div style="background:linear-gradient(135deg,#00e5a0,#00bfff);color:#000;padding:25px;border-radius:25px">
-<p>ACCOUNT BALANCE</p>
+<p>Your Money, Safe! 💰</p>
+<div style="background:#fff;color:#333;padding:20px;border-radius:20px;margin:10px auto;max-width:400px">
+<p>Balance:</p>
 <h1 style="font-size:40px;margin:5px">₦<span id="bal">50000</span></h1>
-<p>Acc: 1234567890 • Dev</p>
+<p>Account: Dev - 1234567890</p>
+<div style="display:flex;gap:10px;justify-content:center">
+<button onclick="send()" style="padding:12px 20px;border-radius:10px;border:none;background:#1a237e;color:#fff;font-weight:bold">💸 SEND</button>
+<button onclick="add()" style="padding:12px 20px;border-radius:10px;border:none;background:#2e7d32;color:#fff;font-weight:bold">➕ ADD MONEY</button>
 </div>
-<br>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-<button onclick="send()" style="padding:15px;border-radius:20px;border:none;background:#ffcc00;font-weight:bold;font-size:16px">💸 SEND</button>
-<button onclick="addMoney()" style="padding:15px;border-radius:20px;border:none;background:#fff;font-weight:bold;font-size:16px">➕ ADD MONEY</button>
-<button onclick="airtime()" style="padding:15px;border-radius:20px;border:none;background:#ff6b6b;color:#fff;font-weight:bold;font-size:16px">📱 AIRTIME</button>
-<button onclick="loan()" style="padding:15px;border-radius:20px;border:none;background:#00e5a0;font-weight:bold;font-size:16px">💰 LOAN</button>
-<button onclick="bill()" style="padding:15px;border-radius:20px;border:none;background:#ff9500;font-weight:bold;font-size:16px">💡 PAY BILL</button>
-<button onclick="card()" style="padding:15px;border-radius:20px;border:none;background:#111;color:#fff;border:2px solid #00e5a0;font-weight:bold;font-size:16px">💳 MY CARD</button>
-<button onclick="interest()" style="padding:15px;border-radius:20px;border:none;background:#00bfff;font-weight:bold;font-size:16px">📈 INTEREST</button>
-<button onclick="statement()" style="padding:15px;border-radius:20px;border:none;background:#fff;font-weight:bold;font-size:16px">🧾 STATEMENT</button>
-<button onclick="pin()" style="padding:15px;border-radius:20px;border:none;background:#ff2222;color:#fff;font-weight:bold;font-size:16px">🔒 CHANGE PIN</button>
-<button onclick="save()" style="padding:15px;border-radius:20px;border:none;background:#9b59b6;color:#fff;font-weight:bold;font-size:16px">🐖 SAVE</button>
 </div>
-<br><h3>📜 History</h3>
-<p id="hist" style="text-align:left;background:#222;padding:15px;border-radius:15px">No transactions yet</p>
-<br><a href="index.html" style="color:#fff">⬅️ Back to Games</a> | <a href="shop.html" style="color:#fff">🛒 Shop</a>
+<div style="background:#fff;color:#333;padding:15px;border-radius:15px;text-align:left;max-width:400px;margin:auto">
+<h3>📜 Recent Transactions:</h3>
+<div id="trans">
+<p>✅ + ₦50,000 - Salary</p>
+<p>🛒 - ₦5,000 - Makama Market</p>
+<p>📱 - ₦2,000 - Airtime</p>
+</div>
+</div>
+<br><a href="index.html" style="color:#fff">⬅️ Games</a> | <a href="shop.html" style="color:#fff">🛒 Shop</a>
 <script>
-let bal=50000, hist=[];
-function show(){document.getElementById('bal').textContent=bal.toLocaleString();document.getElementById('hist').innerHTML=hist.length?hist.join('<br>'):'No transactions yet';}
-function send(){let amt=prompt('How much to send?');let who=prompt('To who?');amt=parseInt(amt);if(!amt||amt>bal){alert('Not enough money! 😤');return;}bal-=amt;hist.unshift('💸 Sent ₦'+amt.toLocaleString()+' to '+who);show();alert('Sent ₦'+amt.toLocaleString()+' to '+who+' ✅');}
-function addMoney(){let amt=prompt('How much to add?');amt=parseInt(amt);if(!amt)return;bal+=amt;hist.unshift('➕ Added ₦'+amt.toLocaleString());show();alert('Added ₦'+amt.toLocaleString()+' ✅');}
-function airtime(){let amt=prompt('Airtime amount? (500, 1000, 2000)');amt=parseInt(amt);if(!amt||amt>bal){alert('Not enough!');return;}bal-=amt;hist.unshift('📱 Airtime ₦'+amt.toLocaleString());show();alert('Airtime ₦'+amt.toLocaleString()+' bought ✅');}
-function save(){let amt=prompt('How much to save?');amt=parseInt(amt);if(!amt||amt>bal){alert('Not enough!');return;}bal-=amt;hist.unshift('🐖 Saved ₦'+amt.toLocaleString());show();alert('Saved ₦'+amt.toLocaleString()+' 🐖');}
-
-function loan(){let amt=prompt('How much loan you want? (max ₦100,000)');amt=parseInt(amt);if(!amt||amt>100000){alert('Max loan is ₦100,000 😤');return;}bal+=amt;hist.unshift('💰 Loan taken ₦'+amt.toLocaleString());show();alert('Loan ₦'+amt.toLocaleString()+' approved! ✅ Pay back later o! 😂');}
-function bill(){let type=prompt('Which bill? NEPA, DSTV, Water');let amt=prompt('How much?');amt=parseInt(amt);if(!amt||amt>bal){alert('Not enough money!');return;}bal-=amt;hist.unshift('💡 Paid '+type+' Bill ₦'+amt.toLocaleString());show();alert('Paid '+type+' Bill ₦'+amt.toLocaleString()+' ✅');}
-
-function card(){alert('💳 DEV BANK CARD\n\nNumber: 5399 1234 5678 9010\nName: DEV\nExpiry: 12/30\nCVV: 123\n\nYour card dey active ✅');}
-function interest(){let gain=Math.floor(bal*0.05);bal+=gain;hist.unshift('📈 Interest +₦'+gain.toLocaleString());show();alert('Interest! You gain ₦'+gain.toLocaleString()+' (5%) 📈\nNew Balance: ₦'+bal.toLocaleString());}
-
-function statement(){let s='🧾 DEV BANK STATEMENT\n\nBalance: ₦'+bal.toLocaleString()+'\n\n'+hist.join('\n');alert(s);}
-function pin(){let p=prompt('Enter new 4-digit PIN:');if(!p||p.length!==4){alert('PIN must be 4 digits! 😤');return;}alert('PIN changed to '+p+' ✅\nNo tell anybody your PIN o! 🔒');}
+let bal=50000;
+function send(){let amt=prompt('How much to send?');amt=parseInt(amt);if(amt&&amt<=bal){bal-=amt;document.getElementById('bal').innerText=bal.toLocaleString();document.getElementById('trans').innerHTML='<p>💸 - ₦'+amt.toLocaleString()+' - Sent</p>'+document.getElementById('trans').innerHTML;alert('Sent ₦'+amt.toLocaleString()+'! ✅');}else{alert('Not enough money!');}}
+function add(){let amt=prompt('How much to add?');amt=parseInt(amt);if(amt){bal+=amt;document.getElementById('bal').innerText=bal.toLocaleString();document.getElementById('trans').innerHTML='<p>✅ + ₦'+amt.toLocaleString()+' - Added</p>'+document.getElementById('trans').innerHTML;alert('Added ₦'+amt.toLocaleString()+'! 💰');}}
 </script></body></html>
