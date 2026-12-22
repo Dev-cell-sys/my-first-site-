@@ -1,0 +1,27 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learn Arabic</title></head>
+<body style="background:#e3f2fd;font-family:sans-serif;padding:15px;text-align:center">
+<h1>🎓 LEARN ARABIC</h1>
+<p>Learn Arabic Letters! ✨</p>
+<div id="box" style="background:#fff;padding:25px;border-radius:20px;margin:15px 0;min-height:120px;box-shadow:0 2px 10px #ddd">
+<div style="font-size:80px" id="letter">ا</div>
+<div style="font-size:24px;font-weight:bold" id="name">Alif</div>
+<div id="sound">Sound: Aaa</div>
+</div>
+<button onclick="nextLetter()" style="padding:15px 35px;border-radius:20px;border:none;background:#1976d2;color:#fff;font-weight:bold;font-size:18px">➡️ NEXT LETTER</button>
+<br><br><p>Letter <b id="num">1</b> / 10</p>
+<br>
+<div style="background:#fff;padding:15px;border-radius:15px;text-align:left;max-width:400px;margin:auto">
+<h3>🗣️ Common Words:</h3>
+<p><b>Assalamu Alaikum</b> - Peace be upon you</p>
+<p><b>Shukran</b> - Thank you</p>
+<p><b>Alhamdulillah</b> - Praise be to Allah</p>
+<p><b>Masha Allah</b> - God has willed it</p>
+</div>
+<br><a href="index.html">⬅️ Games</a> | <a href="quran.html">🕌 Quran</a> | <a href="hadith.html">📖 Hadith</a>
+<script>
+let letters=[["ا","Alif","Aaa"],["ب","Ba","Baa"],["ت","Ta","Taa"],["ث","Tha","Thaa"],["ج","Jeem","Jaa"],["ح","Haa","Haa"],["خ","Khaa","Khaa"],["د","Dal","Daa"],["ذ","Thal","Thaa"],["ر","Ra","Raa"]];
+let i=0;
+function nextLetter(){i=(i+1)%letters.length;document.getElementById('letter').innerText=letters[i][0];document.getElementById('name').innerText=letters[i][1];document.getElementById('sound').innerText='Sound: '+letters[i][2];document.getElementById('num').innerText=i+1;}
+</script></body></html>
