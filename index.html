@@ -1,5 +1,5 @@
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dev Game Center</title></head>
-<body style="background:#111;color:#fff;text-align:center;font-family:sans-serif;margin:0;padding:25px 15px">
+<body style="background:#111;color:#fff;text-align:center;font-family:sans-serif;margin:0;padding:25px 15px"><input id="searchBox" placeholder="🔍 Search game..." style="width:90%;padding:15px;border-radius:20px;border:none;font-size:18px;margin:15px 0" oninput="s(this.value)">
 <div style="font-size:50px">🎮</div>
 <h1>Dev<br>Game Center</h1>
 <p style="background:#00e5a0;color:#000;display:inline-block;padding:8px 18px;border-radius:20px;font-weight:bold">👑 First Player: Dan Gwallaga</p>
@@ -36,4 +36,4 @@
 <a href="whack.html" style="background:#222;color:#fff;text-decoration:none;padding:30px 10px;border-radius:25px;font-size:20px;font-weight:bold;border:1px solid #444;display:flex;align-items:center;justify-content:center;min-height:80px">Whack ▶️</a>
 </div>
 <p style="color:#888">Made with ❤️ by Dan Gwallaga</p>
-</body></html>
+<script>function s(q){q=q.toLowerCase();document.querySelectorAll("a").forEach(a=>{if(a.href.includes(".html")){a.style.display=a.textContent.toLowerCase().includes(q)?"":"none"}})}</script></body></html>
