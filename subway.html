@@ -1,0 +1,41 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Subway Surfers Bauchi</title></head>
+<body style="background:#263238;color:#fff;font-family:sans-serif;padding:10px;text-align:center">
+<h1>🚇 SUBWAY SURFERS BAUCHI!</h1>
+<p>🏆 Score: <b id="score">0</b> | 🪙 Coins: <b id="coins">0</b> | ❤️ Lives: <b id="lives">3</b> | 🛹 Board: <b id="board">OFF</b></p>
+<div style="background:#37474f;width:100%;max-width:400px;height:350px;margin:auto;border:3px solid #00e5ff;border-radius:15px;position:relative;overflow:hidden">
+<div style="position:absolute;left:110px;top:0;width:60px;height:350px;background:#546e7a"></div>
+<div style="position:absolute;left:190px;top:0;width:60px;height:350px;background:#546e7a"></div>
+<div style="position:absolute;left:270px;top:0;width:60px;height:350px;background:#78909c"></div>
+<div id="player" style="position:absolute;left:195px;top:280px;font-size:45px;transition:0.15s;z-index:2">🏃</div>
+<div id="train" style="position:absolute;left:115px;top:20px;font-size:45px">🚆</div>
+<div id="coin" style="position:absolute;left:200px;top:100px;font-size:30px">🪙</div>
+<div style="position:absolute;top:5px;left:5px;font-size:25px">👮</div>
+</div>
+<br>
+<div style="display:flex;justify-content:center;gap:10px">
+<button onclick="moveP(-80)" style="padding:14px 20px;border-radius:10px;border:none;background:#00e5ff;font-weight:bold">⬅️</button>
+<button onclick="jump()" style="padding:14px 20px;border-radius:10px;border:none;background:#76ff03;font-weight:bold">⬆️ JUMP</button>
+<button onclick="moveP(80)" style="padding:14px 20px;border-radius:10px;border:none;background:#00e5ff;font-weight:bold">➡️</button>
+</div>
+<br>
+<button onclick="board()" style="padding:12px 20px;border-radius:15px;border:none;background:#ff4081;color:#fff;font-weight:bold">🛹 HOVERBOARD!</button>
+<button onclick="roll()" style="padding:12px 20px;border-radius:15px;border:none;background:#ff9100;color:#fff;font-weight:bold">🧎 ROLL!</button>
+<p id="msg">Run! Police dey chase you! 👮</p>
+<br><a href="index.html" style="color:#fff">⬅️ Games</a> | <a href="temple.html" style="color:#fff">🏃 Temple Run</a>
+<script>
+let px=195,score=0,coins=0,lives=3,tx=115,ty=20,cx=200,cy=100,jumping=false,boardOn=false,rolling=false;
+function moveP(dx){px=Math.max(115,Math.min(275,px+dx));document.getElementById('player').style.left=px+'px';}
+function jump(){if(jumping)return;jumping=true;let p=document.getElementById('player');p.style.top='220px';setTimeout(()=>{p.style.top='280px';jumping=false;},400);}
+function board(){boardOn=true;document.getElementById('board').innerText='ON 🛹';document.getElementById('player').innerText='🛹';document.getElementById('msg').innerText='🛹 Hoverboard ON! You fit crash 1 time!';setTimeout(()=>{boardOn=false;document.getElementById('board').innerText='OFF';document.getElementById('player').innerText='🏃';},5000);}
+function roll(){let p=document.getElementById('player');p.innerText='🧎';rolling=true;setTimeout(()=>{p.innerText=boardOn?'🛹':'🏃';rolling=false;},500);}
+setInterval(()=>{
+ty+=18;if(ty>350){ty=0;tx=[115,195,275][Math.floor(Math.random()*3)];document.getElementById('train').style.left=tx+'px';score+=15;document.getElementById('score').innerText=score;}
+document.getElementById('train').style.top=ty+'px';
+cy+=15;if(cy>350){cy=0;cx=[115,195,275][Math.floor(Math.random()*3)];document.getElementById('coin').style.left=cx+'px';}
+document.getElementById('coin').style.top=cy+'px';
+if(Math.abs(px-tx)<40 && Math.abs(280-ty)<45 && !jumping && !rolling){if(boardOn){boardOn=false;document.getElementById('board').innerText='OFF';document.getElementById('player').innerText='🏃';document.getElementById('msg').innerText='🛹 Board save you! Board don break!';ty=0;}else{lives--;document.getElementById('lives').innerText=lives;document.getElementById('msg').innerText='💥 TRAIN HIT YOU! Lives -1!';ty=0;if(lives<=0){alert('Game Over! Score: '+score+' Coins: '+coins+' 👮 Police catch you!');score=0;coins=0;lives=3;document.getElementById('score').innerText=0;document.getElementById('coins').innerText=0;document.getElementById('lives').innerText=3;}}}
+if(Math.abs(px-cx)<35 && Math.abs(280-cy)<40){coins+=10;score+=10;document.getElementById('coins').innerText=coins;document.getElementById('score').innerText=score;cy=0;document.getElementById('msg').innerText='🪙 +10 Coins!';}
+},100);
+</script></body></html>
