@@ -1,0 +1,26 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Penalty Shootout</title></head>
+<body style="background:linear-gradient(180deg,#0a5c2e,#063d1f);color:#fff;text-align:center;font-family:sans-serif;margin:0;padding:20px">
+<h1>⚽ PENALTY SHOOTOUT</h1>
+<p id="score" style="font-size:22px;font-weight:bold">Score: 0 | Round: 1/5</p>
+<p id="msg" style="font-size:20px;min-height:30px">Pick where to shoot!</p>
+<div style="font-size:80px;margin:10px">🥅<br><span id="keeper">🧤</span></div>
+<div style="display:flex;gap:10px;justify-content:center;margin:20px 0">
+<button onclick="shoot('left')" style="padding:20px;font-size:20px;border-radius:15px;border:none;background:#ffd700;font-weight:bold">⬅️ LEFT</button>
+<button onclick="shoot('center')" style="padding:20px;font-size:20px;border-radius:15px;border:none;background:#fff;font-weight:bold">⬆️ CENTER</button>
+<button onclick="shoot('right')" style="padding:20px;font-size:20px;border-radius:15px;border:none;background:#ffd700;font-weight:bold">RIGHT ➡️</button>
+</div>
+<button onclick="location.reload()" style="padding:12px 25px;border-radius:20px;border:none;background:#00e5a0;font-weight:bold">🔄 PLAY AGAIN</button>
+<br><br><a href="index.html" style="color:#fff">⬅️ Back to Home</a>
+<script>
+let s=0,r=1;
+function shoot(pick){
+let dirs=['left','center','right'];
+let keeper=dirs[Math.floor(Math.random()*3)];
+document.getElementById('keeper').textContent = keeper=='left'?'🧤⬅️':keeper=='right'?'➡️🧤':'🧤';
+if(pick==keeper){document.getElementById('msg').textContent='❌ SAVED! Keeper catch am!';}
+else{s++;document.getElementById('msg').textContent='⚽ GOAL!!! Fine shot!';}
+if(r>=5){setTimeout(()=>{alert('Full Time! You score '+s+'/5 '+(s>=3?'🏆 CHAMPION!':'Try again!'))},300);}
+else{r++;}
+document.getElementById('score').textContent='Score: '+s+' | Round: '+Math.min(r,5)+'/5';
+}
+</script></body></html>
