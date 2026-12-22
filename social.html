@@ -1,0 +1,35 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEV Social</title></head>
+<body style="background:#f0f2f5;color:#333;font-family:sans-serif;padding:10px;max-width:500px;margin:auto">
+<div style="background:#1877f2;color:#fff;padding:15px;border-radius:15px;text-align:center"><h1 style="margin:0">🌍 DEV SOCIAL</h1><p style="margin:0">Bauchi Facebook - By Dev 👑</p></div>
+<br>
+<div style="background:#fff;padding:15px;border-radius:15px">
+<div style="display:flex;gap:10px;align-items:center"><div style="background:#1877f2;color:#fff;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px">D</div><input id="postInput" placeholder="Wetin dey your mind, Dev?" style="flex:1;padding:12px;border-radius:20px;border:1px solid #ddd"></div>
+<button onclick="addPost()" style="width:100%;margin-top:10px;padding:12px;border-radius:10px;border:none;background:#1877f2;color:#fff;font-weight:bold">📝 POST!</button>
+</div>
+<br>
+<div id="feed">
+<div style="background:#fff;padding:15px;border-radius:15px;margin-bottom:10px">
+<div style="display:flex;gap:10px;align-items:center"><div style="background:#ff5722;color:#fff;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center">M</div><b>Musa Bauchi</b><span style="color:#888;font-size:12px"> • 2 mins</span></div>
+<p>Bauchi FC go win today! ⚽ Who dey watch match? 🔥</p>
+<div style="display:flex;gap:10px"><button onclick="like(this)" style="flex:1;padding:8px;border-radius:10px;border:none;background:#f0f2f5">👍 Like <span>12</span></button><button onclick="comment(this)" style="flex:1;padding:8px;border-radius:10px;border:none;background:#f0f2f5">💬 Comment</button><button onclick="share()" style="flex:1;padding:8px;border-radius:10px;border:none;background:#f0f2f5">↗️ Share</button></div>
+</div>
+<div style="background:#fff;padding:15px;border-radius:15px;margin-bottom:10px">
+<div style="display:flex;gap:10px;align-items:center"><div style="background:#e91e63;color:#fff;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center">A</div><b>Aisha</b><span style="color:#888;font-size:12px"> • 10 mins</span></div>
+<p>Best Suya for Bauchi na for Wunti! 🥩 Who agree? 😋</p>
+<div style="display:flex;gap:10px"><button onclick="like(this)" style="flex:1;padding:8px;border-radius:10px;border:none;background:#f0f2f5">👍 Like <span>25</span></button><button onclick="comment(this)" style="flex:1;padding:8px;border-radius:10px;border:none;background:#f0f2f5">💬 Comment</button><button onclick="share()" style="flex:1;padding:8px;border-radius:10px;border:none;background:#f0f2f5">↗️ Share</button></div>
+</div>
+<div style="background:#fff;padding:15px;border-radius:15px;margin-bottom:10px">
+<div style="display:flex;gap:10px;align-items:center"><div style="background:#1877f2;color:#fff;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center">D</div><b>Dev 👑</b><span style="color:#888;font-size:12px"> • 1 hr</span></div>
+<p>I build 55 Apps! 🚀 Who wan learn coding? Comment "ME"! 💻🔥</p>
+<div style="display:flex;gap:10px"><button onclick="like(this)" style="flex:1;padding:8px;border-radius:10px;border:none;background:#f0f2f5">👍 Like <span>100</span></button><button onclick="comment(this)" style="flex:1;padding:8px;border-radius:10px;border:none;background:#f0f2f5">💬 Comment</button><button onclick="share()" style="flex:1;padding:8px;border-radius:10px;border:none;background:#f0f2f5">↗️ Share</button></div>
+</div>
+</div>
+<br><div style="text-align:center"><a href="index.html">⬅️ All Apps</a> | <a href="chatbot.html">🤖 DEV AI</a></div>
+<script>
+function addPost(){let t=document.getElementById('postInput').value.trim();if(!t){alert('Write something first!');return;}let f=document.getElementById('feed');let d=document.createElement('div');d.style.cssText='background:#fff;padding:15px;border-radius:15px;margin-bottom:10px';d.innerHTML='<div style="display:flex;gap:10px;align-items:center"><div style="background:#1877f2;color:#fff;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center">D</div><b>Dev 👑</b><span style="color:#888;font-size:12px"> • Now</span></div><p>'+t+'</p><div style="display:flex;gap:10px"><button onclick="like(this)" style="flex:1;padding:8px;border-radius:10px;border:none;background:#f0f2f5">👍 Like <span>0</span></button><button onclick="comment(this)" style="flex:1;padding:8px;border-radius:10px;border:none;background:#f0f2f5">💬 Comment</button><button onclick="share()" style="flex:1;padding:8px;border-radius:10px;border:none;background:#f0f2f5">↗️ Share</button></div>';f.prepend(d);document.getElementById('postInput').value='';}
+function like(btn){let s=btn.querySelector('span');s.innerText=parseInt(s.innerText)+1;btn.style.background='#1877f2';btn.style.color='#fff';}
+function comment(btn){let c=prompt('Write comment:');if(c)alert('💬 You: '+c);}
+function share(){alert('↗️ Shared! Your friends go see am!');}
+</script></body></html>
