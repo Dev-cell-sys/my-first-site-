@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dev School</title></head>
+<body style="background:#eaf2f8;font-family:sans-serif;padding:15px;text-align:center">
+<h1>📚 DEV SCHOOL</h1>
+<p>Learn + Quiz! Score: <b id="score">0</b> ⭐</p>
+<div style="background:#fff;padding:15px;border-radius:20px;margin:10px 0"><h3>🧮 Maths Quiz</h3><p>What is 7 x 8 ?</p>
+<button onclick="ans(56,1)" style="padding:10px 20px;border-radius:10px;border:none;background:#3498db;color:#fff;margin:3px">56</button>
+<button onclick="ans(54,1)" style="padding:10px 20px;border-radius:10px;border:none;background:#3498db;color:#fff;margin:3px">54</button>
+<button onclick="ans(48,1)" style="padding:10px 20px;border-radius:10px;border:none;background:#3498db;color:#fff;margin:3px">48</button></div>
+<div style="background:#fff;padding:15px;border-radius:20px;margin:10px 0"><h3>🌍 Geography</h3><p>Capital of Nigeria?</p>
+<button onclick="ans('Abuja',2)" style="padding:10px 20px;border-radius:10px;border:none;background:#2ecc71;color:#fff;margin:3px">Abuja</button>
+<button onclick="ans('Lagos',2)" style="padding:10px 20px;border-radius:10px;border:none;background:#2ecc71;color:#fff;margin:3px">Lagos</button>
+<button onclick="ans('Kano',2)" style="padding:10px 20px;border-radius:10px;border:none;background:#2ecc71;color:#fff;margin:3px">Kano</button></div>
+<div style="background:#fff;padding:15px;border-radius:20px;margin:10px 0"><h3>🔬 Science</h3><p>Water is H2O? True or False?</p>
+<button onclick="ans('True',3)" style="padding:10px 20px;border-radius:10px;border:none;background:#9b59b6;color:#fff;margin:3px">True</button>
+<button onclick="ans('False',3)" style="padding:10px 20px;border-radius:10px;border:none;background:#9b59b6;color:#fff;margin:3px">False</button></div>
+<p id="msg" style="background:#f1c40f;padding:12px;border-radius:12px;font-weight:bold">Answer quiz to score! 🏆</p>
+<br><a href="index.html">⬅️ Games</a> | <a href="notes.html">📝 Notes</a> | <a href="music.html">🎵 Music</a>
+<script>
+let s=0;let done={};
+function ans(v,q){if(done[q])return alert('You don answer this one!');done[q]=1;let ok=(q==1&&v==56)||(q==2&&v=='Abuja')||(q==3&&v=='True');if(ok){s+=10;document.getElementById('score').innerText=s;document.getElementById('msg').innerHTML='✅ Correct! +10 points! Total: '+s;}else{document.getElementById('msg').innerHTML='❌ Wrong! Try next one!';}if(Object.keys(done).length==3)alert('Quiz Done! Your Score: '+s+'/30 🏆');}
+</script></body></html>
