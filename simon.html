@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simon Says</title></head>
+<body style="background:#111;color:#fff;text-align:center;font-family:sans-serif;padding:20px">
+<h1>🎵 SIMON SAYS</h1>
+<p>Level: <span id="lv">0</span> | Watch, then repeat!</p>
+<p id="msg" style="font-size:20px">Press START</p>
+<div style="display:grid;grid-template-columns:repeat(2,110px);gap:12px;justify-content:center;margin:20px">
+<button id="b0" onclick="tap(0)" style="width:110px;height:110px;border-radius:20px;background:#00cc44;font-size:30px">🟢</button>
+<button id="b1" onclick="tap(1)" style="width:110px;height:110px;border-radius:20px;background:#cc2222;font-size:30px">🔴</button>
+<button id="b2" onclick="tap(2)" style="width:110px;height:110px;border-radius:20px;background:#2266cc;font-size:30px">🔵</button>
+<button id="b3" onclick="tap(3)" style="width:110px;height:110px;border-radius:20px;background:#cccc22;font-size:30px">🟡</button>
+</div>
+<button onclick="start()" style="padding:15px 30px;border-radius:20px;border:none;background:#00e5a0;font-weight:bold;font-size:18px">▶️ START</button>
+<br><br><a href="index.html" style="color:#fff">⬅️ Back</a>
+<script>
+let seq=[], idx=0, playing=false;
+let cols=['#00cc44','#cc2222','#2266cc','#cccc22'];
+function flash(i){let b=document.getElementById('b'+i);b.style.opacity='0.3';setTimeout(()=>b.style.opacity='1',300);}
+function start(){seq=[];next();}
+function next(){idx=0;seq.push(Math.floor(Math.random()*4));document.getElementById('lv').textContent=seq.length;document.getElementById('msg').textContent='Watch... 👀';playing=false;seq.forEach((c,i)=>setTimeout(()=>flash(c),500+i*600));setTimeout(()=>{playing=true;document.getElementById('msg').textContent='Your turn! Repeat am!';},500+seq.length*600);}
+function tap(i){if(!playing)return;flash(i);if(i===seq[idx]){idx++;if(idx===seq.length){document.getElementById('msg').textContent='Correct! Next level! 🎉';setTimeout(next,800);}}else{document.getElementById('msg').textContent='Wrong! Game Over! Level: '+seq.length+' 😤';playing=false;}}
+</script></body></html>
