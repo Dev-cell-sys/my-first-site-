@@ -1,0 +1,30 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dev Quran</title></head>
+<body style="background:#e8f5e9;font-family:sans-serif;padding:15px;text-align:center">
+<h1>🕌 DEV QURAN</h1>
+<p>Bismillahir Rahmanir Rahim 🤲</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:400px;margin:auto">
+<button onclick="show('fatiha')" style="padding:15px;border-radius:15px;border:none;background:#2e7d32;color:#fff;font-weight:bold">1. Al-Fatiha</button>
+<button onclick="show('ikhlas')" style="padding:15px;border-radius:15px;border:none;background:#2e7d32;color:#fff;font-weight:bold">112. Al-Ikhlas</button>
+<button onclick="show('falaq')" style="padding:15px;border-radius:15px;border:none;background:#2e7d32;color:#fff;font-weight:bold">113. Al-Falaq</button>
+<button onclick="show('nas')" style="padding:15px;border-radius:15px;border:none;background:#2e7d32;color:#fff;font-weight:bold">114. An-Nas</button>
+<button onclick="show('kawthar')" style="padding:15px;border-radius:15px;border:none;background:#2e7d32;color:#fff;font-weight:bold">108. Al-Kawthar</button>
+<button onclick="show('asr')" style="padding:15px;border-radius:15px;border:none;background:#2e7d32;color:#fff;font-weight:bold">103. Al-Asr</button>
+</div>
+<div id="box" style="background:#fff;padding:20px;border-radius:20px;margin:15px 0;text-align:left;min-height:150px">
+<h3>Press a Surah to read! 👆</h3>
+<p>May Allah bless you, Dev! 🤲</p>
+</div>
+<br><a href="index.html">⬅️ Games</a> | <a href="news.html">📰 News</a> | <a href="weather.html">🌦️ Weather</a>
+<script>
+let s={
+fatiha:"<h3>1. Al-Fatiha - The Opening</h3><p><b>Bismillahir Rahmanir Rahim</b><br>Alhamdu lillahi Rabbil Alamin<br>Ar Rahmanir Rahim<br>Maliki Yawmid Din<br>Iyyaka Na'budu Wa Iyyaka Nasta'in<br>Ihdinas Siratal Mustaqim<br>Siratal Lazina An'amta Alaihim<br>Ghairil Maghdubi Alaihim Walad Dallin<br><br><i>Meaning: All praise is for Allah, Lord of all worlds. The Most Gracious, Most Merciful.</i></p>",
+ikhlas:"<h3>112. Al-Ikhlas - Sincerity</h3><p><b>Bismillahir Rahmanir Rahim</b><br>Qul Huwallahu Ahad<br>Allahus Samad<br>Lam Yalid Wa Lam Yulad<br>Wa Lam Yakul Lahu Kufuwan Ahad<br><br><i>Meaning: Say, He is Allah, the One. Allah is needed by all.</i></p>",
+falaq:"<h3>113. Al-Falaq - The Daybreak</h3><p><b>Bismillahir Rahmanir Rahim</b><br>Qul A'uzu Bi Rabbil Falaq<br>Min Sharri Ma Khalaq<br>Wa Min Sharri Ghasiqin Iza Waqab<br>Wa Min Sharrin Naffasati Fil Uqad<br>Wa Min Sharri Hasidin Iza Hasad<br><br><i>Meaning: Say, I seek refuge in the Lord of daybreak, from the evil of what He created.</i></p>",
+nas:"<h3>114. An-Nas - The People</h3><p><b>Bismillahir Rahmanir Rahim</b><br>Qul A'uzu Bi Rabbin Nas<br>Malikin Nas<br>Ilahin Nas<br>Min Sharril Waswasil Khannas<br>Allazi Yuwaswisu Fi Sudurin Nas<br>Minal Jinnati Wan Nas<br><br><i>Meaning: Say, I seek refuge in the Lord of people, the King of people.</i></p>",
+kawthar:"<h3>108. Al-Kawthar - Abundance</h3><p><b>Bismillahir Rahmanir Rahim</b><br>Inna A'taina Kal Kawthar<br>Fasalli Li Rabbika Wanhar<br>Inna Shani'aka Huwal Abtar<br><br><i>Meaning: Indeed, We have given you abundance. So pray to your Lord and sacrifice.</i></p>",
+asr:"<h3>103. Al-Asr - Time</h3><p><b>Bismillahir Rahmanir Rahim</b><br>Wal Asr<br>Innal Insana Lafi Khusr<br>Illal Lazina Amanu Wa Amilus Salihati Wa Tawasaw Bil Haqqi Wa Tawasaw Bis Sabr<br><br><i>Meaning: By time, indeed mankind is in loss, except those who believe and do good.</i></p>"
+};
+function show(x){document.getElementById('box').innerHTML=s[x];}
+</script></body></html>
