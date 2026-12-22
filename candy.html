@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Candy Crush Bauchi</title></head>
+<body style="background:#f06292;color:#fff;font-family:sans-serif;padding:10px;text-align:center">
+<h1>🍬 CANDY CRUSH BAUCHI!</h1>
+<p>🏆 Score: <b id="score">0</b> | 🎯 Target: <b id="target">500</b> | ⏱️ Moves: <b id="moves">20</b> | ⭐ Stars: <b id="stars">⭐</b></p>
+<div id="board" style="display:grid;grid-template-columns:repeat(6,1fr);gap:5px;max-width:360px;margin:auto;background:#fff;padding:10px;border-radius:15px"></div>
+<br>
+<button onclick="newGame()" style="padding:12px 25px;border-radius:15px;border:none;background:#fff;color:#e91e63;font-weight:bold">🔄 NEW GAME</button>
+<button onclick="shuffleBoard()" style="padding:12px 25px;border-radius:15px;border:none;background:#ffeb3b;font-weight:bold">🔀 SHUFFLE</button>
+<p id="msg">Tap 3 same candies in a row to crush! 🍬</p>
+<p>🍭 Tap any candy - e go crush all same colour near am!</p>
+<br><a href="index.html" style="color:#222">⬅️ Games</a> | <a href="subway.html" style="color:#222">🚇 Subway</a>
+<script>
+let candies=['🍬','🍭','🍫','🍩','🍪','🍒','🍓','🍇'];let board=[];let score=0,moves=20,target=500;
+function newGame(){score=0;moves=20;document.getElementById('score').innerText=0;document.getElementById('moves').innerText=20;document.getElementById('msg').innerText='New Game! Crush 500 to win!';build();}
+function build(){board=[];let b=document.getElementById('board');b.innerHTML='';for(let i=0;i<36;i++){let c=candies[Math.floor(Math.random()*candies.length)];board.push(c);let d=document.createElement('div');d.innerText=c;d.style.cssText='font-size:30px;background:#fce4ec;border-radius:10px;padding:8px;cursor:pointer';d.onclick=()=>crush(i);b.appendChild(d);}}
+function crush(i){if(moves<=0){document.getElementById('msg').innerText='No moves! Press NEW GAME!';return;}moves--;document.getElementById('moves').innerText=moves;let c=board[i];let toCrush=[i];let dirs=[-1,1,-6,6];dirs.forEach(d=>{let n=i+d;if(n>=0&&n<36&&board[n]==c)toCrush.push(n);});let points=toCrush.length*10;if(toCrush.length>=3){points=toCrush.length*20;document.getElementById('msg').innerText='💥 CRUSH! '+toCrush.length+' candies! +'+points;}else{document.getElementById('msg').innerText='Tap near same candies!';points=5;}score+=points;document.getElementById('score').innerText=score;toCrush.forEach(idx=>{board[idx]=candies[Math.floor(Math.random()*candies.length)];});let b=document.getElementById('board');b.innerHTML='';board.forEach((c2,idx)=>{let d=document.createElement('div');d.innerText=c2;d.style.cssText='font-size:30px;background:#fce4ec;border-radius:10px;padding:8px;cursor:pointer';d.onclick=()=>crush(idx);b.appendChild(d);});if(score>=500){document.getElementById('stars').innerText='⭐⭐⭐';document.getElementById('msg').innerText='🏆 YOU WIN! Candy King Dev! 🍬👑';}else if(score>=300){document.getElementById('stars').innerText='⭐⭐';}if(moves<=0&&score<500){document.getElementById('msg').innerText='Game Over! Score: '+score+' Try again!';}}
+function shuffleBoard(){build();document.getElementById('msg').innerText='🔀 Shuffled!';}
+build();
+</script></body></html>
