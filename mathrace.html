@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Math Race</title></head>
+<body style="background:#111;color:#fff;text-align:center;font-family:sans-serif;padding:20px">
+<h1>🧮 MATH RACE</h1>
+<p>Score: <span id="sc">0</span> | Time: <span id="tm">30</span>s</p>
+<p id="q" style="font-size:45px;font-weight:bold">Press START</p>
+<div id="btns" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:300px;margin:auto"></div>
+<br><button onclick="start()" style="padding:12px 25px;border-radius:20px;border:none;background:#00e5a0;font-weight:bold">▶️ START</button>
+<br><br><a href="index.html" style="color:#fff">⬅️ Back</a>
+<script>
+let sc=0, tm=30, ans=0, playing=false;
+function start(){sc=0;tm=30;playing=true;document.getElementById('sc').textContent=0;newQ();let t=setInterval(()=>{tm--;document.getElementById('tm').textContent=tm;if(tm<=0){clearInterval(t);playing=false;document.getElementById('q').textContent='DONE! Score: '+sc+' 🏆';alert('DEV Score: '+sc);}},1000);}
+function newQ(){let a=Math.floor(Math.random()*20)+1,b=Math.floor(Math.random()*20)+1;ans=a+b;document.getElementById('q').textContent=a+' + '+b+' = ?';let opts=[ans,ans+2,ans-2,ans+5];opts.sort(()=>Math.random()-0.5);let d=document.getElementById('btns');d.innerHTML='';opts.forEach(o=>{let btn=document.createElement('button');btn.textContent=o;btn.style.cssText='padding:18px;font-size:24px;border-radius:15px;background:#222;color:#fff';btn.onclick=()=>{if(!playing)return;if(o===ans){sc++;document.getElementById('sc').textContent=sc;newQ();}else{document.getElementById('q').textContent='Wrong! Try again 😤';}};d.appendChild(btn);});}
+</script></body></html>
