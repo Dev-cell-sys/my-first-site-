@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lucky Number</title></head>
+<body style="background:#111;color:#fff;text-align:center;font-family:sans-serif;padding:20px">
+<h1>🎲 LUCKY NUMBER</h1>
+<p>Dev vs Dan - I hide number 1-10, guess am!</p>
+<p id="msg" style="font-size:22px">Pick your number!</p>
+<div id="btns"></div>
+<br><button onclick="location.reload()" style="padding:12px 25px;border-radius:20px;border:none;background:#00e5a0;font-weight:bold">🔄 PLAY AGAIN</button>
+<br><br><a href="index.html" style="color:#fff">⬅️ Back</a>
+<script>
+let s=Math.floor(Math.random()*10)+1, t=0;
+let d=document.getElementById('btns');
+for(let i=1;i<=10;i++){let b=document.createElement('button');b.textContent=i;b.style.cssText='padding:15px 20px;font-size:22px;margin:5px;border-radius:15px';b.onclick=()=>{t++;if(i===s){document.getElementById('msg').textContent='DEV WIN! E be '+s+' in '+t+' tries! 🏆🎉';}else if(i<s){document.getElementById('msg').textContent=i+' too small! Go up 👆';}else{document.getElementById('msg').textContent=i+' too big! Go down 👇';}};d.appendChild(b);}
+</script></body></html>
