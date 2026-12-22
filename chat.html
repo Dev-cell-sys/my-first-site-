@@ -9,6 +9,7 @@
 <div style="background:#222;padding:10px;border-radius:15px;margin:5px 40px 5px 0">Dan: Send me link again abeg</div>
 <div style="background:#00a884;padding:10px;border-radius:15px;margin:5px 0 5px 40px;text-align:right">Me: Check am 👇</div>
 </div>
+<div style="padding:10px;text-align:center"><button onclick="status()" style="padding:10px 15px;border-radius:20px;border:none;background:#ffcc00;font-weight:bold">📸 STATUS</button> <button onclick="voice()" style="padding:10px 15px;border-radius:20px;border:none;background:#00bfff;color:#fff;font-weight:bold">🎤 VOICE NOTE</button> <button onclick="call()" style="padding:10px 15px;border-radius:20px;border:none;background:#00e5a0;font-weight:bold">📞 CALL DAN</button></div>
 <div style="padding:10px;text-align:center">
 <button onclick="switchChat('Dan')" style="padding:10px 15px;border-radius:20px;border:none;background:#00a884;color:#fff;font-weight:bold">Dan 💬</button>
 <button onclick="switchChat('Group')" style="padding:10px 15px;border-radius:20px;border:none;background:#9b59b6;color:#fff;font-weight:bold">Group 👥</button>
@@ -33,4 +34,8 @@ document.getElementById('msg').addEventListener('keypress',e=>{if(e.key==='Enter
 
 function emoji(e){document.getElementById('msg').value+=e;}
 function switchChat(who){let c=document.getElementById('chat');if(who==='Group'){c.innerHTML='<div style="background:#222;padding:10px;border-radius:15px;margin:5px 40px 5px 0">Alex: Who go play ball today? ⚽</div><div style="background:#222;padding:10px;border-radius:15px;margin:5px 40px 5px 0">Sarah: Me! Me! 🙋‍♀️</div><div style="background:#00a884;padding:10px;border-radius:15px;margin:5px 0 5px 40px;text-align:right">Me: I dey come!</div>';}else if(who==='Mum'){c.innerHTML='<div style="background:#222;padding:10px;border-radius:15px;margin:5px 40px 5px 0">Mum: Dev, have you eaten? ❤️</div><div style="background:#00a884;padding:10px;border-radius:15px;margin:5px 0 5px 40px;text-align:right">Me: Yes Mum ❤️</div><div style="background:#222;padding:10px;border-radius:15px;margin:5px 40px 5px 0">Mum: Good boy 😊</div>';}else{c.innerHTML='<div style="background:#222;padding:10px;border-radius:15px;margin:5px 40px 5px 0">Dan: Yo Dev! Your website mad o 🔥</div><div style="background:#00a884;padding:10px;border-radius:15px;margin:5px 0 5px 40px;text-align:right">Me: I know 😎</div>';}alert('Switched to '+who+' chat ✅');}
+
+function status(){alert('📸 STATUS\n\nDan: 🔥 New game loading...\nSarah: ❤️ Happy day!\nAlex: ⚽ Ball today by 4pm\nYou: 😎 Developer life');}
+function voice(){let c=document.getElementById('chat');c.innerHTML+='<div style="background:#00a884;padding:10px;border-radius:15px;margin:5px 0 5px 40px;text-align:right">Me: 🎤 Voice Note (0:05) ▶️</div>';setTimeout(()=>{c.innerHTML+='<div style="background:#222;padding:10px;border-radius:15px;margin:5px 40px 5px 0">Dan: 🎤 Voice Note (0:03) ▶️ - Lol I hear you 😂</div>';},1000);}
+function call(){alert('📞 Calling Dan...\n\nRinging... 📞\nDan: Hello Dev! Wetin happen? 😎');}
 </script></body></html>
