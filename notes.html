@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dev Notes</title></head>
+<body style="background:#fef9e7;font-family:sans-serif;padding:15px;text-align:center">
+<h1>📝 DEV NOTES</h1>
+<p>Write anything, e go save! 💾</p>
+<input id="title" placeholder="Title..." style="width:90%;padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px"><br><br>
+<textarea id="note" placeholder="Write your note here..." style="width:90%;height:120px;padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px"></textarea><br><br>
+<button onclick="save()" style="padding:12px 30px;border-radius:15px;border:none;background:#f1c40f;font-weight:bold;font-size:16px">💾 SAVE NOTE</button>
+<button onclick="clearAll()" style="padding:12px 20px;border-radius:15px;border:none;background:#e74c3c;color:#fff;font-weight:bold">🗑️ CLEAR</button>
+<div id="list" style="margin-top:20px;text-align:left"></div>
+<br><a href="index.html">⬅️ Games</a> | <a href="shop.html">🛒 Shop</a> | <a href="music.html">🎵 Music</a>
+<script>
+let notes=JSON.parse(localStorage.getItem('devnotes')||'[]');
+function show(){document.getElementById('list').innerHTML=notes.map((n,i)=>'<div style="background:#fff;padding:15px;border-radius:15px;margin:8px 0;box-shadow:0 2px 5px #ddd"><b>'+n.t+'</b><br>'+n.c+'<br><button onclick="del('+i+')" style="margin-top:5px;border:none;background:#e74c3c;color:#fff;padding:5px 12px;border-radius:10px">Delete</button></div>').join('')||'<p>No notes yet. Write one! ✍️</p>';}
+function save(){let t=document.getElementById('title').value||'Untitled';let c=document.getElementById('note').value;if(!c)return alert('Write something first!');notes.push({t:t,c:c});localStorage.setItem('devnotes',JSON.stringify(notes));document.getElementById('title').value='';document.getElementById('note').value='';show();alert('Saved! ✅');}
+function del(i){notes.splice(i,1);localStorage.setItem('devnotes',JSON.stringify(notes));show();}
+function clearAll(){notes=[];localStorage.removeItem('devnotes');show();}
+show();
+</script></body></html>
