@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nasheed</title></head>
+<body style="background:#ede7f6;font-family:sans-serif;padding:15px;text-align:center">
+<h1>🎵 NASHEED</h1>
+<p>Beautiful Nasheeds 🤲✨</p>
+<div id="box" style="background:#fff;padding:25px;border-radius:20px;margin:15px 0;min-height:120px;font-size:19px;line-height:1.7;text-align:left;box-shadow:0 2px 10px #ddd">Press a Nasheed to read! 👇</div>
+<div style="display:grid;grid-template-columns:1fr;gap:10px;max-width:400px;margin:auto">
+<button onclick="show(0)" style="padding:15px;border-radius:15px;border:none;background:#673ab7;color:#fff;font-weight:bold">🎵 Tala'al Badru Alayna</button>
+<button onclick="show(1)" style="padding:15px;border-radius:15px;border:none;background:#673ab7;color:#fff;font-weight:bold">🎵 Ya Nabi Salam Alayka</button>
+<button onclick="show(2)" style="padding:15px;border-radius:15px;border:none;background:#673ab7;color:#fff;font-weight:bold">🎵 Alhamdulillah Song</button>
+<button onclick="show(3)" style="padding:15px;border-radius:15px;border:none;background:#673ab7;color:#fff;font-weight:bold">🎵 Allah is Great</button>
+</div>
+<br><a href="index.html">⬅️ Games</a> | <a href="quran.html">🕌 Quran</a> | <a href="hadith.html">📖 Hadith</a>
+<script>
+let n=[
+"<h3>🎵 Tala'al Badru Alayna</h3><p>Tala'al Badru Alayna<br>Min Thaniyyatil Wada'<br>Wajaba Shukru Alayna<br>Ma Da'a Lillahi Da'<br><br><i>The full moon rose over us, from the valley of Wada. Thanks is due upon us, as long as someone calls to Allah.</i></p>",
+"<h3>🎵 Ya Nabi Salam Alayka</h3><p>Ya Nabi Salam Alayka<br>Ya Rasul Salam Alayka<br>Ya Habib Salam Alayka<br>Salawatu Allah Alayka<br><br><i>O Prophet, peace be upon you. O Messenger, peace be upon you.</i></p>",
+"<h3>🎵 Alhamdulillah</h3><p>Alhamdulillah, Alhamdulillah<br>All praise is for Allah<br>For all the blessings He gave me<br>Alhamdulillah every day! 🤲</p>",
+"<h3>🎵 Allah is Great</h3><p>Allah is Great, Allah is Kind<br>Allah is with us all the time<br>When I am happy, when I am sad<br>Allah makes my heart feel glad! ❤️</p>"
+];
+function show(i){document.getElementById('box').innerHTML=n[i];}
+</script></body></html>
