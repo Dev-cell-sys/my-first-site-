@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ultimate Quiz</title></head>
+<body style="background:#111;color:#fff;text-align:center;font-family:sans-serif;padding:20px">
+<h1>🏆 DEV'S ULTIMATE QUIZ</h1>
+<p>Game #35 - The Final Boss!</p>
+<p>Score: <span id="sc">0</span>/5</p>
+<p id="q" style="font-size:24px;margin:20px">Press START</p>
+<div id="btns" style="display:grid;gap:10px;max-width:320px;margin:auto"></div>
+<br><button onclick="start()" style="padding:12px 25px;border-radius:20px;border:none;background:#00e5a0;font-weight:bold">▶️ START</button>
+<br><br><a href="index.html" style="color:#fff">⬅️ Back</a>
+<script>
+let qs=[["Who be the boss of this site?","Dev","Dan","Yusuf","Nobody",0],["How many games for site?","35","10","5","100",0],["Who be First Player?","Dev","Dan","Yusuf","Me",0],["What color be Dev button?","Green","Red","Blue","Pink",0],["Dev vs who for RPS?","Dan Gwallaga","Nobody","Yusuf","All",0]];
+let i=0,sc=0;
+function start(){i=0;sc=0;document.getElementById('sc').textContent=0;show();}
+function show(){let q=qs[i];document.getElementById('q').textContent=(i+1)+'. '+q[0];let d=document.getElementById('btns');d.innerHTML='';for(let j=1;j<=4;j++){let b=document.createElement('button');b.textContent=q[j];b.style.cssText='padding:15px;font-size:18px;border-radius:15px;background:#222;color:#fff';b.onclick=()=>{if(j-1===q[5]){sc++;document.getElementById('sc').textContent=sc;}i++;if(i<qs.length)show();else{document.getElementById('q').textContent='DONE! You score '+sc+'/5 '+(sc===5?'PERFECT! DEV LEGEND! 🏆🔥':'Try again, Dev!');}};d.appendChild(b);}}
+</script></body></html>
