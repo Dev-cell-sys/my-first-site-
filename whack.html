@@ -1,8 +1,17 @@
-<!DOCTYPE html><html><body style="background:#111;color:#fff;text-align:center;font-family:sans-serif"><h1>Whack-A-Mole</h1><a href="index.html" style="color:#00e5a0">Back</a><p id="s">Score: 0 | Time: 30</p><button onclick="start()" style="font-size:20px;padding:10px 20px">Start Game</button><div id="g" style="display:grid;grid-template-columns:repeat(3,100px);gap:10px;justify-content:center;margin-top:20px"></div><script>
-let sc=0,ti=30,iv,mi=-1,g=document.getElementById("g");
-for(let i=0;i<9;i++){let b=document.createElement("button");b.style.cssText="width:100px;height:100px;font-size:40px";b.onclick=()=>{if(i==mi){sc++;document.getElementById("s").textContent="Score: "+sc+" | Time: "+ti;}};g.appendChild(b);}
-function start(){sc=0;ti=30;clearInterval(iv);iv=setInterval(()=>{ti--;let btns=g.children;for(let b of btns)b.textContent="🕳️";mi=Math.floor(Math.random()*9);btns[mi].textContent="🐹";document.getElementById("s").textContent="Score: "+sc+" | Time: "+ti;if(ti<=0){clearInterval(iv);for(let b of btns)b.textContent="🕳️";alert("Game Over! Score: "+sc);}},800);}
-</script><script>
-document.addEventListener('click',function(){try{let a=new (window.AudioContext||window.webkitAudioContext)();let o=a.createOscillator();o.frequency.value=600;o.connect(a.destination);o.start();o.stop(a.currentTime+0.1);}catch(e){}});
-</script>
-</body></html>
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whack A Mole</title></head>
+<body style="background:#111;color:#fff;text-align:center;font-family:sans-serif;padding:20px">
+<h1>🐹 WHACK-A-MOLE</h1>
+<p>Score: <span id="sc">0</span> | Time: <span id="tm">30</span>s</p>
+<p id="msg" style="font-size:20px">Tap the mole fast!</p>
+<div id="g" style="display:grid;grid-template-columns:repeat(3,90px);gap:10px;justify-content:center;margin:20px"></div>
+<button onclick="location.reload()" style="padding:12px 25px;border-radius:20px;border:none;background:#00e5a0;font-weight:bold">🔄 PLAY AGAIN</button>
+<br><br><a href="index.html" style="color:#fff">⬅️ Back</a>
+<script>
+let sc=0, time=30, cur=-1;
+let d=document.getElementById('g');
+for(let i=0;i<9;i++){let b=document.createElement('button');b.style.cssText='width:90px;height:90px;font-size:40px;border-radius:15px;background:#222';b.textContent='🕳️';b.onclick=()=>{if(i===cur){sc++;document.getElementById('sc').textContent=sc;b.textContent='💥';cur=-1;}};d.appendChild(b);}
+setInterval(()=>{if(time<=0)return;let btns=d.children;if(cur>=0)btns[cur].textContent='🕳️';cur=Math.floor(Math.random()*9);btns[cur].textContent='🐹';},600);
+let timer=setInterval(()=>{time--;document.getElementById('tm').textContent=time;if(time<=0){clearInterval(timer);document.getElementById('msg').textContent='DONE! Score: '+sc+' 🏆';alert('DEV Score: '+sc+'!');}},1000);
+</script></body></html>
