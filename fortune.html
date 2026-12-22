@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dev Fortune</title></head>
+<body style="background:#673ab7;color:#fff;font-family:sans-serif;padding:15px;text-align:center">
+<h1>🔮 DEV FORTUNE</h1>
+<p>See your future! ✨</p>
+<div id="box" style="background:#fff;color:#333;padding:25px;border-radius:20px;margin:15px 0;min-height:100px;font-size:20px;font-weight:bold">Press button to see your fortune! 👇</div>
+<button onclick="fortune()" style="padding:15px 35px;border-radius:20px;border:none;background:#ffeb3b;color:#333;font-weight:bold;font-size:18px">🔮 SEE MY FUTURE</button>
+<br><br><p>🔮 Fortunes told: <b id="count">0</b></p>
+<br><a href="index.html" style="color:#fff">⬅️ Games</a> | <a href="joke.html" style="color:#fff">😂 Jokes</a> | <a href="news.html" style="color:#fff">📰 News</a>
+<script>
+let f=["You will build 100 apps! You go be billionaire! 💰🔥","Tomorrow you go chop sweet food! 🍔","You will become the best developer in Bauchi! 👑","Someone go give you gift soon! 🎁","You go pass all your exams! 30/30! 📚","Your future mansion go big pass all houses for Makama! 🏠","You go travel round the world! ✈️🌍","Dan go proud of you well well! 😊","You go invent new game wey everybody go love! 🎮","Money go follow you everywhere! 💵💵"];
+let c=0;
+function fortune(){let x=f[Math.floor(Math.random()*f.length)];document.getElementById('box').innerHTML=x;c++;document.getElementById('count').innerText=c;}
+</script></body></html>
