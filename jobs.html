@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jobs</title></head>
+<body style="background:#e8eaf6;font-family:sans-serif;padding:15px;text-align:center">
+<h1>💼 BAUCHI JOBS</h1>
+<p>Find Work in Bauchi! 🔥</p>
+<div id="jobs" style="max-width:500px;margin:auto"></div>
+<p id="msg" style="font-weight:bold;color:green"></p>
+<br><a href="index.html">⬅️ Games</a> | <a href="bank.html">🏦 Bank</a>
+<script>
+let jobs=[
+["👨‍💻 Web Developer","Dev Tech Bauchi","₦150,000 / month","Bauchi"],
+["👨‍🏫 Teacher","Makama Primary School","₦80,000 / month","Makama"],
+["🛒 Shop Keeper","Makama Market","₦60,000 / month","Makama"],
+["🚕 Driver","Bauchi Transport","₦90,000 / month","Bauchi"],
+["👨‍🍳 Cook","Bauchi Restaurant","₦70,000 / month","Bauchi"],
+["💇 Barber","Dev Salon","₦50,000 / month","Makama"],
+["👩‍⚕️ Nurse","Bauchi Hospital","₦120,000 / month","Bauchi"],
+["📱 Phone Repair","GSM Market","₦65,000 / month","Bauchi"]
+];
+let html='';
+jobs.forEach(j=>{html+=`<div style="background:#fff;padding:15px;border-radius:15px;margin:10px 0;text-align:left;box-shadow:0 2px 5px #ddd"><b>${j[0]}</b><br>${j[1]} - 📍 ${j[3]}<br><b style="color:green">${j[2]}</b><br><button onclick="apply('${j[0]}')" style="padding:10px 20px;border-radius:10px;border:none;background:#3949ab;color:#fff;font-weight:bold;margin-top:8px">APPLY NOW</button></div>`;});
+document.getElementById('jobs').innerHTML=html;
+function apply(job){document.getElementById('msg').innerText='✅ You applied for '+job+'! Good luck Dev! 🤲';}
+</script></body></html>
