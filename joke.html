@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dev Jokes</title></head>
+<body style="background:#fff176;font-family:sans-serif;padding:15px;text-align:center">
+<h1>😂 DEV JOKES</h1>
+<p>Laugh die! 🤣</p>
+<div id="box" style="background:#fff;padding:25px;border-radius:20px;margin:15px 0;min-height:100px;font-size:20px;font-weight:bold">Press button for joke! 👇</div>
+<button onclick="joke()" style="padding:15px 35px;border-radius:20px;border:none;background:#ff5722;color:#fff;font-weight:bold;font-size:18px">😂 NEW JOKE</button>
+<br><br><p>😂 Jokes told: <b id="count">0</b></p>
+<br><a href="index.html">⬅️ Games</a> | <a href="news.html">📰 News</a> | <a href="draw.html">🎨 Draw</a>
+<script>
+let jokes=["Why did the chicken cross the road? To get to Dev's shop! 🐔","What do you call a fish without eyes? A fsh! 🐟😂","Why is Dev so smart? Because he builds 15 apps! 🧠🔥","Teacher: Why you late? Dev: I was building app, sir! 😂","What did one wall say to the other? See you at the corner! 🧱","Why did the phone go to school? To get smarter! 📱","Knock knock! Who's there? Dev! Dev who? Dev the Boss! 👑","Why is math so hard? Because e get too many problems! 😂","What do you call a lazy kangaroo? A pouch potato! 🦘","Why did Dan laugh? Because Dev joke too funny! 🤣"];
+let c=0;
+function joke(){let j=jokes[Math.floor(Math.random()*jokes.length)];document.getElementById('box').innerHTML=j;c++;document.getElementById('count').innerText=c;}
+</script></body></html>
