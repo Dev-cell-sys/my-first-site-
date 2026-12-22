@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lucky Number</title></head>
+<body style="background:#111;color:#fff;text-align:center;font-family:sans-serif;padding:20px">
+<h1>🎰 LUCKY NUMBER</h1>
+<p>I dey think of number 1 to 10</p>
+<p>Try: <span id="t">0</span>/5</p>
+<p id="msg" style="font-size:22px">Pick a number!</p>
+<div>
+<button onclick="g(1)" style="padding:15px 20px;margin:5px;font-size:20px;border-radius:15px">1</button>
+<button onclick="g(2)" style="padding:15px 20px;margin:5px;font-size:20px;border-radius:15px">2</button>
+<button onclick="g(3)" style="padding:15px 20px;margin:5px;font-size:20px;border-radius:15px">3</button>
+<button onclick="g(4)" style="padding:15px 20px;margin:5px;font-size:20px;border-radius:15px">4</button>
+<button onclick="g(5)" style="padding:15px 20px;margin:5px;font-size:20px;border-radius:15px">5</button>
+</div><div>
+<button onclick="g(6)" style="padding:15px 20px;margin:5px;font-size:20px;border-radius:15px">6</button>
+<button onclick="g(7)" style="padding:15px 20px;margin:5px;font-size:20px;border-radius:15px">7</button>
+<button onclick="g(8)" style="padding:15px 20px;margin:5px;font-size:20px;border-radius:15px">8</button>
+<button onclick="g(9)" style="padding:15px 20px;margin:5px;font-size:20px;border-radius:15px">9</button>
+<button onclick="g(10)" style="padding:15px 20px;margin:5px;font-size:20px;border-radius:15px">10</button>
+</div><br>
+<button onclick="location.reload()" style="padding:12px 25px;border-radius:20px;border:none;background:#00e5a0;font-weight:bold">🔄 PLAY AGAIN</button>
+<br><br><a href="index.html" style="color:#fff">⬅️ Back</a>
+<script>
+let secret=Math.floor(Math.random()*10)+1;
+let tries=0;
+function g(n){tries++;
+document.getElementById('t').textContent=tries;
+if(n===secret){document.getElementById('msg').textContent='YOU WIN! 🎉 Number na '+secret;alert('YOU WIN! 🏆');}
+else if(tries>=5){document.getElementById('msg').textContent='You lose! Number na '+secret+' 😤';}
+else if(n<secret){document.getElementById('msg').textContent='Too LOW! Go higher ⬆️';}
+else{document.getElementById('msg').textContent='Too HIGH! Go lower ⬇️';}}
+</script></body></html>
