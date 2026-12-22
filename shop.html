@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dev's Shop</title></head>
+<body style="background:#111;color:#fff;text-align:center;font-family:sans-serif;padding:15px">
+<h1>🛒 DEV'S SHOP</h1>
+<p>Cart: <span id="count">0</span> items | Total: ₦<span id="total">0</span></p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+<div style="background:#222;padding:15px;border-radius:20px"><div style="font-size:50px">🎧</div><h3>Headphones</h3><p>₦15,000</p><button onclick="add(15000,'Headphones')" style="padding:10px 20px;border-radius:15px;border:none;background:#00e5a0;font-weight:bold">ADD +</button></div>
+<div style="background:#222;padding:15px;border-radius:20px"><div style="font-size:50px">⌚</div><h3>Watch</h3><p>₦25,000</p><button onclick="add(25000,'Watch')" style="padding:10px 20px;border-radius:15px;border:none;background:#00e5a0;font-weight:bold">ADD +</button></div>
+<div style="background:#222;padding:15px;border-radius:20px"><div style="font-size:50px">👟</div><h3>Sneakers</h3><p>₦30,000</p><button onclick="add(30000,'Sneakers')" style="padding:10px 20px;border-radius:15px;border:none;background:#00e5a0;font-weight:bold">ADD +</button></div>
+<div style="background:#222;padding:15px;border-radius:20px"><div style="font-size:50px">📱</div><h3>Phone</h3><p>₦120,000</p><button onclick="add(120000,'Phone')" style="padding:10px 20px;border-radius:15px;border:none;background:#00e5a0;font-weight:bold">ADD +</button></div>
+<div style="background:#222;padding:15px;border-radius:20px"><div style="font-size:50px">🎮</div><h3>Game Pad</h3><p>₦18,000</p><button onclick="add(18000,'Game Pad')" style="padding:10px 20px;border-radius:15px;border:none;background:#00e5a0;font-weight:bold">ADD +</button></div>
+<div style="background:#222;padding:15px;border-radius:20px"><div style="font-size:50px">🧢</div><h3>Cap</h3><p>₦8,000</p><button onclick="add(8000,'Cap')" style="padding:10px 20px;border-radius:15px;border:none;background:#00e5a0;font-weight:bold">ADD +</button></div>
+</div>
+<br><button onclick="checkout()" style="padding:15px 30px;border-radius:20px;border:none;background:#ffcc00;font-weight:bold;font-size:18px">🛒 CHECKOUT</button>
+<button onclick="clearCart()" style="padding:15px 20px;border-radius:20px;border:none;background:#cc2222;color:#fff;font-weight:bold">Clear</button>
+<p id="list" style="text-align:left"></p>
+<br><a href="index.html" style="color:#fff">⬅️ Back to Games</a>
+<script>
+let tot=0,cnt=0,items=[];
+function add(p,n){tot+=p;cnt++;items.push(n);document.getElementById('total').textContent=tot.toLocaleString();document.getElementById('count').textContent=cnt;document.getElementById('list').innerHTML='🧺 '+items.join(', ');}
+function clearCart(){tot=0;cnt=0;items=[];document.getElementById('total').textContent=0;document.getElementById('count').textContent=0;document.getElementById('list').innerHTML='';}
+function checkout(){if(cnt===0){alert('Cart empty! Add something first 😤');return;}alert('Order placed! 🎉\n'+items.join(', ')+'\nTotal: ₦'+tot.toLocaleString()+'\nThanks for shopping with DEV! 👑');clearCart();}
+</script></body></html>
