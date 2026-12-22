@@ -1,0 +1,27 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ludo Bauchi</title></head>
+<body style="background:#ffcc80;color:#333;font-family:sans-serif;padding:10px;text-align:center">
+<h1>🎲 LUDO BAUCHI!</h1>
+<p>🔴 You: <b id="myPos">0</b> | 🔵 Computer: <b id="oppPos">0</b> | 🎯 Finish: 40</p>
+<div style="background:#fff;width:100%;max-width:400px;height:320px;margin:auto;border:3px solid #e65100;border-radius:15px;position:relative;overflow:hidden">
+<div style="position:absolute;left:0;top:0;width:400px;height:20px;background:#ff9800;text-align:center;font-size:12px">🏁 FINISH 40 🏁</div>
+<div style="position:absolute;left:0;top:300px;width:400px;height:20px;background:#4caf50;text-align:center;font-size:12px">🏠 START 0</div>
+<div style="display:flex;justify-content:space-between;padding:30px 20px">
+<div style="text-align:center"><div style="font-size:50px">🔴</div><p>You</p><div id="myToken" style="font-size:35px;position:absolute;left:50px;top:150px;transition:0.5s">🔴</div></div>
+<div style="text-align:center"><div style="font-size:50px">🔵</div><p>Computer</p><div id="oppToken" style="font-size:35px;position:absolute;left:320px;top:150px;transition:0.5s">🔵</div></div>
+</div>
+<div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:60px" id="diceFace">🎲</div>
+</div>
+<br>
+<button onclick="roll()" id="rollBtn" style="padding:18px 40px;border-radius:15px;border:none;background:#e65100;color:#fff;font-size:20px;font-weight:bold">🎲 ROLL DICE!</button>
+<br><br>
+<button onclick="alert('First to reach 40 wins! If you land on computer, e go back to 0!')" style="padding:12px 25px;border-radius:15px;border:none;background:#9c27b0;color:#fff;font-weight:bold">📖 HOW TO PLAY</button>
+<p id="msg">Your turn! Roll dice!</p>
+<p>🎲 Dice: <b id="lastRoll">-</b></p>
+<br><a href="index.html" style="color:#333">⬅️ Games</a> | <a href="candy.html" style="color:#333">🍬 Candy</a>
+<script>
+let my=0,opp=0,turn='you';let faces=['','⚀','⚁','⚂','⚃','⚄','⚅'];
+function roll(){if(turn!='you'){document.getElementById('msg').innerText='Wait for computer!';return;}let d=Math.floor(Math.random()*6)+1;document.getElementById('diceFace').innerText=faces[d];document.getElementById('lastRoll').innerText=d;my+=d;if(my>40)my=40;document.getElementById('myPos').innerText=my;document.getElementById('myToken').style.top=(280-(my*6))+'px';document.getElementById('msg').innerText='You roll '+d+'! You dey '+my;if(my==opp&&my!=0){opp=0;document.getElementById('oppPos').innerText=0;document.getElementById('oppToken').style.top='150px';document.getElementById('msg').innerText+=' 💥 You kill computer! E go back to 0!';}if(my>=40){alert('🏆 YOU WIN LUDO! Bauchi Champion! 🎲');my=0;opp=0;document.getElementById('myPos').innerText=0;document.getElementById('oppPos').innerText=0;return;}turn='comp';setTimeout(compRoll,1000);}
+function compRoll(){let d=Math.floor(Math.random()*6)+1;document.getElementById('diceFace').innerText=faces[d];document.getElementById('lastRoll').innerText=d;opp+=d;if(opp>40)opp=40;document.getElementById('oppPos').innerText=opp;document.getElementById('oppToken').style.top=(280-(opp*6))+'px';document.getElementById('msg').innerText='Computer roll '+d+'! Computer dey '+opp;if(opp==my&&opp!=0){my=0;document.getElementById('myPos').innerText=0;document.getElementById('myToken').style.top='150px';document.getElementById('msg').innerText+=' 💥 Computer kill you!';}if(opp>=40){alert('Computer win! Play again!');my=0;opp=0;document.getElementById('myPos').innerText=0;document.getElementById('oppPos').innerText=0;}turn='you';document.getElementById('msg').innerText+=' - Your turn!';}
+</script></body></html>
