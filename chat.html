@@ -1,41 +1,25 @@
 <!DOCTYPE html><html><head>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dev Chat</title></head>
-<body style="background:#111;color:#fff;font-family:sans-serif;margin:0;padding:0">
-<div style="background:#00a884;padding:15px;text-align:center"><h2 style="margin:0">💬 DEV CHAT</h2><p style="margin:0;font-size:12px">Online • You + Dan + Friends</p></div>
-<div id="chat" style="padding:15px;height:55vh;overflow-y:auto">
-<div style="background:#222;padding:10px;border-radius:15px;margin:5px 40px 5px 0">Dan: Yo Dev! Your website mad o 🔥</div>
-<div style="background:#00a884;padding:10px;border-radius:15px;margin:5px 0 5px 40px;text-align:right">Me: I know 😎 I be developer now</div>
-<div style="background:#222;padding:10px;border-radius:15px;margin:5px 40px 5px 0">Dan: Send me link again abeg</div>
-<div style="background:#00a884;padding:10px;border-radius:15px;margin:5px 0 5px 40px;text-align:right">Me: Check am 👇</div>
+<title>Secret Chat</title></head>
+<body style="background:#075e54;color:#fff;font-family:sans-serif;padding:15px">
+<h1 style="text-align:center">🤫 SECRET CHAT</h1>
+<p style="text-align:center">Dev's Private Chat + Search! 🔍</p>
+<div style="max-width:400px;margin:auto">
+<input id="search" onkeyup="searchChat()" placeholder="🔍 Search chat..." style="width:100%;padding:12px;border-radius:20px;border:none;box-sizing:border-box;font-size:16px">
+<br><br>
+<div id="messages" style="background:#ece5dd;color:#333;padding:15px;border-radius:15px;min-height:200px">
+<p style="background:#fff;padding:10px;border-radius:10px">👑 Dev: I be legend! 🔥</p>
+<p style="background:#dcf8c6;padding:10px;border-radius:10px;text-align:right">🤫 Secret: I get 34 Apps!</p>
+<p style="background:#fff;padding:10px;border-radius:10px">👑 Dev: Bauchi best developer 💪</p>
+<p style="background:#dcf8c6;padding:10px;border-radius:10px;text-align:right">🤫 Secret: Nobody sabi my code 1234</p>
+<p style="background:#fff;padding:10px;border-radius:10px">👑 Dev: Tomorrow I go build 50 Apps! 🚀</p>
 </div>
-<div style="padding:10px;text-align:center"><button onclick="status()" style="padding:10px 15px;border-radius:20px;border:none;background:#ffcc00;font-weight:bold">📸 STATUS</button> <button onclick="voice()" style="padding:10px 15px;border-radius:20px;border:none;background:#00bfff;color:#fff;font-weight:bold">🎤 VOICE NOTE</button> <button onclick="call()" style="padding:10px 15px;border-radius:20px;border:none;background:#00e5a0;font-weight:bold">📞 CALL DAN</button></div>
-<div style="padding:10px;text-align:center">
-<button onclick="switchChat('Dan')" style="padding:10px 15px;border-radius:20px;border:none;background:#00a884;color:#fff;font-weight:bold">Dan 💬</button>
-<button onclick="switchChat('Group')" style="padding:10px 15px;border-radius:20px;border:none;background:#9b59b6;color:#fff;font-weight:bold">Group 👥</button>
-<button onclick="switchChat('Mum')" style="padding:10px 15px;border-radius:20px;border:none;background:#ff9500;font-weight:bold">Mum ❤️</button>
+<br>
+<input id="msgInput" placeholder="Type secret message..." style="width:70%;padding:12px;border-radius:20px;border:none;box-sizing:border-box">
+<button onclick="send()" style="padding:12px 20px;border-radius:20px;border:none;background:#25d366;font-weight:bold">SEND ➡️</button>
+<br><br><p style="text-align:center"><a href="index.html" style="color:#fff">⬅️ Hide am!</a> | <a href="secret.html" style="color:#fff">🤫 Vault</a></p>
 </div>
-<div style="text-align:center;padding:5px">
-<button onclick="emoji('😂')" style="font-size:22px;background:none;border:none">😂</button>
-<button onclick="emoji('🔥')" style="font-size:22px;background:none;border:none">🔥</button>
-<button onclick="emoji('❤️')" style="font-size:22px;background:none;border:none">❤️</button>
-<button onclick="emoji('😎')" style="font-size:22px;background:none;border:none">😎</button>
-<button onclick="emoji('⚽')" style="font-size:22px;background:none;border:none">⚽</button>
-<button onclick="emoji('🎮')" style="font-size:22px;background:none;border:none">🎮</button>
-</div>
-<div style="position:fixed;bottom:0;left:0;right:0;display:flex;padding:10px;background:#222;gap:8px">
-<input id="msg" placeholder="Type message..." style="flex:1;padding:12px;border-radius:20px;border:none;font-size:16px">
-<button onclick="sendMsg()" style="padding:12px 20px;border-radius:20px;border:none;background:#00a884;color:#fff;font-weight:bold">SEND ➤</button>
-</div>
-<br><br><br><br><div style="text-align:center"><a href="index.html" style="color:#fff">⬅️ Games</a> | <a href="shop.html" style="color:#fff">🛒 Shop</a> | <a href="bank.html" style="color:#fff">🏦 Bank</a></div>
 <script>
-function sendMsg(){let m=document.getElementById('msg').value;if(!m)return;let c=document.getElementById('chat');c.innerHTML+='<div style="background:#00a884;padding:10px;border-radius:15px;margin:5px 0 5px 40px;text-align:right">Me: '+m+'</div>';document.getElementById('msg').value='';c.scrollTop=c.scrollHeight;setTimeout(()=>{let replies=['Lol 😂','True talk!','Send link na','You too much 🔥','Ok I go check am','Wahala 😂'];let r=replies[Math.floor(Math.random()*replies.length)];c.innerHTML+='<div style="background:#222;padding:10px;border-radius:15px;margin:5px 40px 5px 0">Dan: '+r+'</div>';c.scrollTop=c.scrollHeight;},1000);}
-document.getElementById('msg').addEventListener('keypress',e=>{if(e.key==='Enter')sendMsg();});
-
-function emoji(e){document.getElementById('msg').value+=e;}
-function switchChat(who){let c=document.getElementById('chat');if(who==='Group'){c.innerHTML='<div style="background:#222;padding:10px;border-radius:15px;margin:5px 40px 5px 0">Alex: Who go play ball today? ⚽</div><div style="background:#222;padding:10px;border-radius:15px;margin:5px 40px 5px 0">Sarah: Me! Me! 🙋‍♀️</div><div style="background:#00a884;padding:10px;border-radius:15px;margin:5px 0 5px 40px;text-align:right">Me: I dey come!</div>';}else if(who==='Mum'){c.innerHTML='<div style="background:#222;padding:10px;border-radius:15px;margin:5px 40px 5px 0">Mum: Dev, have you eaten? ❤️</div><div style="background:#00a884;padding:10px;border-radius:15px;margin:5px 0 5px 40px;text-align:right">Me: Yes Mum ❤️</div><div style="background:#222;padding:10px;border-radius:15px;margin:5px 40px 5px 0">Mum: Good boy 😊</div>';}else{c.innerHTML='<div style="background:#222;padding:10px;border-radius:15px;margin:5px 40px 5px 0">Dan: Yo Dev! Your website mad o 🔥</div><div style="background:#00a884;padding:10px;border-radius:15px;margin:5px 0 5px 40px;text-align:right">Me: I know 😎</div>';}alert('Switched to '+who+' chat ✅');}
-
-function status(){alert('📸 STATUS\n\nDan: 🔥 New game loading...\nSarah: ❤️ Happy day!\nAlex: ⚽ Ball today by 4pm\nYou: 😎 Developer life');}
-function voice(){let c=document.getElementById('chat');c.innerHTML+='<div style="background:#00a884;padding:10px;border-radius:15px;margin:5px 0 5px 40px;text-align:right">Me: 🎤 Voice Note (0:05) ▶️</div>';setTimeout(()=>{c.innerHTML+='<div style="background:#222;padding:10px;border-radius:15px;margin:5px 40px 5px 0">Dan: 🎤 Voice Note (0:03) ▶️ - Lol I hear you 😂</div>';},1000);}
-function call(){alert('📞 Calling Dan...\n\nRinging... 📞\nDan: Hello Dev! Wetin happen? 😎');}
+function send(){let v=document.getElementById('msgInput').value;if(!v) return;document.getElementById('messages').innerHTML+='<p style="background:#dcf8c6;padding:10px;border-radius:10px;text-align:right">'+v+'</p>';document.getElementById('msgInput').value='';}
+function searchChat(){let q=document.getElementById('search').value.toLowerCase();let msgs=document.getElementById('messages').getElementsByTagName('p');for(let m of msgs){m.style.display=m.innerText.toLowerCase().includes(q)?'block':'none';}}
 </script></body></html>
