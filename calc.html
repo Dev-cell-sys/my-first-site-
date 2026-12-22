@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dev Calculator</title></head>
+<body style="background:#263238;font-family:sans-serif;padding:15px;text-align:center;color:#fff">
+<h1>🧮 DEV CALCULATOR</h1>
+<div id="screen" style="background:#fff;color:#000;font-size:32px;font-weight:bold;padding:20px;border-radius:15px;margin:10px 0;min-height:40px;text-align:right">0</div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:340px;margin:auto">
+<button onclick="press('7')" style="padding:20px;font-size:20px;border-radius:15px;border:none">7</button>
+<button onclick="press('8')" style="padding:20px;font-size:20px;border-radius:15px;border:none">8</button>
+<button onclick="press('9')" style="padding:20px;font-size:20px;border-radius:15px;border:none">9</button>
+<button onclick="press('/')" style="padding:20px;font-size:20px;border-radius:15px;border:none;background:#ff9800;color:#fff">÷</button>
+<button onclick="press('4')" style="padding:20px;font-size:20px;border-radius:15px;border:none">4</button>
+<button onclick="press('5')" style="padding:20px;font-size:20px;border-radius:15px;border:none">5</button>
+<button onclick="press('6')" style="padding:20px;font-size:20px;border-radius:15px;border:none">6</button>
+<button onclick="press('*')" style="padding:20px;font-size:20px;border-radius:15px;border:none;background:#ff9800;color:#fff">×</button>
+<button onclick="press('1')" style="padding:20px;font-size:20px;border-radius:15px;border:none">1</button>
+<button onclick="press('2')" style="padding:20px;font-size:20px;border-radius:15px;border:none">2</button>
+<button onclick="press('3')" style="padding:20px;font-size:20px;border-radius:15px;border:none">3</button>
+<button onclick="press('-')" style="padding:20px;font-size:20px;border-radius:15px;border:none;background:#ff9800;color:#fff">-</button>
+<button onclick="press('0')" style="padding:20px;font-size:20px;border-radius:15px;border:none">0</button>
+<button onclick="press('.')" style="padding:20px;font-size:20px;border-radius:15px;border:none">.</button>
+<button onclick="clearAll()" style="padding:20px;font-size:20px;border-radius:15px;border:none;background:#e74c3c;color:#fff">C</button>
+<button onclick="press('+')" style="padding:20px;font-size:20px;border-radius:15px;border:none;background:#ff9800;color:#fff">+</button>
+</div>
+<br>
+<button onclick="calc()" style="padding:15px 60px;border-radius:15px;border:none;background:#2ecc71;color:#fff;font-weight:bold;font-size:20px">= CALCULATE</button>
+<br><br><a href="index.html" style="color:#fff">⬅️ Games</a> | <a href="pet.html" style="color:#fff">🐶 Pet</a> | <a href="school.html" style="color:#fff">📚 School</a>
+<script>
+let v='';
+function press(x){if(v==='0')v='';v+=x;document.getElementById('screen').innerText=v;}
+function clearAll(){v='';document.getElementById('screen').innerText='0';}
+function calc(){try{document.getElementById('screen').innerText=eval(v);v=document.getElementById('screen').innerText;}catch(e){document.getElementById('screen').innerText='Error!';v='';}}
+</script></body></html>
