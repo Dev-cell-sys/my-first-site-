@@ -1,0 +1,42 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Chatbot Bauchi</title></head>
+<body style="background:#075e54;color:#fff;font-family:sans-serif;padding:10px;max-width:500px;margin:auto">
+<h1 style="text-align:center">🤖 DEV AI - Bauchi Chatbot</h1>
+<p style="text-align:center">Ask me anything! I sabi Bauchi well well!</p>
+<div id="chat" style="background:#ece5dd;color:#000;height:350px;overflow-y:auto;padding:10px;border-radius:15px">
+<div style="background:#fff;padding:10px;border-radius:10px;margin:5px;max-width:80%">Hello Dev! 👋 I be DEV AI! Ask me about Bauchi, football, food, coding, anything!</div>
+</div>
+<br>
+<div style="display:flex;gap:5px">
+<input id="input" placeholder="Type message... e.g. Hello, Who be Dev?" style="flex:1;padding:15px;border-radius:25px;border:none;font-size:16px" onkeypress="if(event.key=='Enter')send()">
+<button onclick="send()" style="padding:15px 20px;border-radius:50%;border:none;background:#25d366;font-size:20px">➡️</button>
+</div>
+<br>
+<div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:center">
+<button onclick="quick('Who be Dev?')" style="padding:8px 15px;border-radius:20px;border:none;background:#fff">Who be Dev?</button>
+<button onclick="quick('Tell me joke')" style="padding:8px 15px;border-radius:20px;border:none;background:#fff">😂 Joke</button>
+<button onclick="quick('Best food in Bauchi?')" style="padding:8px 15px;border-radius:20px;border:none;background:#fff">🍲 Food</button>
+<button onclick="quick('How to code?')" style="padding:8px 15px;border-radius:20px;border:none;background:#fff">💻 Code</button>
+</div>
+<br><div style="text-align:center"><a href="index.html" style="color:#fff">⬅️ All Apps</a></div>
+<script>
+function quick(t){document.getElementById('input').value=t;send();}
+function send(){let inp=document.getElementById('input');let q=inp.value.trim();if(!q)return;let chat=document.getElementById('chat');chat.innerHTML+='<div style="background:#dcf8c6;padding:10px;border-radius:10px;margin:5px;margin-left:20%;text-align:right">'+q+'</div>';inp.value='';let a=getAnswer(q.toLowerCase());setTimeout(()=>{chat.innerHTML+='<div style="background:#fff;padding:10px;border-radius:10px;margin:5px;max-width:80%">🤖 '+a+'</div>';chat.scrollTop=chat.scrollHeight;},500);chat.scrollTop=chat.scrollHeight;}
+function getAnswer(q){
+if(q.includes('who')&&q.includes('dev'))return 'Dev na BAUCHI BEST DEVELOPER! 👑 E build 51 Apps! Legend!';
+if(q.includes('hello')||q.includes('hi')||q.includes('sannu'))return 'Sannu! 👋 How you dey? I dey fine! Wetin you wan sabi?';
+if(q.includes('joke'))return 'Why chicken cross road? To go Bauchi go chop Suya! 😂🐔';
+if(q.includes('food')||q.includes('chop'))return 'Best food for Bauchi: Suya 🥩, Tuwo Shinkafa, Miyan Kuka, Kilishi! Which one you like?';
+if(q.includes('code')||q.includes('coding'))return 'To code: 1. Learn HTML 2. Learn Python 3. Build small apps 4. Build 50 apps like Dev! 💻🔥 You fit do am!';
+if(q.includes('football')||q.includes('fifa'))return 'Bauchi FC na best! ⚽ Wikki Tourists! Nigeria go win World Cup one day!';
+if(q.includes('love')||q.includes('girlfriend'))return 'Haha 😅 Focus on your goals first! Build your empire like Dev! Love go come!';
+if(q.includes('money')||q.includes('rich'))return 'To make money: Build apps, sell am, learn skill! Dev don build 51 apps - na so money dey come! 💰';
+if(q.includes('bauchi'))return 'Bauchi na beautiful state! Yankari Game Reserve, Wikki Warm Spring, Emir Palace! Best place! 🏔️';
+if(q.includes('school')||q.includes('exam'))return 'Read small small everyday! No cram last minute! You go pass! 📚💪';
+if(q.includes('thank'))return 'You welcome! Anytime! 😊 Dev AI dey here for you!';
+if(q.includes('bye'))return 'Bye bye! Come back soon! 👋';
+if(q.includes('how are you'))return 'I dey fine! I be AI, I no dey tire! How you dey?';
+return 'Interesting! 🤔 Tell me more... Or ask me about Dev, Bauchi, Food, Coding, Football!';
+}
+</script></body></html>
