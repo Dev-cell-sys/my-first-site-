@@ -1,0 +1,19 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dev Taxi</title></head>
+<body style="background:#fff3cd;font-family:sans-serif;padding:15px;text-align:center">
+<h1>🚕 DEV BOLT</h1>
+<p>Book ride cheap! 💨</p>
+<input id="from" placeholder="From... e.g Wuse" style="width:90%;padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px"><br><br>
+<input id="to" placeholder="To... e.g Garki" style="width:90%;padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px"><br><br>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<button onclick="book('Keke',500)" style="padding:15px;border-radius:15px;border:none;background:#f1c40f;font-weight:bold">🛺 Keke<br>₦500</button>
+<button onclick="book('Car',1500)" style="padding:15px;border-radius:15px;border:none;background:#333;color:#fff;font-weight:bold">🚕 Car<br>₦1,500</button>
+<button onclick="book('VIP',3000)" style="padding:15px;border-radius:15px;border:none;background:#000;color:#ffd700;font-weight:bold">✨ VIP<br>₦3,000</button>
+<button onclick="book('Bike',800)" style="padding:15px;border-radius:15px;border:none;background:#e74c3c;color:#fff;font-weight:bold">🏍️ Bike<br>₦800</button>
+</div>
+<br><p id="msg" style="background:#333;color:#fff;padding:15px;border-radius:15px">Where you dey go? 📍</p>
+<br><a href="index.html">⬅️ Games</a> | <a href="food.html">🍔 Food</a> | <a href="shop.html">🛒 Shop</a>
+<script>
+function book(type,price){let f=document.getElementById('from').value||'Your Location';let t=document.getElementById('to').value||'Destination';document.getElementById('msg').innerHTML='✅ '+type+' Booked!<br>📍 '+f+' → '+t+'<br>💰 ₦'+price+'<br>🚕 Driver dey come in 3 mins!';alert(type+' booked! Driver dey come! 🚕');}
+</script></body></html>
