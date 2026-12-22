@@ -1,0 +1,14 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Balloon Pop</title></head>
+<body style="background:#111;color:#fff;text-align:center;font-family:sans-serif;padding:20px">
+<h1>🎈 BALLOON POP</h1>
+<p>Score: <span id="sc">0</span> | Missed: <span id="ms">0</span></p>
+<p>Pop balloons! No let am reach top!</p>
+<div id="g" style="height:400px;position:relative;overflow:hidden;background:#1a1a2e;border-radius:20px"></div>
+<button onclick="location.reload()" style="padding:12px 25px;border-radius:20px;border:none;background:#00e5a0;font-weight:bold;margin-top:15px">🔄 PLAY AGAIN</button>
+<br><br><a href="index.html" style="color:#fff">⬅️ Back</a>
+<script>
+let sc=0,ms=0;
+setInterval(()=>{if(ms>=5)return;let b=document.createElement('div');b.textContent=['🎈','🎈','🎈','💣'][Math.floor(Math.random()*4)];b.style.cssText='position:absolute;bottom:0;left:'+Math.random()*85+'%;font-size:45px';b.onclick=()=>{if(b.textContent==='💣'){ms++;document.getElementById('ms').textContent=ms;if(ms>=5)alert('GAME OVER! Score: '+sc);}else{sc++;document.getElementById('sc').textContent=sc;}b.remove();};document.getElementById('g').appendChild(b);let y=0;let mv=setInterval(()=>{y+=3;b.style.bottom=y+'px';if(y>380){clearInterval(mv);b.remove();if(b.textContent!=='💣'&&ms<5){ms++;document.getElementById('ms').textContent=ms;if(ms>=5)alert('GAME OVER! Score: '+sc);}}},30);},800);
+</script></body></html>
