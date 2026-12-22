@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Secret Diary</title></head>
+<body style="background:#2d1b4e;color:#fff;font-family:sans-serif;padding:15px;text-align:center">
+<h1>📔 SECRET DIARY</h1>
+<p>Dev's Private Diary 🤫</p>
+<textarea id="text" placeholder="Write your secret here... Nobody go see am except you!" style="width:100%;max-width:400px;height:150px;padding:15px;border-radius:15px;border:none;font-size:16px;box-sizing:border-box"></textarea>
+<br><br>
+<button onclick="save()" style="padding:15px 30px;border-radius:15px;border:none;background:#ffcc00;font-weight:bold">💾 SAVE SECRET</button>
+<button onclick="clearDiary()" style="padding:15px 20px;border-radius:15px;border:none;background:#ff0066;color:#fff;font-weight:bold">🗑️ DELETE</button>
+<p id="msg"></p>
+<div style="background:#fff;color:#333;padding:15px;border-radius:15px;text-align:left;max-width:400px;margin:auto">
+<h3>📝 Saved Secrets:</h3>
+<p id="saved">No secret yet...</p>
+</div>
+<br><a href="index.html" style="color:#fff">⬅️ Hide am!</a> | <a href="secret.html" style="color:#fff">🤫 Vault</a>
+<script>
+let saved = localStorage.getItem('dev_diary') || '';
+if(saved) document.getElementById('saved').innerText = saved;
+function save(){let t=document.getElementById('text').value;if(!t) return alert('Write something first!');localStorage.setItem('dev_diary',t);document.getElementById('saved').innerText=t;document.getElementById('msg').innerText='✅ Saved! Only for your phone! 🤫';}
+function clearDiary(){localStorage.removeItem('dev_diary');document.getElementById('saved').innerText='No secret yet...';document.getElementById('text').value='';document.getElementById('msg').innerText='🗑️ Deleted!';}
+</script></body></html>
