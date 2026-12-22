@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dice Battle</title></head>
 <body style="background:#111;color:#fff;text-align:center;font-family:sans-serif;padding:20px">
-<h1>🎲 DICE BATTLE</h1>
+<h1>🎲 DICE BATTLE 🔊</h1>
 <p>You: <span id="ys">0</span> | Computer: <span id="cs">0</span></p>
 <p id="msg" style="font-size:22px">Tap ROLL!</p>
 <div style="font-size:80px">
@@ -14,8 +14,15 @@
 <script>
 let ys=0,cs=0;
 let dice=['⚀','⚁','⚂','⚃','⚄','⚅'];
-function roll(){let y=Math.floor(Math.random()*6);let c=Math.floor(Math.random()*6);
+function beep(f){let a=new (window.AudioContext||window.webkitAudioContext)();let o=a.createOscillator();o.frequency.value=f;o.connect(a.destination);o.start();o.stop(a.currentTime+0.2);}
+function roll(){beep(500);let y=Math.floor(Math.random()*6);let c=Math.floor(Math.random()*6);
 document.getElementById('yd').textContent=dice[y];
 document.getElementById('cd').textContent=dice[c];
-if(y>c){ys++;document.getElementById('msg').textContent='You win this round! 🎉';}
-else if(c>y){cs++;document.getElementById('msg').textContent='Computer win
+if(y>c){ys++;beep(900);document.getElementById('msg').textContent='You win this round! 🎉';}
+else if(c>y){cs++;beep(200);document.getElementById('msg').textContent='Computer win this round 😤';}
+else{document.getElementById('msg').textContent='Draw! Roll again!';}
+document.getElementById('ys').textContent=ys;
+document.getElementById('cs').textContent=cs;
+if(ys>=5){beep(1000);alert('YOU WIN THE BATTLE! 🏆');}
+if(cs>=5){beep(150);alert('Computer win! Try again!');}}
+</script></body></html>
