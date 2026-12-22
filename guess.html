@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lucky Number</title></head>
 <body style="background:#111;color:#fff;text-align:center;font-family:sans-serif;padding:20px">
-<h1>🎰 LUCKY NUMBER</h1>
+<h1>🎰 LUCKY NUMBER 🔊</h1>
 <p>I dey think of number 1 to 10</p>
 <p>Try: <span id="t">0</span>/5</p>
 <p id="msg" style="font-size:22px">Pick a number!</p>
@@ -24,10 +24,11 @@
 <script>
 let secret=Math.floor(Math.random()*10)+1;
 let tries=0;
-function g(n){tries++;
+function beep(f){let a=new (window.AudioContext||window.webkitAudioContext)();let o=a.createOscillator();o.frequency.value=f;o.connect(a.destination);o.start();o.stop(a.currentTime+0.2);}
+function g(n){tries++;beep(400);
 document.getElementById('t').textContent=tries;
-if(n===secret){document.getElementById('msg').textContent='YOU WIN! 🎉 Number na '+secret;alert('YOU WIN! 🏆');}
-else if(tries>=5){document.getElementById('msg').textContent='You lose! Number na '+secret+' 😤';}
+if(n===secret){beep(800);setTimeout(()=>beep(1000),200);document.getElementById('msg').textContent='YOU WIN! 🎉 Number na '+secret;alert('YOU WIN! 🏆');}
+else if(tries>=5){beep(150);document.getElementById('msg').textContent='You lose! Number na '+secret+' 😤';}
 else if(n<secret){document.getElementById('msg').textContent='Too LOW! Go higher ⬆️';}
 else{document.getElementById('msg').textContent='Too HIGH! Go lower ⬇️';}}
 </script></body></html>
