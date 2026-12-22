@@ -1,0 +1,39 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FIFA Bauchi</title></head>
+<body style="background:#0b6623;color:#fff;font-family:sans-serif;padding:10px;text-align:center">
+<h1>⚽ FIFA BAUCHI!</h1>
+<h3>🔴 Bauchi FC <b id="my">0</b> - <b id="opp">0</b> Kano Pillars 🔵</h3>
+<p>⏱️ Time: <b id="time">90</b>' | 🏆 Goals: <b id="goals">0</b> | ⭐ Rating: <b id="rate">5.0</b></p>
+<div style="background:#2ecc71;width:100%;max-width:400px;height:350px;margin:auto;border:3px solid #fff;border-radius:10px;position:relative;overflow:hidden">
+<div style="position:absolute;left:50%;top:0;width:2px;height:350px;background:#fff"></div>
+<div style="position:absolute;left:150px;top:150px;width:100px;height:50px;border:2px solid #fff;border-radius:50%"></div>
+<div style="position:absolute;left:0;top:120px;width:40px;height:110px;border:2px solid #fff"></div>
+<div style="position:absolute;right:0;top:120px;width:40px;height:110px;border:2px solid #fff"></div>
+<div style="position:absolute;left:-5px;top:150px;font-size:30px">🥅</div>
+<div style="position:absolute;right:-5px;top:150px;font-size:30px">🥅</div>
+<div id="ball" style="position:absolute;left:185px;top:165px;font-size:30px;transition:0.3s">⚽</div>
+<div id="player" style="position:absolute;left:170px;top:200px;font-size:35px;transition:0.2s">🏃</div>
+<div id="keeper" style="position:absolute;left:350px;top:165px;font-size:30px">🧤</div>
+</div>
+<br>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;max-width:300px;margin:auto">
+<div></div><button onclick="moveP(0,-25)" style="padding:14px;border-radius:10px;border:none;background:#ffeb3b;font-weight:bold">⬆️</button><div></div>
+<button onclick="moveP(-25,0)" style="padding:14px;border-radius:10px;border:none;background:#ffeb3b;font-weight:bold">⬅️</button>
+<button onclick="shootGoal()" style="padding:14px;border-radius:10px;border:none;background:#f44336;color:#fff;font-weight:bold">⚽ SHOOT!</button>
+<button onclick="moveP(25,0)" style="padding:14px;border-radius:10px;border:none;background:#ffeb3b;font-weight:bold">➡️</button>
+<div></div><button onclick="moveP(0,25)" style="padding:14px;border-radius:10px;border:none;background:#ffeb3b;font-weight:bold">⬇️</button><div></div>
+</div>
+<br>
+<button onclick="pass()" style="padding:12px 20px;border-radius:15px;border:none;background:#2196f3;color:#fff;font-weight:bold">👟 PASS</button>
+<button onclick="dribble()" style="padding:12px 20px;border-radius:15px;border:none;background:#9c27b0;color:#fff;font-weight:bold">🌀 DRIBBLE</button>
+<p id="msg">Kick off! Bauchi FC vs Kano Pillars!</p>
+<br><a href="index.html" style="color:#fff">⬅️ Games</a> | <a href="pubg.html" style="color:#fff">🪂 PUBG</a>
+<script>
+let px=170,py=200,bx=185,by=165,my=0,opp=0,goals=0,time=90;
+function moveP(dx,dy){px=Math.max(0,Math.min(360,px+dx));py=Math.max(0,Math.min(310,py+dy));let p=document.getElementById('player');p.style.left=px+'px';p.style.top=py+'px';if(Math.abs(px-bx)<30 && Math.abs(py-by)<30){bx=px+15;by=py-20;let b=document.getElementById('ball');b.style.left=bx+'px';b.style.top=by+'px';}}
+function shootGoal(){let chance=Math.random();if(bx>250){if(chance>0.4){my++;goals++;document.getElementById('my').innerText=my;document.getElementById('goals').innerText=goals;document.getElementById('msg').innerText='GOOOAL! ⚽🔥 Bauchi FC Score! Dev na Striker!';document.getElementById('rate').innerText=(5+goals*0.5).toFixed(1);}else{document.getElementById('msg').innerText='Keeper save am! 🧤 Try again!';}}else{document.getElementById('msg').innerText='Go closer to goal first! Move right!';}bx=185;by=165;document.getElementById('ball').style.left=bx+'px';document.getElementById('ball').style.top=by+'px';if(my>=3){alert('FULL TIME! Bauchi FC WINS! 🏆⚽');}}
+function pass(){document.getElementById('msg').innerText='👟 Nice pass! Teamwork!';bx=Math.floor(Math.random()*300);by=Math.floor(Math.random()*300);document.getElementById('ball').style.left=bx+'px';document.getElementById('ball').style.top=by+'px';}
+function dribble(){document.getElementById('msg').innerText='🌀 Dev dribble pass 3 players! Like Messi!';}
+setInterval(()=>{if(time>0){time--;document.getElementById('time').innerText=time;if(time==0){if(my>opp){alert('FULL TIME! Bauchi FC WINS '+my+'-'+opp+' 🏆');}else{alert('Full Time! Draw! Play again!');}time=90;my=0;opp=0;document.getElementById('my').innerText=0;document.getElementById('opp').innerText=0;document.getElementById('time').innerText=90;}}},1000);
+</script></body></html>
