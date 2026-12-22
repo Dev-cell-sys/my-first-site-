@@ -1,0 +1,26 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dev Pet</title></head>
+<body style="background:#e8f5e9;font-family:sans-serif;padding:15px;text-align:center">
+<h1>🐶 DEV PET</h1>
+<p>Take care of Bingo! ❤️</p>
+<div style="font-size:100px" id="pet">🐶</div>
+<p id="mood" style="font-size:20px;font-weight:bold">Bingo is Happy! 😊</p>
+<p>❤️ Health: <b id="health">100</b> | 🍖 Hunger: <b id="hunger">50</b> | 😊 Fun: <b id="fun">80</b></p>
+<br>
+<button onclick="feed()" style="padding:15px 20px;border-radius:15px;border:none;background:#ff9800;color:#fff;font-weight:bold;font-size:16px">🍖 FEED</button>
+<button onclick="play()" style="padding:15px 20px;border-radius:15px;border:none;background:#2196f3;color:#fff;font-weight:bold;font-size:16px">⚽ PLAY</button>
+<button onclick="sleep()" style="padding:15px 20px;border-radius:15px;border:none;background:#9c27b0;color:#fff;font-weight:bold;font-size:16px">😴 SLEEP</button>
+<br><br>
+<button onclick="cat()" style="padding:10px 20px;border-radius:15px;border:2px solid #333;background:#fff;font-weight:bold">🐱 Change to Cat</button>
+<button onclick="dog()" style="padding:10px 20px;border-radius:15px;border:2px solid #333;background:#fff;font-weight:bold">🐶 Change to Dog</button>
+<br><br><a href="index.html">⬅️ Games</a> | <a href="fortune.html">🔮 Fortune</a> | <a href="joke.html">😂 Jokes</a>
+<script>
+let h=100,hu=50,f=80;
+function update(){document.getElementById('health').innerText=h;document.getElementById('hunger').innerText=hu;document.getElementById('fun').innerText=f;}
+function feed(){hu=Math.max(0,hu-20);h=Math.min(100,h+10);document.getElementById('mood').innerText='Bingo is Full! Yummy! 😋';update();}
+function play(){f=Math.min(100,f+20);hu=Math.min(100,hu+10);document.getElementById('mood').innerText='Bingo is Playing! Fun! 🎉';update();}
+function sleep(){h=Math.min(100,h+20);f=Math.max(0,f-10);document.getElementById('mood').innerText='Bingo is Sleeping... Zzz 😴';update();}
+function cat(){document.getElementById('pet').innerText='🐱';document.getElementById('mood').innerText='Mimi the Cat is Happy! 😊';}
+function dog(){document.getElementById('pet').innerText='🐶';document.getElementById('mood').innerText='Bingo is Happy! 😊';}
+</script></body></html>
