@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Car Race 2</title></head>
+<body style="background:#111;color:#fff;text-align:center;font-family:sans-serif;padding:20px">
+<h1>🏎️ CAR RACE 2</h1>
+<p>Distance: <span id="dist">0</span>m | Speed: <span id="spd">0</span></p>
+<p id="msg">Tap GAS fast-fast to win!</p>
+<div style="font-size:50px">🏁<br><span id="car">🏎️</span></div>
+<div style="background:#333;height:20px;border-radius:10px;max-width:400px;margin:20px auto">
+<div id="bar" style="background:#00e5a0;height:20px;width:0%;border-radius:10px"></div>
+</div>
+<button onclick="gas()" style="padding:25px 40px;font-size:25px;border-radius:20px;border:none;background:red;color:#fff;font-weight:bold">⛽ GAS!</button>
+<br><br><button onclick="location.reload()" style="padding:12px 25px;border-radius:20px;border:none;background:#00e5a0;font-weight:bold">🔄 RACE AGAIN</button>
+<br><br><a href="index.html" style="color:#fff">⬅️ Back</a>
+<script>
+let d=0,win=false;
+function gas(){if(win)return;d
