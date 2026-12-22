@@ -1,0 +1,35 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PUBG Bauchi</title></head>
+<body style="background:#0d1b2a;color:#fff;font-family:sans-serif;padding:10px;text-align:center">
+<h1>🪂 PUBG BAUCHI!</h1>
+<p>🏆 Kills: <b id="kills">0</b> | ❤️ HP: <b id="hp">100</b> | 🛡️ Shield: <b id="shield">50</b> | 🗺️ Alive: <b id="alive">50</b></p>
+<div style="background:#3a5a40;width:100%;max-width:400px;height:350px;margin:auto;border:3px solid #ffb703;border-radius:15px;position:relative;overflow:hidden">
+<div style="position:absolute;top:5px;left:5px">🏠</div><div style="position:absolute;top:5px;right:5px">🏚️</div><div style="position:absolute;bottom:5px;left:5px">🌳</div><div style="position:absolute;bottom:5px;right:5px">🏠</div>
+<div id="player" style="position:absolute;left:180px;top:280px;font-size:40px;transition:0.2s">🪂</div>
+<div id="enemy" style="position:absolute;left:150px;top:60px;font-size:40px">🥷</div>
+<div id="loot" style="position:absolute;left:80px;top:180px;font-size:30px">📦</div>
+<div id="zone" style="position:absolute;left:0;top:0;width:400px;height:350px;border:3px dashed red;border-radius:50%;pointer-events:none"></div>
+</div>
+<br>
+<button onclick="shoot()" style="padding:18px 40px;border-radius:15px;border:none;background:#e63946;color:#fff;font-size:20px;font-weight:bold">🔫 SHOOT!</button>
+<br><br>
+<div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
+<button onclick="moveP(-30,0)" style="padding:12px 18px;border-radius:10px;border:none;background:#ffb703;font-weight:bold">⬅️</button>
+<button onclick="moveP(30,0)" style="padding:12px 18px;border-radius:10px;border:none;background:#ffb703;font-weight:bold">➡️</button>
+<button onclick="moveP(0,-30)" style="padding:12px 18px;border-radius:10px;border:none;background:#ffb703;font-weight:bold">⬆️</button>
+<button onclick="moveP(0,30)" style="padding:12px 18px;border-radius:10px;border:none;background:#ffb703;font-weight:bold">⬇️</button>
+<button onclick="lootBox()" style="padding:12px 18px;border-radius:10px;border:none;background:#06d6a0;color:#fff;font-weight:bold">📦 LOOT</button>
+</div>
+<p id="msg"></p>
+<button onclick="drop()" style="padding:12px 25px;border-radius:15px;border:none;background:#9c27b0;color:#fff;font-weight:bold">🪂 PARACHUTE DROP</button>
+<br><br><a href="index.html" style="color:#fff">⬅️ Games</a> | <a href="freefire.html" style="color:#fff">🔫 Free Fire</a>
+<script>
+let px=180,py=280,kills=0,hp=100,shield=50,alive=50,ex=150,ey=60,lx=80,ly=180;
+function moveP(dx,dy){px=Math.max(0,Math.min(360,px+dx));py=Math.max(0,Math.min(310,py+dy));let p=document.getElementById('player');p.style.left=px+'px';p.style.top=py+'px';checkLoot();}
+function shoot(){let hit=Math.abs(px-ex)<60 && Math.abs(py-ey)<150;if(hit){kills++;alive--;document.getElementById('kills').innerText=kills;document.getElementById('alive').innerText=alive;document.getElementById('msg').innerText='💥 KILL! '+alive+' left!';ex=Math.floor(Math.random()*340);ey=Math.floor(Math.random()*200);document.getElementById('enemy').style.left=ex+'px';document.getElementById('enemy').style.top=ey+'px';if(kills>=10){document.getElementById('msg').innerText='🏆 WINNER WINNER CHICKEN DINNER! 🍗';alert('CHICKEN DINNER! 🏆 Dev wins PUBG Bauchi!');}}else{document.getElementById('msg').innerText='Miss! Move closer!';}}
+function lootBox(){if(Math.abs(px-lx)<40 && Math.abs(py-ly)<40){let r=Math.random();if(r<0.5){hp=100;document.getElementById('hp').innerText=100;document.getElementById('msg').innerText='💊 Found Medkit! HP Full!';}else{shield=100;document.getElementById('shield').innerText=100;document.getElementById('msg').innerText='🛡️ Found Level 3 Helmet!';}lx=Math.floor(Math.random()*340);ly=Math.floor(Math.random()*300);document.getElementById('loot').style.left=lx+'px';document.getElementById('loot').style.top=ly+'px';}else{document.getElementById('msg').innerText='Go near the 📦 box first!';}}
+function checkLoot(){}
+function drop(){px=180;py=50;document.getElementById('player').style.left=px+'px';document.getElementById('player').style.top=py+'px';document.getElementById('player').innerText='🪂';document.getElementById('msg').innerText='🪂 Jumping from plane! Bauchi map!';setTimeout(()=>{document.getElementById('player').innerText='🪖';},1000);}
+setInterval(()=>{if(Math.random()>0.8){hp-=5;if(shield>0){shield-=5;document.getElementById('shield').innerText=shield;}document.getElementById('hp').innerText=hp;if(hp<=0){alert('You died! #'+alive);hp=100;shield=50;kills=0;alive=50;document.getElementById('hp').innerText=100;document.getElementById('shield').innerText=50;document.getElementById('kills').innerText=0;document.getElementById('alive').innerText=50;}}},4000);
+</script></body></html>
