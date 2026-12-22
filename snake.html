@@ -1,0 +1,29 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snake</title></head>
+<body style="background:#111;color:#fff;text-align:center;font-family:sans-serif;padding:20px">
+<h1>🐍 SNAKE</h1>
+<p>Score: <span id="score">0</span></p>
+<canvas id="g" width="300" height="300" style="background:#222;border-radius:15px"></canvas>
+<br><br>
+<button onclick="d(0,-1)">⬆️</button><br>
+<button onclick="d(-1,0)">⬅️</button>
+<button onclick="d(0,1)">⬇️</button>
+<button onclick="d(1,0)">➡️</button>
+<br><br><button onclick="start()">▶️ START</button>
+<br><br><a href="index.html" style="color:#fff">⬅️ Back</a>
+<script>
+let c=document.getElementById('g'),x=c.getContext('2d');
+let s,f,dx,dy,sc,ti;
+function start(){s=[{x:7,y:7},{x:6,y:7}];dx=1;dy=0;sc=0;food();clearInterval(ti);ti=setInterval(tick,180);}
+function food(){f={x:Math.floor(Math.random()*15),y:Math.floor(Math.random()*15)};}
+function d(a,b){if(dx==-a&&dy==-b)return;dx=a;dy=b;}
+function tick(){let h={x:s[0].x+dx,y:s[0].y+dy};
+if(h.x<0||h.x>=15||h.y<0||h.y>=15){clearInterval(ti);alert('Game Over! Score: '+sc);return;}
+s.unshift(h);
+if(h.x==f.x&&h.y==f.y){sc++;document.getElementById('score').textContent=sc;food();}
+else{s.pop();}
+x.fillStyle='#222';x.fillRect(0,0,300,300);
+x.fillStyle='red';x.fillRect(f.x*20,f.y*20,18,18);
+x.fillStyle='#00e5a0';s.forEach(p=>x.fillRect(p.x*20,p.y*20,18,18));}
+</script></body></html>
