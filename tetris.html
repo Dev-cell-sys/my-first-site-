@@ -12,4 +12,7 @@ function draw(){x.fillStyle="#222";x.fillRect(0,0,200,400);for(let r=0;r<H;r++)f
 setInterval(()=>{if(!over)drop();},500);
 document.addEventListener("keydown",e=>{if(e.key=="ArrowLeft")mv(-1);if(e.key=="ArrowRight")mv(1);if(e.key=="ArrowDown")drop();if(e.key=="ArrowUp")rot();});
 draw();
-</script></body></html>
+</script><script>
+document.addEventListener('click',function(){try{let a=new (window.AudioContext||window.webkitAudioContext)();let o=a.createOscillator();o.frequency.value=600;o.connect(a.destination);o.start();o.stop(a.currentTime+0.1);}catch(e){}});
+</script>
+</body></html>

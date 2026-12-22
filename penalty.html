@@ -23,4 +23,7 @@ if(r>=5){setTimeout(()=>{alert('Full Time! You score '+s+'/5 '+(s>=3?'🏆 CHAMP
 else{r++;}
 document.getElementById('score').textContent='Score: '+s+' | Round: '+Math.min(r,5)+'/5';
 }
-</script></body></html>
+</script><script>
+document.addEventListener('click',function(){try{let a=new (window.AudioContext||window.webkitAudioContext)();let o=a.createOscillator();o.frequency.value=600;o.connect(a.destination);o.start();o.stop(a.currentTime+0.1);}catch(e){}});
+</script>
+</body></html>

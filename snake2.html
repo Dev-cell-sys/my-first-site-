@@ -17,4 +17,7 @@ x.fillStyle="lime";sn.forEach(p=>x.fillRect(p.x*20,p.y*20,20,20));
 setTimeout(loop,150);
 }
 loop();
-</script></body></html>
+</script><script>
+document.addEventListener('click',function(){try{let a=new (window.AudioContext||window.webkitAudioContext)();let o=a.createOscillator();o.frequency.value=600;o.connect(a.destination);o.start();o.stop(a.currentTime+0.1);}catch(e){}});
+</script>
+</body></html>

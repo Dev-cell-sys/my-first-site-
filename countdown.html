@@ -36,4 +36,7 @@ document.getElementById('s').textContent=Math.floor(diff/1000)%60;
 if(saved){document.getElementById('title').value=saved.title; document.getElementById('date').value=saved.date;}
 update(); setInterval(update,1000);
 </script>
+<script>
+document.addEventListener('click',function(){try{let a=new (window.AudioContext||window.webkitAudioContext)();let o=a.createOscillator();o.frequency.value=600;o.connect(a.destination);o.start();o.stop(a.currentTime+0.1);}catch(e){}});
+</script>
 </body></html>

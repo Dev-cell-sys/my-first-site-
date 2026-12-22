@@ -18,4 +18,7 @@ function check(i,b){if(answered)return;answered=true;if(i===qs[idx].a){score++;b
 function nextQ(){idx++;if(idx>=qs.length){document.getElementById('msg').textContent='Finish! Your Score: '+score+' / '+qs.length;document.getElementById('q').textContent='Done! 🎉';document.getElementById('opts').innerHTML='';return;}showQ();}
 function restart(){idx=0;score=0;showQ();}
 showQ();
-</script></body></html>
+</script><script>
+document.addEventListener('click',function(){try{let a=new (window.AudioContext||window.webkitAudioContext)();let o=a.createOscillator();o.frequency.value=600;o.connect(a.destination);o.start();o.stop(a.currentTime+0.1);}catch(e){}});
+</script>
+</body></html>

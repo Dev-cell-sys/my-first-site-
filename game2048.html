@@ -6,4 +6,7 @@ function slide(row){row=row.filter(v=>v);for(let i=0;i<row.length-1;i++){if(row[
 function move(dir){let old=JSON.stringify(b);if(dir=="left"){for(let r=0;r<4;r++)b[r]=slide(b[r]);}if(dir=="right"){for(let r=0;r<4;r++)b[r]=slide(b[r].reverse()).reverse();}if(dir=="up"){for(let c=0;c<4;c++){let col=[b[0][c],b[1][c],b[2][c],b[3][c]];col=slide(col);for(let r=0;r<4;r++)b[r][c]=col[r];}}if(dir=="down"){for(let c=0;c<4;c++){let col=[b[3][c],b[2][c],b[1][c],b[0][c]];col=slide(col);for(let r=0;r<4;r++)b[3-r][c]=col[r];}}if(JSON.stringify(b)!=old){spawn();draw();}}
 spawn();spawn();draw();
 document.addEventListener("keydown",e=>{if(e.key=="ArrowLeft")move("left");if(e.key=="ArrowRight")move("right");if(e.key=="ArrowUp")move("up");if(e.key=="ArrowDown")move("down");});
-</script></body></html>
+</script><script>
+document.addEventListener('click',function(){try{let a=new (window.AudioContext||window.webkitAudioContext)();let o=a.createOscillator();o.frequency.value=600;o.connect(a.destination);o.start();o.stop(a.currentTime+0.1);}catch(e){}});
+</script>
+</body></html>

@@ -35,4 +35,7 @@ document.getElementById('msg').textContent='COPIED! Go WhatsApp paste am!';
 function downloadMeme(){makeMeme();let a=document.createElement('a');a.download='my-meme.png';a.href=document.getElementById('c').toDataURL();a.click();}
 makeMeme();
 </script>
+<script>
+document.addEventListener('click',function(){try{let a=new (window.AudioContext||window.webkitAudioContext)();let o=a.createOscillator();o.frequency.value=600;o.connect(a.destination);o.start();o.stop(a.currentTime+0.1);}catch(e){}});
+</script>
 </body></html>

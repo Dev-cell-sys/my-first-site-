@@ -2,4 +2,7 @@
 let sc=0,ti=30,ans=0,iv;
 function newQ(){let a=Math.floor(Math.random()*20)+1,b=Math.floor(Math.random()*20)+1;ans=a+b;document.getElementById("q").textContent=a+" + "+b+" = ?";let opts=[ans];while(opts.length<4){let v=ans+Math.floor(Math.random()*11)-5;if(v>=0&&!opts.includes(v))opts.push(v);}opts.sort(()=>Math.random()-0.5);let div=document.getElementById("a");div.innerHTML="";opts.forEach(v=>{let bt=document.createElement("button");bt.textContent=v;bt.style.cssText="font-size:24px;padding:15px";bt.onclick=()=>{if(v==ans){sc+=10;}else{sc=Math.max(0,sc-5);}document.getElementById("s").textContent="Score: "+sc+" | Time: "+ti;newQ();};div.appendChild(bt);});}
 function start(){sc=0;ti=30;clearInterval(iv);newQ();iv=setInterval(()=>{ti--;document.getElementById("s").textContent="Score: "+sc+" | Time: "+ti;if(ti<=0){clearInterval(iv);document.getElementById("q").textContent="Time Up! Score: "+sc;document.getElementById("a").innerHTML="";}},1000);}
-</script></body></html>
+</script><script>
+document.addEventListener('click',function(){try{let a=new (window.AudioContext||window.webkitAudioContext)();let o=a.createOscillator();o.frequency.value=600;o.connect(a.destination);o.start();o.stop(a.currentTime+0.1);}catch(e){}});
+</script>
+</body></html>

@@ -22,4 +22,7 @@ b.onclick=()=>{if(guessed.includes(L)||lives<=0)return;guessed.push(L);b.style.b
 if(!word.includes(L))lives--;draw();};
 keys.appendChild(b);});
 draw();
-</script></body></html>
+</script><script>
+document.addEventListener('click',function(){try{let a=new (window.AudioContext||window.webkitAudioContext)();let o=a.createOscillator();o.frequency.value=600;o.connect(a.destination);o.start();o.stop(a.currentTime+0.1);}catch(e){}});
+</script>
+</body></html>

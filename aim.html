@@ -13,4 +13,7 @@ let s=0,t=30,playing=false,timer;
 function start(){s=0;t=30;playing=true;document.getElementById('score').textContent=s;document.getElementById('msg').textContent='GO GO GO!';move();clearInterval(timer);timer=setInterval(()=>{t--;document.getElementById('time').textContent=t;if(t<=0){clearInterval(timer);playing=false;alert('Time Up! Score: '+s+' '+(s>=15?'🏆 SHARPSHOOTER!':'Try again!'));}},1000);}
 function move(){let b=document.getElementById('target');b.style.left=Math.floor(Math.random()*80)+'%';b.style.top=Math.floor(Math.random()*75)+'%';}
 function hit(){if(!playing)return;s++;document.getElementById('score').textContent=s;move();}
-</script></body></html>
+</script><script>
+document.addEventListener('click',function(){try{let a=new (window.AudioContext||window.webkitAudioContext)();let o=a.createOscillator();o.frequency.value=600;o.connect(a.destination);o.start();o.stop(a.currentTime+0.1);}catch(e){}});
+</script>
+</body></html>

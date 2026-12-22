@@ -21,4 +21,7 @@ document.getElementById("w").textContent=w;
 document.getElementById("l").textContent=l;
 }
 </script>
+<script>
+document.addEventListener('click',function(){try{let a=new (window.AudioContext||window.webkitAudioContext)();let o=a.createOscillator();o.frequency.value=600;o.connect(a.destination);o.start();o.stop(a.currentTime+0.1);}catch(e){}});
+</script>
 </body></html>

@@ -31,4 +31,7 @@ function del(i){tasks.splice(i,1); localStorage.setItem('todos',JSON.stringify(t
 function clearDone(){tasks=tasks.filter(t=>!t.done); localStorage.setItem('todos',JSON.stringify(tasks)); show();}
 show();
 </script>
+<script>
+document.addEventListener('click',function(){try{let a=new (window.AudioContext||window.webkitAudioContext)();let o=a.createOscillator();o.frequency.value=600;o.connect(a.destination);o.start();o.stop(a.currentTime+0.1);}catch(e){}});
+</script>
 </body></html>

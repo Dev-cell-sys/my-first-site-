@@ -5,4 +5,7 @@ function move(d){carX+=d*30;if(carX<10)carX=10;if(carX>240)carX=240;}
 document.addEventListener("keydown",e=>{if(e.key=="a"||e.key=="A"||e.key=="ArrowLeft")move(-1);if(e.key=="d"||e.key=="D"||e.key=="ArrowRight")move(1);});
 function startGame(){if(running)return;running=true;score=0;enemies=[];speed=3;loop();}
 function loop(){if(!running)return;ctx.clearRect(0,0,300,450);ctx.fillStyle="#fff";ctx.fillRect(95,0,5,450);ctx.fillRect(200,0,5,450);if(Math.random()<0.03)enemies.push({x:[20,125,230][Math.floor(Math.random()*3)],y:-50});for(let e of enemies){e.y+=speed;ctx.fillStyle="red";ctx.fillRect(e.x,e.y,50,70);ctx.fillStyle="#fff";ctx.fillText("🚗",e.x+10,e.y+40);if(e.y>430){enemies.splice(enemies.indexOf(e),1);score++;document.getElementById("score").innerText=score;if(score>best){best=score;localStorage.setItem("dodgeBest",best);document.getElementById("best").innerText=best;}if(score%10==0)speed+=0.2;}if(e.y+70>380&&e.y<450&&Math.abs(e.x-carX)<45){running=false;alert("CRASH! Score: "+score);return;}}ctx.fillStyle="#00e5a0";ctx.fillRect(carX,380,50,70);ctx.fillStyle="#fff";ctx.font="30px Arial";ctx.fillText("🚙",carX+5,425);requestAnimationFrame(loop);}
-</script></body></html>
+</script><script>
+document.addEventListener('click',function(){try{let a=new (window.AudioContext||window.webkitAudioContext)();let o=a.createOscillator();o.frequency.value=600;o.connect(a.destination);o.start();o.stop(a.currentTime+0.1);}catch(e){}});
+</script>
+</body></html>

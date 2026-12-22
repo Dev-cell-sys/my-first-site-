@@ -26,4 +26,7 @@ else{s.pop();}
 x.fillStyle='#222';x.fillRect(0,0,300,300);
 x.fillStyle='red';x.fillRect(f.x*20,f.y*20,18,18);
 x.fillStyle='#00e5a0';s.forEach(p=>x.fillRect(p.x*20,p.y*20,18,18));}
-</script></body></html>
+</script><script>
+document.addEventListener('click',function(){try{let a=new (window.AudioContext||window.webkitAudioContext)();let o=a.createOscillator();o.frequency.value=600;o.connect(a.destination);o.start();o.stop(a.currentTime+0.1);}catch(e){}});
+</script>
+</body></html>
