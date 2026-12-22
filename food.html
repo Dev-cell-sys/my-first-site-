@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dev Food</title></head>
+<body style="background:#1a0a00;color:#fff;text-align:center;font-family:sans-serif;padding:15px">
+<h1>🍔 DEV FOOD</h1>
+<p>Cart: <span id="count">0</span> | Total: ₦<span id="total">0</span></p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+<div style="background:#2a2a2a;padding:15px;border-radius:20px"><div style="font-size:50px">🍔</div><h3>Burger</h3><p>₦5,500 • 20 mins</p><button onclick="add(5500,'Burger')" style="padding:10px 20px;border-radius:15px;border:none;background:#ff9500;font-weight:bold">ORDER +</button></div>
+<div style="background:#2a2a2a;padding:15px;border-radius:20px"><div style="font-size:50px">🍕</div><h3>Pizza</h3><p>₦8,000 • 30 mins</p><button onclick="add(8000,'Pizza')" style="padding:10px 20px;border-radius:15px;border:none;background:#ff9500;font-weight:bold">ORDER +</button></div>
+<div style="background:#2a2a2a;padding:15px;border-radius:20px"><div style="font-size:50px">🍗</div><h3>Fried Chicken</h3><p>₦4,500 • 15 mins</p><button onclick="add(4500,'Fried Chicken')" style="padding:10px 20px;border-radius:15px;border:none;background:#ff9500;font-weight:bold">ORDER +</button></div>
+<div style="background:#2a2a2a;padding:15px;border-radius:20px"><div style="font-size:50px">🍝</div><h3>Jollof Rice</h3><p>₦3,500 • 25 mins</p><button onclick="add(3500,'Jollof Rice')" style="padding:10px 20px;border-radius:15px;border:none;background:#ff9500;font-weight:bold">ORDER +</button></div>
+<div style="background:#2a2a2a;padding:15px;border-radius:20px"><div style="font-size:50px">🌮</div><h3>Shawarma</h3><p>₦4,000 • 15 mins</p><button onclick="add(4000,'Shawarma')" style="padding:10px 20px;border-radius:15px;border:none;background:#ff9500;font-weight:bold">ORDER +</button></div>
+<div style="background:#2a2a2a;padding:15px;border-radius:20px"><div style="font-size:50px">🥤</div><h3>Smoothie</h3><p>₦2,500 • 10 mins</p><button onclick="add(2500,'Smoothie')" style="padding:10px 20px;border-radius:15px;border:none;background:#ff9500;font-weight:bold">ORDER +</button></div>
+</div>
+<br><button onclick="checkout()" style="padding:15px 30px;border-radius:20px;border:none;background:#00e5a0;font-weight:bold;font-size:18px">🛵 ORDER NOW</button>
+<p id="list"></p>
+<br><a href="index.html" style="color:#fff">⬅️ Games</a> | <a href="shop.html" style="color:#fff">🛒 Shop</a> | <a href="bank.html" style="color:#fff">🏦 Bank</a> | <a href="chat.html" style="color:#fff">💬 Chat</a>
+<script>
+let tot=0,cnt=0,items=[];
+function add(p,n){tot+=p;cnt++;items.push(n);document.getElementById('total').textContent=tot.toLocaleString();document.getElementById('count').textContent=cnt;document.getElementById('list').innerHTML='🧺 '+items.join(', ');}
+function checkout(){if(cnt===0){alert('Order something first! 😤');return;}alert('Order placed! 🛵\\n'+items.join(', ')+'\\nTotal: ₦'+tot.toLocaleString()+'\\nRider dey come in 30 mins! 🏍️');tot=0;cnt=0;items=[];document.getElementById('total').textContent=0;document.getElementById('count').textContent=0;document.getElementById('list').innerHTML='';}
+</script></body></html>
