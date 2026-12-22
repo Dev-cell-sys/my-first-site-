@@ -1,0 +1,14 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reaction Test</title></head>
+<body style="background:#111;color:#fff;text-align:center;font-family:sans-serif;padding:20px">
+<h1>⚡ REACTION TEST</h1>
+<p id="msg" style="font-size:22px">Wait for GREEN then tap fast!</p>
+<div id="box" onclick="tap()" style="width:90%;max-width:350px;height:250px;background:#cc2222;border-radius:25px;margin:20px auto;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:bold">🔴 WAIT...</div>
+<button onclick="start()" style="padding:12px 25px;border-radius:20px;border:none;background:#00e5a0;font-weight:bold">▶️ START</button>
+<br><br><a href="index.html" style="color:#fff">⬅️ Back</a>
+<script>
+let st=0, t0=0, waiting=false;
+function start(){document.getElementById('box').style.background='#cc2222';document.getElementById('box').textContent='🔴 WAIT...';document.getElementById('msg').textContent='Wait for GREEN...';waiting=true;setTimeout(()=>{if(waiting){document.getElementById('box').style.background='#00cc44';document.getElementById('box').textContent='🟢 TAP NOW!';t0=Date.now();}},Math.random()*3000+1000);}
+function tap(){if(!waiting)return;if(document.getElementById('box').style.background==='rgb(0, 204, 68)'||document.getElementById('box').style.background==='#00cc44'){let ms=Date.now()-t0;document.getElementById('msg').textContent='Your reaction: '+ms+'ms! '+(ms<250?'DEV FAST! ⚡🔥':ms<400?'Sharp! 👍':'Slow o 😤');waiting=false;}else{document.getElementById('msg').textContent='Too early! Wait for GREEN! 😤';waiting=false;}}
+</script></body></html>
