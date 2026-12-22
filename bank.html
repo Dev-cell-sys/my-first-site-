@@ -18,6 +18,8 @@
 <button onclick="bill()" style="padding:15px;border-radius:20px;border:none;background:#ff9500;font-weight:bold;font-size:16px">💡 PAY BILL</button>
 <button onclick="card()" style="padding:15px;border-radius:20px;border:none;background:#111;color:#fff;border:2px solid #00e5a0;font-weight:bold;font-size:16px">💳 MY CARD</button>
 <button onclick="interest()" style="padding:15px;border-radius:20px;border:none;background:#00bfff;font-weight:bold;font-size:16px">📈 INTEREST</button>
+<button onclick="statement()" style="padding:15px;border-radius:20px;border:none;background:#fff;font-weight:bold;font-size:16px">🧾 STATEMENT</button>
+<button onclick="pin()" style="padding:15px;border-radius:20px;border:none;background:#ff2222;color:#fff;font-weight:bold;font-size:16px">🔒 CHANGE PIN</button>
 <button onclick="save()" style="padding:15px;border-radius:20px;border:none;background:#9b59b6;color:#fff;font-weight:bold;font-size:16px">🐖 SAVE</button>
 </div>
 <br><h3>📜 History</h3>
@@ -36,4 +38,7 @@ function bill(){let type=prompt('Which bill? NEPA, DSTV, Water');let amt=prompt(
 
 function card(){alert('💳 DEV BANK CARD\n\nNumber: 5399 1234 5678 9010\nName: DEV\nExpiry: 12/30\nCVV: 123\n\nYour card dey active ✅');}
 function interest(){let gain=Math.floor(bal*0.05);bal+=gain;hist.unshift('📈 Interest +₦'+gain.toLocaleString());show();alert('Interest! You gain ₦'+gain.toLocaleString()+' (5%) 📈\nNew Balance: ₦'+bal.toLocaleString());}
+
+function statement(){let s='🧾 DEV BANK STATEMENT\n\nBalance: ₦'+bal.toLocaleString()+'\n\n'+hist.join('\n');alert(s);}
+function pin(){let p=prompt('Enter new 4-digit PIN:');if(!p||p.length!==4){alert('PIN must be 4 digits! 😤');return;}alert('PIN changed to '+p+' ✅\nNo tell anybody your PIN o! 🔒');}
 </script></body></html>
