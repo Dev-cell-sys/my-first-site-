@@ -1,0 +1,43 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quran + Prayer 2.0</title></head>
+<body style="background:linear-gradient(180deg,#0d5c3f,#0a3d2a);color:#fff;font-family:sans-serif;padding:15px;text-align:center;max-width:500px;margin:auto">
+<h1>🕌 QURAN + PRAYER 2.0</h1>
+<p id="date"></p>
+<div style="background:#fff;color:#333;padding:20px;border-radius:20px">
+<h2 style="margin:0">🕋 Next Prayer</h2>
+<h1 id="nextPrayer" style="color:#0d5c3f;margin:5px">Asr</h1>
+<h1 id="countdown" style="margin:0">02:15:30</h1>
+<p>Countdown to next prayer</p>
+</div>
+<br>
+<div style="background:#fff;color:#333;padding:15px;border-radius:15px;text-align:left">
+<h3 style="text-align:center">🕐 Today - Bauchi Prayer Times</h3>
+<div style="display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #eee"><span>🌅 Fajr</span><b>5:15 AM</b></div>
+<div style="display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #eee"><span>☀️ Dhuhr</span><b>12:30 PM</b></div>
+<div style="display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #eee"><span>🌤️ Asr</span><b>3:45 PM</b></div>
+<div style="display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #eee"><span>🌇 Maghrib</span><b>6:20 PM</b></div>
+<div style="display:flex;justify-content:space-between;padding:8px"><span>🌙 Isha</span><b>7:35 PM</b></div>
+</div>
+<br>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<button onclick="showQibla()" style="padding:15px;border-radius:15px;border:none;background:gold;font-weight:bold">🧭 QIBLA</button>
+<button onclick="showDua()" style="padding:15px;border-radius:15px;border:none;background:#fff;font-weight:bold">🤲 DUA</button>
+</div>
+<br>
+<div id="quranBox" style="background:#fff;color:#333;padding:20px;border-radius:15px;text-align:center">
+<h3>📖 Surah Al-Fatiha</h3>
+<p style="font-size:22px;line-height:1.8">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ<br>الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</p>
+<p><b>"In the name of Allah, the Most Gracious, the Most Merciful. All praise is due to Allah, Lord of all worlds."</b></p>
+<button onclick="nextSurah()" style="padding:12px 25px;border-radius:15px;border:none;background:#0d5c3f;color:#fff;font-weight:bold">Next Surah ➡️</button>
+</div>
+<p id="msg"></p>
+<br><a href="index.html" style="color:#fff">⬅️ All Apps</a> | <a href="social.html" style="color:#fff">🌍 DEV Social</a>
+<script>
+document.getElementById('date').innerText=new Date().toDateString()+' - Bauchi, Nigeria';
+let secs=2*3600+15*60+30;let surahs=[{n:'Al-Fatiha',a:'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',e:'In the name of Allah, the Most Gracious, the Most Merciful.'},{n:'Al-Ikhlas',a:'قُلْ هُوَ اللَّهُ أَحَدٌ',e:'Say: He is Allah, the One and Only.'},{n:'Al-Falaq',a:'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ',e:'Say: I seek refuge in the Lord of daybreak.'},{n:'An-Nas',a:'قُلْ أَعُوذُ بِرَبِّ النَّاسِ',e:'Say: I seek refuge in the Lord of mankind.'}];let si=0;
+function showQibla(){document.getElementById('msg').innerText='🧭 Qibla: Face North-East from Bauchi! 🕋 45° - Kaaba dey that side!';alert('🧭 QIBLA: Face North-East! 🕋');}
+function showDua(){document.getElementById('msg').innerText='🤲 Dua: Allahumma inni as-aluka ilman nafi-an - O Allah, give me beneficial knowledge! Ameen!';}
+function nextSurah(){si=(si+1)%surahs.length;let s=surahs[si];document.getElementById('quranBox').innerHTML='<h3>📖 Surah '+s.n+'</h3><p style="font-size:22px;line-height:1.8">'+s.a+'</p><p><b>"'+s.e+'"</b></p><button onclick="nextSurah()" style="padding:12px 25px;border-radius:15px;border:none;background:#0d5c3f;color:#fff;font-weight:bold">Next Surah ➡️</button>';}
+setInterval(()=>{secs--;if(secs<0)secs=3600;let h=Math.floor(secs/3600),m=Math.floor((secs%3600)/60),s=secs%60;document.getElementById('countdown').innerText=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');},1000);
+</script></body></html>
