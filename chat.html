@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dev Chat</title></head>
+<body style="background:#111;color:#fff;font-family:sans-serif;margin:0;padding:0">
+<div style="background:#00a884;padding:15px;text-align:center"><h2 style="margin:0">💬 DEV CHAT</h2><p style="margin:0;font-size:12px">Online • You + Dan + Friends</p></div>
+<div id="chat" style="padding:15px;height:55vh;overflow-y:auto">
+<div style="background:#222;padding:10px;border-radius:15px;margin:5px 40px 5px 0">Dan: Yo Dev! Your website mad o 🔥</div>
+<div style="background:#00a884;padding:10px;border-radius:15px;margin:5px 0 5px 40px;text-align:right">Me: I know 😎 I be developer now</div>
+<div style="background:#222;padding:10px;border-radius:15px;margin:5px 40px 5px 0">Dan: Send me link again abeg</div>
+<div style="background:#00a884;padding:10px;border-radius:15px;margin:5px 0 5px 40px;text-align:right">Me: Check am 👇</div>
+</div>
+<div style="position:fixed;bottom:0;left:0;right:0;display:flex;padding:10px;background:#222;gap:8px">
+<input id="msg" placeholder="Type message..." style="flex:1;padding:12px;border-radius:20px;border:none;font-size:16px">
+<button onclick="sendMsg()" style="padding:12px 20px;border-radius:20px;border:none;background:#00a884;color:#fff;font-weight:bold">SEND ➤</button>
+</div>
+<br><br><br><br><div style="text-align:center"><a href="index.html" style="color:#fff">⬅️ Games</a> | <a href="shop.html" style="color:#fff">🛒 Shop</a> | <a href="bank.html" style="color:#fff">🏦 Bank</a></div>
+<script>
+function sendMsg(){let m=document.getElementById('msg').value;if(!m)return;let c=document.getElementById('chat');c.innerHTML+='<div style="background:#00a884;padding:10px;border-radius:15px;margin:5px 0 5px 40px;text-align:right">Me: '+m+'</div>';document.getElementById('msg').value='';c.scrollTop=c.scrollHeight;setTimeout(()=>{let replies=['Lol 😂','True talk!','Send link na','You too much 🔥','Ok I go check am','Wahala 😂'];let r=replies[Math.floor(Math.random()*replies.length)];c.innerHTML+='<div style="background:#222;padding:10px;border-radius:15px;margin:5px 40px 5px 0">Dan: '+r+'</div>';c.scrollTop=c.scrollHeight;},1000);}
+document.getElementById('msg').addEventListener('keypress',e=>{if(e.key==='Enter')sendMsg();});
+</script></body></html>
