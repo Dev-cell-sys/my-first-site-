@@ -3,7 +3,7 @@
 <title>Rock Paper Scissors</title></head>
 <body style="background:#111;color:#fff;text-align:center;font-family:sans-serif;padding:20px">
 <h1>✂️ ROCK PAPER SCISSORS 🔊</h1>
-<p>You: <span id="ys">0</span> | Yusuf: <span id="cs">0</span></p>
+<p>You: <span id="ys">0</span> | Dan Gwallaga: <span id="cs">0</span></p>
 <p id="msg" style="font-size:22px">Pick one!</p>
 <div style="font-size:60px"><span id="yd">❓</span> VS <span id="cd">❓</span></div>
 <br>
@@ -19,9 +19,9 @@ document.getElementById('yd').textContent=y;
 document.getElementById('cd').textContent=c;
 if(y===c){document.getElementById('msg').textContent='Draw!';}
 else if((y==='🪨'&&c==='✂️')||(y==='📄'&&c==='🪨')||(y==='✂️'&&c==='📄')){ys++;document.getElementById('msg').textContent='You win! 🎉';}
-else{cs++;document.getElementById('msg').textContent='Yusuf win! 😤';}
+else{cs++;document.getElementById('msg').textContent='Dan Gwallaga win! 😤';}
 document.getElementById('ys').textContent=ys;
 document.getElementById('cs').textContent=cs;
 if(ys>=3){alert('YOU BEAT YUSUF! 🏆');}
-if(cs>=3){alert('Yusuf beat you! Rematch!');}}
+if(cs>=3){alert('Dan Gwallaga beat you! Rematch!');}}
 </script></body></html>
