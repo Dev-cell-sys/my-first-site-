@@ -8,7 +8,7 @@ html = f"""<!DOCTYPE html><html><head><meta name="viewport" content="width=devic
 <body style="background:#111;color:#fff;text-align:center;font-family:sans-serif;margin:0;padding:25px 15px">
 <div style="font-size:50px">🎮</div>
 <h1>Dev<br>Game Center</h1>
-<p style="background:#00e5a0;color:#000;display:inline-block;padding:8px 18px;border-radius:20px;font-weight:bold">👑 First Player: Dan Gwallaga</p>
+<p style="background:#00e5a0;color:#000;display:inline-block;padding:8px 18px;border-radius:20px;font-weight:bold">👑 First Player: Dev 👑</p>
 <p style="color:#aaa">{len(files)} Games - Pick One & Play!</p>
 <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:15px;max-width:600px;margin:20px auto">{cards}</div>
 <p style="color:#888">Made with ❤️ by Dan Gwallaga</p>
