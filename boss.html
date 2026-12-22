@@ -1,0 +1,27 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Final Boss Bauchi</title></head>
+<body style="background:#000;color:#fff;font-family:sans-serif;padding:10px;text-align:center">
+<h1>👑 FINAL BOSS - 50TH APP!</h1>
+<p>🦸 DEV HP: <b id="myhp">100</b> | 👹 BOSS HP: <b id="bosshp">200</b> | 🏆 Wins: <b id="wins">0</b></p>
+<div style="background:#1a1a1a;width:100%;max-width:400px;height:300px;margin:auto;border:3px solid gold;border-radius:15px;position:relative">
+<div id="boss" style="position:absolute;left:150px;top:30px;font-size:80px">👹</div>
+<div id="hero" style="position:absolute;left:160px;top:200px;font-size:60px">🦸</div>
+<div id="hit" style="position:absolute;left:180px;top:120px;font-size:40px;display:none">💥</div>
+<div style="position:absolute;bottom:5px;left:5px;right:5px;background:#333;height:15px;border-radius:10px"><div id="bossBar" style="background:red;height:100%;width:100%;border-radius:10px"></div></div>
+</div>
+<br>
+<div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
+<button onclick="attack('punch')" style="padding:15px;border-radius:10px;border:none;background:#f44336;color:#fff;font-weight:bold">👊 PUNCH -10</button>
+<button onclick="attack('kick')" style="padding:15px;border-radius:10px;border:none;background:#ff9800;color:#fff;font-weight:bold">🦵 KICK -20</button>
+<button onclick="attack('super')" style="padding:15px;border-radius:10px;border:none;background:#9c27b0;color:#fff;font-weight:bold">⚡ SUPER -35!</button>
+<button onclick="heal()" style="padding:15px;border-radius:10px;border:none;background:#4caf50;color:#fff;font-weight:bold">💊 HEAL +30</button>
+</div>
+<p id="msg">FINAL BOSS! Defeat am to become LEGEND! 👑</p>
+<button onclick="alert('You are DEV - Bauchi Best Developer! 50 Apps! You are LEGEND!')" style="padding:12px 25px;border-radius:15px;border:none;background:gold;color:#000;font-weight:bold">🏆 I AM LEGEND</button>
+<br><br><a href="index.html" style="color:#fff">⬅️ All 50 Apps</a>
+<script>
+let myhp=100,bosshp=200,wins=0;
+function attack(type){if(bosshp<=0||myhp<=0)return;let dmg=type=='punch'?10:type=='kick'?20:35;bosshp=Math.max(0,bosshp-dmg);document.getElementById('bosshp').innerText=bosshp;document.getElementById('bossBar').style.width=(bosshp/2)+'%';let h=document.getElementById('hit');h.style.display='block';setTimeout(()=>h.style.display='none',300);document.getElementById('msg').innerText=type.toUpperCase()+'! Boss -'+dmg+'!';if(bosshp<=0){wins++;document.getElementById('wins').innerText=wins;document.getElementById('msg').innerText='🏆 BOSS DEFEATED! YOU BE LEGEND! 50 APPS DONE!';alert('🏆👑 YOU WIN! DEV IS LEGEND! 50 APPS COMPLETE! BAUCHI BEST DEVELOPER!');bosshp=200;myhp=100;document.getElementById('bosshp').innerText=200;document.getElementById('myhp').innerText=100;document.getElementById('bossBar').style.width='100%';return;}setTimeout(()=>{let bDmg=Math.floor(Math.random()*15)+5;myhp=Math.max(0,myhp-bDmg);document.getElementById('myhp').innerText=myhp;document.getElementById('msg').innerText+=' Boss hit you -'+bDmg+'!';if(myhp<=0){alert('Boss win! Try again Dev! You fit do am!');myhp=100;bosshp=200;document.getElementById('myhp').innerText=100;document.getElementById('bosshp').innerText=200;document.getElementById('bossBar').style.width='100%';}},600);}
+function heal(){myhp=Math.min(100,myhp+30);document.getElementById('myhp').innerText=myhp;document.getElementById('msg').innerText='💊 Healed +30!';}
+</script></body></html>
