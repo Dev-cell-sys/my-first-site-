@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Makama Market</title></head>
+<body style="background:#fff3e0;font-family:sans-serif;padding:15px">
+<h1 style="text-align:center">🛒 MAKAMA MARKET</h1>
+<p style="text-align:center">Buy from Makama New Extension! 🔥</p>
+<div id="items"></div>
+<p style="text-align:center">🛒 Cart: <b id="cart">0</b> items | Total: ₦<b id="total">0</b></p>
+<div style="text-align:center"><button onclick="alert('Order sent! Makama Market go deliver! 🛒')" style="padding:15px 30px;border-radius:15px;border:none;background:#e65100;color:#fff;font-weight:bold">🛒 ORDER NOW</button></div>
+<br><p style="text-align:center"><a href="index.html">⬅️ Games</a> | <a href="shop.html">🛒 Dev Shop</a></p>
+<script>
+let items=[["🍚 Rice (Bag)","₦45,000",45000],["🫘 Beans","₦3,500",3500],["🌽 Maize","₦2,000",2000],["🥜 Groundnut","₦1,500",1500],["🧅 Onions","₦1,200",1200],["🍅 Tomatoes","₦1,000",1000],["🥩 Meat","₦4,000",4000],["🐔 Chicken","₦6,000",6000],["🥚 Eggs (Crate)","₦4,500",4500],["🥛 Milk","₦2,500",2500],["🍞 Bread","₦1,200",1200],["🧴 Palm Oil","₦3,000",3000]];
+let cart=0,total=0;
+let html='';
+items.forEach((it,i)=>{html+=`<div style="background:#fff;padding:15px;border-radius:15px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 5px #ddd"><span><b>${it[0]}</b><br>${it[1]}</span><button onclick="add(${it[2]})" style="padding:10px 20px;border-radius:10px;border:none;background:#2e7d32;color:#fff;font-weight:bold">+ ADD</button></div>`;});
+document.getElementById('items').innerHTML=html;
+function add(p){cart++;total+=p;document.getElementById('cart').innerText=cart;document.getElementById('total').innerText=total.toLocaleString();}
+</script></body></html>
