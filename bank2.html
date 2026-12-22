@@ -1,0 +1,39 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEV Bank 2.0</title></head>
+<body style="background:#0f2027;color:#fff;font-family:sans-serif;padding:15px;max-width:450px;margin:auto">
+<h1 style="text-align:center">🏦 DEV BANK 2.0</h1>
+<p style="text-align:center">Bauchi Best Bank - By Dev 👑</p>
+<div style="background:linear-gradient(135deg,#667eea,#764ba2);padding:20px;border-radius:20px">
+<p>💳 DEV CARD</p>
+<h2 style="letter-spacing:2px">5399 •••• •••• 2026</h2>
+<p>DEV - BAUCHI</p>
+<h1>Balance: ₦<span id="bal">50000</span></h1>
+<p>Account: 1234567890 - Dev</p>
+</div>
+<br>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center">
+<button onclick="showSend()" style="padding:15px;border-radius:15px;border:none;background:#00c853;color:#fff;font-weight:bold">💸 SEND</button>
+<button onclick="airtime()" style="padding:15px;border-radius:15px;border:none;background:#ff9100;color:#fff;font-weight:bold">📱 AIRTIME</button>
+<button onclick="saveMoney()" style="padding:15px;border-radius:15px;border:none;background:#2196f3;color:#fff;font-weight:bold">💰 SAVE</button>
+</div>
+<br>
+<div id="sendBox" style="background:#fff;color:#000;padding:15px;border-radius:15px;display:none">
+<h3>💸 Send Money</h3>
+<input id="toName" placeholder="Name e.g. Musa" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:5px 0;box-sizing:border-box">
+<input id="amount" type="number" placeholder="Amount e.g. 5000" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:5px 0;box-sizing:border-box">
+<button onclick="sendMoney()" style="width:100%;padding:12px;border-radius:10px;border:none;background:#00c853;color:#fff;font-weight:bold">SEND NOW</button>
+</div>
+<div style="background:#fff;color:#000;padding:15px;border-radius:15px;margin-top:10px">
+<h3>📜 Transactions</h3>
+<div id="history"><p>✅ Salary - ₦50,000 - Today</p></div>
+</div>
+<p id="msg" style="text-align:center"></p>
+<br><div style="text-align:center"><a href="index.html" style="color:#fff">⬅️ All Apps</a> | <a href="school.html" style="color:#fff">🎓 School</a></div>
+<script>
+let bal=50000;
+function showSend(){document.getElementById('sendBox').style.display='block';}
+function sendMoney(){let name=document.getElementById('toName').value||'Friend';let amt=parseInt(document.getElementById('amount').value);if(!amt||amt<=0){document.getElementById('msg').innerText='Enter amount!';return;}if(amt>bal){document.getElementById('msg').innerText='❌ Insufficient balance!';return;}bal-=amt;document.getElementById('bal').innerText=bal.toLocaleString();document.getElementById('history').innerHTML='<p>💸 Sent ₦'+amt.toLocaleString()+' to '+name+' - Now</p>'+document.getElementById('history').innerHTML;document.getElementById('msg').innerText='✅ Sent ₦'+amt.toLocaleString()+' to '+name+'!';document.getElementById('sendBox').style.display='none';}
+function airtime(){let amt=prompt('How much airtime? e.g. 500');if(amt){bal-=parseInt(amt);document.getElementById('bal').innerText=bal.toLocaleString();document.getElementById('history').innerHTML='<p>📱 Airtime ₦'+amt+' - Now</p>'+document.getElementById('history').innerHTML;document.getElementById('msg').innerText='✅ Airtime ₦'+amt+' bought!';}}
+function saveMoney(){bal+=5000;document.getElementById('bal').innerText=bal.toLocaleString();document.getElementById('history').innerHTML='<p>💰 Saved ₦5,000 - Now</p>'+document.getElementById('history').innerHTML;document.getElementById('msg').innerText='💰 +₦5,000 saved! Good boy!';}
+</script></body></html>
