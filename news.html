@@ -1,14 +1,31 @@
 <!DOCTYPE html><html><head>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dev News</title></head>
-<body style="background:#f8f9fa;font-family:sans-serif;padding:15px">
-<h1 style="text-align:center">📰 DEV NEWS</h1>
-<p style="text-align:center">Breaking News! 🔥</p>
-<div style="background:#fff;padding:15px;border-radius:15px;margin:10px 0;box-shadow:0 2px 5px #ddd"><h3>🏆 Dev Builds 14 Apps!</h3><p>Young developer from Makama New Extension, Bauchi builds 14 apps in one day! World shocked! 😱</p><small>🔴 LIVE • 2 mins ago</small></div>
-<div style="background:#fff;padding:15px;border-radius:15px;margin:10px 0;box-shadow:0 2px 5px #ddd"><h3>⚽ Nigeria Wins Match!</h3><p>Super Eagles win 3-0! Fans celebrate for Zango! 🎉</p><small>1 hour ago</small></div>
-<div style="background:#fff;padding:15px;border-radius:15px;margin:10px 0;box-shadow:0 2px 5px #ddd"><h3>🍔 Dev Food Sells 1000 Burgers!</h3><p>Dev Food becomes number 1 food app in Makama New Extension, Bauchi! 🔥</p><small>3 hours ago</small></div>
-<div style="background:#fff;padding:15px;border-radius:15px;margin:10px 0;box-shadow:0 2px 5px #ddd"><h3>🎮 New Game Released!</h3><p>Dev releases 35 games! Children happy everywhere! 🎮</p><small>5 hours ago</small></div>
-<div style="background:#fff;padding:15px;border-radius:15px;margin:10px 0;box-shadow:0 2px 5px #ddd"><h3>🌧️ Weather: Sunny in Makama New Extension, Bauchi</h3><p>Good weather today! Go play outside! ☀️</p><small>Today</small></div>
-<div style="background:#fff;padding:15px;border-radius:15px;margin:10px 0;box-shadow:0 2px 5px #ddd"><h3>🚕 Dev Bolt Cheap Rides!</h3><p>Bus to Zango now only ₦300! Cheapest in town! 🚌</p><small>Today</small></div>
-<br><p style="text-align:center"><a href="index.html">⬅️ Games</a> | <a href="draw.html">🎨 Draw</a> | <a href="taxi.html">🚕 Taxi</a></p>
-</body></html>
+<title>Bauchi News</title></head>
+<body style="background:#f5f5f5;color:#333;font-family:sans-serif;padding:10px;max-width:500px;margin:auto">
+<div style="background:#d32f2f;color:#fff;padding:15px;border-radius:15px;text-align:center"><h1 style="margin:0">📰 BAUCHI NEWS</h1><p style="margin:0">Breaking News - By Dev 👑 | <span id="today"></span></p></div>
+<br>
+<div style="display:flex;gap:5px;overflow-x:auto">
+<button onclick="filterNews('all')" style="padding:8px 15px;border-radius:20px;border:none;background:#d32f2f;color:#fff;font-weight:bold">All</button>
+<button onclick="filterNews('football')" style="padding:8px 15px;border-radius:20px;border:none;background:#fff">⚽ Football</button>
+<button onclick="filterNews('gist')" style="padding:8px 15px;border-radius:20px;border:none;background:#fff">🔥 Gist</button>
+<button onclick="filterNews('school')" style="padding:8px 15px;border-radius:20px;border:none;background:#fff">🎓 School</button>
+</div>
+<br>
+<div id="feed">
+<div class="news football" style="background:#fff;padding:15px;border-radius:15px;margin-bottom:10px"><span style="background:#4caf50;color:#fff;padding:3px 10px;border-radius:10px;font-size:12px">⚽ FOOTBALL</span><h3 style="margin:8px 0">BREAKING: Bauchi FC Win 3-0! Dev Score Hat-trick! 🏆</h3><p>Bauchi FC beat Kano Pillars 3-0 for Tafawa Balewa Stadium! Dev score 3 goals, crowd go crazy!</p><p style="color:#888;font-size:12px">👁️ 10K views • 2 hrs ago • By Dev Reporter</p></div>
+<div class="news gist" style="background:#fff;padding:15px;border-radius:15px;margin-bottom:10px"><span style="background:#ff9800;color:#fff;padding:3px 10px;border-radius:10px;font-size:12px">🔥 GIST</span><h3 style="margin:8px 0">Dev Build 58 Apps! Bauchi Shock! 😱</h3><p>Small boy from Bauchi build 58 apps in 1 website! Everybody dey talk about am! Na wa!</p><p style="color:#888;font-size:12px">👁️ 50K views • 5 hrs ago • By Bauchi Gist</p></div>
+<div class="news school" style="background:#fff;padding:15px;border-radius:15px;margin-bottom:10px"><span style="background:#2196f3;color:#fff;padding:3px 10px;border-radius:10px;font-size:12px">🎓 SCHOOL</span><h3 style="margin:8px 0">WAEC Result Out! Bauchi Students Pass Well! 📚</h3><p>Many Bauchi students pass WAEC this year! Teachers happy! Parents happy!</p><p style="color:#888;font-size:12px">👁️ 5K views • 1 day ago</p></div>
+<div class="news football" style="background:#fff;padding:15px;border-radius:15px;margin-bottom:10px"><span style="background:#4caf50;color:#fff;padding:3px 10px;border-radius:10px;font-size:12px">⚽ FOOTBALL</span><h3 style="margin:8px 0">Super Eagles Go Win World Cup! 🇳🇬</h3><p>Nigeria Super Eagles ready for World Cup! Osimhen, Lookman, everybody ready!</p><p style="color:#888;font-size:12px">👁️ 8K views • 1 day ago</p></div>
+</div>
+<br>
+<div style="background:#fff;padding:15px;border-radius:15px">
+<h3>✍️ Report News!</h3>
+<input id="newsTitle" placeholder="News headline..." style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin:5px 0;box-sizing:border-box">
+<button onclick="postNews()" style="width:100%;padding:12px;border-radius:10px;border:none;background:#d32f2f;color:#fff;font-weight:bold">PUBLISH NEWS!</button>
+</div>
+<br><div style="text-align:center"><a href="index.html">⬅️ All Apps</a> | <a href="store.html">🎮 Game Store</a></div>
+<script>
+document.getElementById('today').innerText=new Date().toDateString();
+function filterNews(cat){document.querySelectorAll('.news').forEach(n=>{n.style.display=(cat=='all'||n.classList.contains(cat))?'block':'none';});}
+function postNews(){let t=document.getElementById('newsTitle').value.trim();if(!t){alert('Write headline first!');return;}let f=document.getElementById('feed');let d=document.createElement('div');d.className='news gist';d.style.cssText='background:#fff;padding:15px;border-radius:15px;margin-bottom:10px';d.innerHTML='<span style="background:#ff9800;color:#fff;padding:3px 10px;border-radius:10px;font-size:12px">🔥 GIST</span><h3 style="margin:8px 0">'+t+'</h3><p>Reported by Dev! Bauchi News!</p><p style="color:#888;font-size:12px">👁️ 1 view • Now • By You</p>';f.prepend(d);document.getElementById('newsTitle').value='';alert('📰 News Published! You be Reporter!');}
+</script></body></html>
