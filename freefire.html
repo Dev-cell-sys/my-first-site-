@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Fire Bauchi</title></head>
+<body style="background:#1a1a1a;color:#fff;font-family:sans-serif;padding:10px;text-align:center">
+<h1>🔫 FREE FIRE BAUCHI!</h1>
+<p>🏆 Kills: <b id="kills">0</b> | ❤️ HP: <b id="hp">100</b> | 💰 Coins: <b id="coins">0</b> | 🔫 Ammo: <b id="ammo">30</b></p>
+<div style="background:#2d5016;width:100%;max-width:400px;height:350px;margin:auto;border:3px solid #ff6b00;border-radius:15px;position:relative;overflow:hidden">
+<div style="position:absolute;top:10px;left:10px">🌳</div><div style="position:absolute;top:10px;right:10px">🌳</div><div style="position:absolute;bottom:10px;left:10px">🏠</div><div style="position:absolute;bottom:10px;right:10px">🌳</div>
+<div id="player" style="position:absolute;left:180px;top:280px;font-size:40px">🪖</div>
+<div id="enemy" style="position:absolute;left:150px;top:50px;font-size:40px">😈</div>
+<div id="enemy2" style="position:absolute;left:50px;top:120px;font-size:35px">👹</div>
+<div id="bullet" style="position:absolute;left:195px;top:260px;font-size:25px;display:none">🔥</div>
+</div>
+<br>
+<button onclick="shoot()" style="padding:18px 40px;border-radius:15px;border:none;background:#f44336;color:#fff;font-size:20px;font-weight:bold">🔫 SHOOT!</button>
+<br><br>
+<div style="display:flex;justify-content:center;gap:10px">
+<button onclick="moveP(-30,0)" style="padding:15px 20px;border-radius:10px;border:none;background:#ffeb3b;font-weight:bold">⬅️</button>
+<button onclick="moveP(30,0)" style="padding:15px 20px;border-radius:10px;border:none;background:#ffeb3b;font-weight:bold">➡️</button>
+<button onclick="reload()" style="padding:15px 20px;border-radius:10px;border:none;background:#4caf50;color:#fff;font-weight:bold">🔄 RELOAD</button>
+<button onclick="heal()" style="padding:15px 20px;border-radius:10px;border:none;background:#2196f3;color:#fff;font-weight:bold">💊 HEAL</button>
+</div>
+<p id="msg"></p>
+<button onclick="alert('Mission: Kill 10 enemies to be BOOYAH! 🏆')" style="padding:12px 25px;border-radius:15px;border:none;background:#9c27b0;color:#fff;font-weight:bold">🎯 MISSION</button>
+<br><br><a href="index.html" style="color:#fff">⬅️ Games</a> | <a href="gta2.html" style="color:#fff">🚁 GTA 2</a>
+<script>
+let px=180,kills=0,hp=100,coins=0,ammo=30,ex=150,ey=50,ex2=50,ey2=120;
+function moveP(dx,dy){px=Math.max(0,Math.min(360,px+dx));document.getElementById('player').style.left=px+'px';}
+function shoot(){if(ammo<=0){document.getElementById('msg').innerText='No ammo! Press RELOAD!';return;}ammo--;document.getElementById('ammo').innerText=ammo;let b=document.getElementById('bullet');b.style.display='block';b.style.left=(px+15)+'px';b.style.top='260px';setTimeout(()=>{b.style.top='60px';},50);setTimeout(()=>{b.style.display='none';let hit=false;if(Math.abs(px-ex)<50){hit=true;ex=Math.floor(Math.random()*340);ey=Math.floor(Math.random()*150);document.getElementById('enemy').style.left=ex+'px';document.getElementById('enemy').style.top=ey+'px';}else if(Math.abs(px-ex2)<50){hit=true;ex2=Math.floor(Math.random()*340);ey2=Math.floor(Math.random()*150);document.getElementById('enemy2').style.left=ex2+'px';document.getElementById('enemy2').style.top=ey2+'px';}if(hit){kills++;coins+=100;document.getElementById('kills').innerText=kills;document.getElementById('coins').innerText=coins;document.getElementById('msg').innerText='💥 HEADSHOT! +100 Coins!';if(kills>=10){document.getElementById('msg').innerText='🏆 BOOYAH! YOU WIN! Dev na Champion!';alert('BOOYAH! 🏆 You win Free Fire Bauchi!');}}else{document.getElementById('msg').innerText='Miss! Aim well!';}},300);}
+function reload(){ammo=30;document.getElementById('ammo').innerText=30;document.getElementById('msg').innerText='🔄 Reloaded!';}
+function heal(){if(coins>=50){coins-=50;hp=100;document.getElementById('coins').innerText=coins;document.getElementById('hp').innerText=100;document.getElementById('msg').innerText='💊 Healed! -50 Coins';}else{document.getElementById('msg').innerText='Need 50 coins to heal!';}}
+setInterval(()=>{if(Math.random()>0.7){hp-=5;document.getElementById('hp').innerText=hp;if(hp<=0){alert('You Died! Kills: '+kills);hp=100;kills=0;coins=0;document.getElementById('hp').innerText=100;document.getElementById('kills').innerText=0;document.getElementById('coins').innerText=0;}}},3000);
+</script></body></html>
