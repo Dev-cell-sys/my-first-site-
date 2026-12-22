@@ -1,23 +1,30 @@
 <!DOCTYPE html><html><head>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dev School</title></head>
-<body style="background:#eaf2f8;font-family:sans-serif;padding:15px;text-align:center">
-<h1>📚 DEV SCHOOL</h1>
-<p>Learn + Quiz! Score: <b id="score">0</b> ⭐</p>
-<div style="background:#fff;padding:15px;border-radius:20px;margin:10px 0"><h3>🧮 Maths Quiz</h3><p>What is 7 x 8 ?</p>
-<button onclick="ans(56,1)" style="padding:10px 20px;border-radius:10px;border:none;background:#3498db;color:#fff;margin:3px">56</button>
-<button onclick="ans(54,1)" style="padding:10px 20px;border-radius:10px;border:none;background:#3498db;color:#fff;margin:3px">54</button>
-<button onclick="ans(48,1)" style="padding:10px 20px;border-radius:10px;border:none;background:#3498db;color:#fff;margin:3px">48</button></div>
-<div style="background:#fff;padding:15px;border-radius:20px;margin:10px 0"><h3>🌍 Geography</h3><p>Capital of Nigeria?</p>
-<button onclick="ans('Bauchi',2)" style="padding:10px 20px;border-radius:10px;border:none;background:#2ecc71;color:#fff;margin:3px">Bauchi</button>
-<button onclick="ans('Lagos',2)" style="padding:10px 20px;border-radius:10px;border:none;background:#2ecc71;color:#fff;margin:3px">Lagos</button>
-<button onclick="ans('Kano',2)" style="padding:10px 20px;border-radius:10px;border:none;background:#2ecc71;color:#fff;margin:3px">Kano</button></div>
-<div style="background:#fff;padding:15px;border-radius:20px;margin:10px 0"><h3>🔬 Science</h3><p>Water is H2O? True or False?</p>
-<button onclick="ans('True',3)" style="padding:10px 20px;border-radius:10px;border:none;background:#9b59b6;color:#fff;margin:3px">True</button>
-<button onclick="ans('False',3)" style="padding:10px 20px;border-radius:10px;border:none;background:#9b59b6;color:#fff;margin:3px">False</button></div>
-<p id="msg" style="background:#f1c40f;padding:12px;border-radius:12px;font-weight:bold">Answer quiz to score! 🏆</p>
-<br><a href="index.html">⬅️ Games</a> | <a href="notes.html">📝 Notes</a> | <a href="music.html">🎵 Music</a>
+<title>Bauchi School</title></head>
+<body style="background:#e3f2fd;color:#333;font-family:sans-serif;padding:10px;text-align:center">
+<h1>🎓 BAUCHI SCHOOL!</h1>
+<p>Learn Maths, English, Coding! | 🏆 Score: <b id="score">0</b> | ⭐ Stars: <b id="stars">0</b></p>
+<div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
+<button onclick="show('maths')" style="padding:12px 20px;border-radius:15px;border:none;background:#2196f3;color:#fff;font-weight:bold">🔢 MATHS</button>
+<button onclick="show('english')" style="padding:12px 20px;border-radius:15px;border:none;background:#4caf50;color:#fff;font-weight:bold">📚 ENGLISH</button>
+<button onclick="show('coding')" style="padding:12px 20px;border-radius:15px;border:none;background:#ff9800;color:#fff;font-weight:bold">💻 CODING</button>
+<button onclick="show('quiz')" style="padding:12px 20px;border-radius:15px;border:none;background:#9c27b0;color:#fff;font-weight:bold">🧠 QUIZ</button>
+</div>
+<br>
+<div id="content" style="background:#fff;max-width:400px;margin:auto;padding:20px;border-radius:15px;box-shadow:0 4px 10px rgba(0,0,0,0.1);text-align:left">
+<h2>Welcome Dev! 👋</h2><p>Pick subject above to learn!</p><p>🏆 Score points, collect stars, become Bauchi Genius!</p>
+</div>
+<br><a href="index.html" style="color:#333">⬅️ All Apps</a> | <a href="verse.html" style="color:#333">🌍 BauchiVerse</a>
 <script>
-let s=0;let done={};
-function ans(v,q){if(done[q])return alert('You don answer this one!');done[q]=1;let ok=(q==1&&v==56)||(q==2&&v=='Bauchi')||(q==3&&v=='True');if(ok){s+=10;document.getElementById('score').innerText=s;document.getElementById('msg').innerHTML='✅ Correct! +10 points! Total: '+s;}else{document.getElementById('msg').innerHTML='❌ Wrong! Try next one!';}if(Object.keys(done).length==3)alert('Quiz Done! Your Score: '+s+'/30 🏆');}
+let score=0,stars=0;
+function add(p){score+=p;document.getElementById('score').innerText=score;if(score%100==0){stars++;document.getElementById('stars').innerText=stars;alert('⭐ Star! You get '+stars+' stars! Genius!');}}
+function show(s){let c=document.getElementById('content');
+if(s=='maths'){let a=Math.floor(Math.random()*20)+1,b=Math.floor(Math.random()*20)+1;c.innerHTML='<h2>🔢 Maths Quiz</h2><p style="font-size:24px">'+a+' + '+b+' = ?</p><input id="ans" type="number" style="padding:12px;border-radius:10px;border:2px solid #2196f3;font-size:18px;width:100px"><button onclick="checkMaths('+a+','+b+')" style="padding:12px 20px;border-radius:10px;border:none;background:#2196f3;color:#fff;font-weight:bold;margin-left:5px">Check</button><p id="m"></p><p>💡 Tip: Add small small!</p>';}
+if(s=='english'){c.innerHTML='<h2>📚 English</h2><p><b>Question:</b> What is plural of <b>Child</b>?</p><button onclick="checkEng(this,\'Children\')" style="padding:10px 15px;margin:5px;border-radius:10px;border:none;background:#eee">Childs</button><button onclick="checkEng(this,\'Children\')" style="padding:10px 15px;margin:5px;border-radius:10px;border:none;background:#eee">Children</button><button onclick="checkEng(this,\'Children\')" style="padding:10px 15px;margin:5px;border-radius:10px;border:none;background:#eee">Childes</button><p id="m"></p><p>💡 Tip: Some words change totally!</p>';}
+if(s=='coding'){c.innerHTML='<h2>💻 Coding - Lesson 1</h2><p>HTML na language to build website!</p><div style="background:#263238;color:#a5d6a7;padding:15px;border-radius:10px;font-family:monospace">&lt;h1&gt;Hello Bauchi!&lt;/h1&gt;<br>&lt;p&gt;I be Dev!&lt;/p&gt;</div><p>Copy this, paste for your site! You don code!</p><button onclick="add(20);document.getElementById(\'m\').innerText=\'✅ +20! You learn HTML!\'; " style="padding:12px 20px;border-radius:10px;border:none;background:#ff9800;color:#fff;font-weight:bold">I Learn Am! +20</button><p id="m"></p>';}
+if(s=='quiz'){c.innerHTML='<h2>🧠 General Quiz</h2><p><b>Capital of Nigeria?</b></p><button onclick="checkQuiz(this,\'Abuja\')" style="padding:10px 15px;margin:5px;border-radius:10px;border:none;background:#eee">Lagos</button><button onclick="checkQuiz(this,\'Abuja\')" style="padding:10px 15px;margin:5px;border-radius:10px;border:none;background:#eee">Abuja</button><button onclick="checkQuiz(this,\'Abuja\')" style="padding:10px 15px;margin:5px;border-radius:10px;border:none;background:#eee">Bauchi</button><p id="m"></p>';}
+}
+function checkMaths(a,b){let v=document.getElementById('ans').value;if(parseInt(v)==a+b){document.getElementById('m').innerText='✅ Correct! Genius! +20';add(20);}else{document.getElementById('m').innerText='❌ Try again! '+a+' + '+b+' = ?';}}
+function checkEng(btn,correct){let t=btn.innerText;if(t==correct){document.getElementById('m').innerText='✅ Correct! Children! +20';add(20);}else{document.getElementById('m').innerText='❌ Wrong! Try again!';}}
+function checkQuiz(btn,correct){if(btn.innerText==correct){document.getElementById('m').innerText='✅ Correct! Abuja! +20';add(20);}else{document.getElementById('m').innerText='❌ Wrong! Try again!';}}
 </script></body></html>
