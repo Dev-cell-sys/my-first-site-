@@ -1,0 +1,29 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dev Bank</title></head>
+<body style="background:#0a2a1a;color:#fff;text-align:center;font-family:sans-serif;padding:20px">
+<h1>🏦 DEV BANK</h1>
+<p style="color:#aaa">Welcome, Dev 👑</p>
+<div style="background:linear-gradient(135deg,#00e5a0,#00bfff);color:#000;padding:25px;border-radius:25px">
+<p>ACCOUNT BALANCE</p>
+<h1 style="font-size:40px;margin:5px">₦<span id="bal">50000</span></h1>
+<p>Acc: 1234567890 • Dev</p>
+</div>
+<br>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<button onclick="send()" style="padding:15px;border-radius:20px;border:none;background:#ffcc00;font-weight:bold;font-size:16px">💸 SEND</button>
+<button onclick="addMoney()" style="padding:15px;border-radius:20px;border:none;background:#fff;font-weight:bold;font-size:16px">➕ ADD MONEY</button>
+<button onclick="airtime()" style="padding:15px;border-radius:20px;border:none;background:#ff6b6b;color:#fff;font-weight:bold;font-size:16px">📱 AIRTIME</button>
+<button onclick="save()" style="padding:15px;border-radius:20px;border:none;background:#9b59b6;color:#fff;font-weight:bold;font-size:16px">🐖 SAVE</button>
+</div>
+<br><h3>📜 History</h3>
+<p id="hist" style="text-align:left;background:#222;padding:15px;border-radius:15px">No transactions yet</p>
+<br><a href="index.html" style="color:#fff">⬅️ Back to Games</a> | <a href="shop.html" style="color:#fff">🛒 Shop</a>
+<script>
+let bal=50000, hist=[];
+function show(){document.getElementById('bal').textContent=bal.toLocaleString();document.getElementById('hist').innerHTML=hist.length?hist.join('<br>'):'No transactions yet';}
+function send(){let amt=prompt('How much to send?');let who=prompt('To who?');amt=parseInt(amt);if(!amt||amt>bal){alert('Not enough money! 😤');return;}bal-=amt;hist.unshift('💸 Sent ₦'+amt.toLocaleString()+' to '+who);show();alert('Sent ₦'+amt.toLocaleString()+' to '+who+' ✅');}
+function addMoney(){let amt=prompt('How much to add?');amt=parseInt(amt);if(!amt)return;bal+=amt;hist.unshift('➕ Added ₦'+amt.toLocaleString());show();alert('Added ₦'+amt.toLocaleString()+' ✅');}
+function airtime(){let amt=prompt('Airtime amount? (500, 1000, 2000)');amt=parseInt(amt);if(!amt||amt>bal){alert('Not enough!');return;}bal-=amt;hist.unshift('📱 Airtime ₦'+amt.toLocaleString());show();alert('Airtime ₦'+amt.toLocaleString()+' bought ✅');}
+function save(){let amt=prompt('How much to save?');amt=parseInt(amt);if(!amt||amt>bal){alert('Not enough!');return;}bal-=amt;hist.unshift('🐖 Saved ₦'+amt.toLocaleString());show();alert('Saved ₦'+amt.toLocaleString()+' 🐖');}
+</script></body></html>
