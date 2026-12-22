@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coin Flip</title></head>
+<body style="background:#111;color:#fff;text-align:center;font-family:sans-serif;padding:20px">
+<h1>🪙 COIN FLIP</h1>
+<p>Dev: <span id="ys">0</span> | Dan: <span id="cs">0</span></p>
+<p id="msg" style="font-size:22px">Pick Heads or Tails!</p>
+<div id="coin" style="font-size:100px">🪙</div>
+<button onclick="f('Heads')" style="padding:20px 30px;font-size:20px;border-radius:20px;margin:5px">Heads</button>
+<button onclick="f('Tails')" style="padding:20px 30px;font-size:20px;border-radius:20px;margin:5px">Tails</button>
+<br><br><button onclick="location.reload()" style="padding:12px 25px;border-radius:20px;border:none;background:#00e5a0;font-weight:bold">🔄 PLAY AGAIN</button>
+<br><br><a href="index.html" style="color:#fff">⬅️ Back</a>
+<script>
+let ys=0,cs=0;
+function f(p){let r=Math.random()<0.5?'Heads':'Tails';
+document.getElementById('coin').textContent=r==='Heads'?'👑':'🦅';
+if(p===r){ys++;document.getElementById('msg').textContent='You win! E be '+r+' 🎉';}
+else{cs++;document.getElementById('msg').textContent='Dan win! E be '+r+' 😤';}
+document.getElementById('ys').textContent=ys;
+document.getElementById('cs').textContent=cs;
+if(ys>=3){alert('DEV WIN! 🏆');}
+if(cs>=3){alert('DAN WIN! Rematch!');}}
+</script></body></html>
