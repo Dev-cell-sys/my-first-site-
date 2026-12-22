@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dice Battle</title></head>
+<body style="background:#111;color:#fff;text-align:center;font-family:sans-serif;padding:20px">
+<h1>🎲 DICE BATTLE</h1>
+<p>You: <span id="ys">0</span> | Computer: <span id="cs">0</span></p>
+<p id="msg" style="font-size:22px">Tap ROLL!</p>
+<div style="font-size:80px">
+<span id="yd">🎲</span> VS <span id="cd">🎲</span>
+</div>
+<button onclick="roll()" style="padding:20px 40px;font-size:22px;border-radius:20px;border:none;background:#ffd700;font-weight:bold">🎲 ROLL!</button>
+<br><br><button onclick="location.reload()" style="padding:12px 25px;border-radius:20px;border:none;background:#00e5a0;font-weight:bold">🔄 PLAY AGAIN</button>
+<br><br><a href="index.html" style="color:#fff">⬅️ Back</a>
+<script>
+let ys=0,cs=0;
+let dice=['⚀','⚁','⚂','⚃','⚄','⚅'];
+function roll(){let y=Math.floor(Math.random()*6);let c=Math.floor(Math.random()*6);
+document.getElementById('yd').textContent=dice[y];
+document.getElementById('cd').textContent=dice[c];
+if(y>c){ys++;document.getElementById('msg').textContent='You win this round! 🎉';}
+else if(c>y){cs++;document.getElementById('msg').textContent='Computer win
