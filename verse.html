@@ -1,0 +1,26 @@
+<!DOCTYPE html><html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BauchiVerse</title></head>
+<body style="background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;font-family:sans-serif;padding:10px;text-align:center">
+<h1>🌍 BAUCHIVERSE!</h1>
+<p>Welcome to Dev's World! Choose your world!</p>
+<p>🪙 Your Coins: <b id="coins">1000</b> | 🏆 Level: <b id="level">1</b> Explorer</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:400px;margin:auto">
+<a href="gta.html" style="background:#ff5722;padding:20px;border-radius:15px;color:#fff;text-decoration:none"><div style="font-size:40px">🚗</div><b>GTA City</b><br>Drive Bauchi</a>
+<a href="gta2.html" style="background:#2196f3;padding:20px;border-radius:15px;color:#fff;text-decoration:none"><div style="font-size:40px">🚁</div><b>Sky City</b><br>Fly Helicopter</a>
+<a href="freefire.html" style="background:#f44336;padding:20px;border-radius:15px;color:#fff;text-decoration:none"><div style="font-size:40px">🔫</div><b>War Zone</b><br>Free Fire</a>
+<a href="pubg.html" style="background:#4caf50;padding:20px;border-radius:15px;color:#fff;text-decoration:none"><div style="font-size:40px">🪂</div><b>Battle Island</b><br>PUBG</a>
+<a href="fifa.html" style="background:#00bcd4;padding:20px;border-radius:15px;color:#fff;text-decoration:none"><div style="font-size:40px">⚽</div><b>Stadium</b><br>FIFA Bauchi</a>
+<a href="temple.html" style="background:#ff9800;padding:20px;border-radius:15px;color:#fff;text-decoration:none"><div style="font-size:40px">🏃</div><b>Jungle</b><br>Temple Run</a>
+<a href="subway.html" style="background:#9c27b0;padding:20px;border-radius:15px;color:#fff;text-decoration:none"><div style="font-size:40px">🚇</div><b>Subway</b><br>Surfers</a>
+<a href="candy.html" style="background:#e91e63;padding:20px;border-radius:15px;color:#fff;text-decoration:none"><div style="font-size:40px">🍬</div><b>Candy Land</b><br>Candy Crush</a>
+<a href="ludo.html" style="background:#ffeb3b;padding:20px;border-radius:15px;color:#333;text-decoration:none"><div style="font-size:40px">🎲</div><b>Ludo House</b><br>Ludo</a>
+<a href="boss.html" style="background:#000;padding:20px;border-radius:15px;color:gold;text-decoration:none;border:2px solid gold"><div style="font-size:40px">👹</div><b>Boss Castle</b><br>Final Boss</a>
+</div>
+<br>
+<button onclick="daily()" style="padding:15px 30px;border-radius:25px;border:none;background:gold;font-weight:bold;font-size:16px">🎁 DAILY REWARD +500 Coins!</button>
+<p id="msg"></p>
+<br><a href="index.html" style="color:#fff">⬅️ All 52 Apps</a> | <a href="chatbot.html" style="color:#fff">🤖 Ask DEV AI</a>
+<script>
+let coins=1000;function daily(){coins+=500;document.getElementById('coins').innerText=coins;document.getElementById('msg').innerText='🎁 +500 Coins! You get '+coins+' coins!';if(coins>=2000){document.getElementById('level').innerText='2 - Bauchi King';}}
+</script></body></html>
