@@ -1,0 +1,12 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dev BMI Calculator</title></head>
+<body style="background:#0a0a0a;color:#00ff00;font-family:monospace;padding:15px;max-width:400px;margin:auto;text-align:center">
+<h1>💪 BMI CALCULATOR</h1>
+<p>Weight (kg):</p><input type="number" id="w" placeholder="e.g 60" style="padding:15px;border-radius:15px;background:#222;color:#fff;border:1px solid #00ff00;width:80%;font-size:16px">
+<p>Height (cm):</p><input type="number" id="h" placeholder="e.g 170" style="padding:15px;border-radius:15px;background:#222;color:#fff;border:1px solid #00ff00;width:80%;font-size:16px">
+<br><br><button onclick="calc()" style="padding:15px 30px;border-radius:15px;background:#00ff00;border:none;font-weight:bold">CALCULATE 💪</button>
+<p id="r" style="background:#111;padding:20px;border-radius:15px;font-size:18px">Your BMI go show here</p>
+<br><a href="index.html" style="color:#00ff00">⬅️ All Apps</a>
+<script>
+function calc(){let w=document.getElementById('w').value;let h=document.getElementById('h').value/100;if(!w||!h){alert('Enter weight & height!');return}let bmi=(w/(h*h)).toFixed(1);let msg=bmi<18.5?"Underweight - Eat well! 🍲":bmi<25?"Healthy! Perfect! ✅":bmi<30?"Overweight - Exercise small 🏃":"Obese - See doctor 🙏";document.getElementById('r').innerHTML="BMI: <b>"+bmi+"</b><br>"+msg}
+</script>
+</body></html>
