@@ -1,23 +1,15 @@
-<!DOCTYPE html><html><head>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Coin Flip</title></head>
-<body style="background:#111;color:#fff;text-align:center;font-family:sans-serif;padding:20px">
-<h1>🪙 COIN FLIP</h1>
-<p>Dev: <span id="ys">0</span> | Dan: <span id="cs">0</span></p>
-<p id="msg" style="font-size:22px">Pick Heads or Tails!</p>
-<div id="coin" style="font-size:100px">🪙</div>
-<button onclick="f('Heads')" style="padding:20px 30px;font-size:20px;border-radius:20px;margin:5px">Heads</button>
-<button onclick="f('Tails')" style="padding:20px 30px;font-size:20px;border-radius:20px;margin:5px">Tails</button>
-<br><br><button onclick="location.reload()" style="padding:12px 25px;border-radius:20px;border:none;background:#00e5a0;font-weight:bold">🔄 PLAY AGAIN</button>
-<br><br><a href="index.html" style="color:#fff">⬅️ Back</a>
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dev Coin Flip</title></head>
+<body style="background:#0a0a0a;color:#00ff00;font-family:monospace;padding:15px;max-width:400px;margin:auto;text-align:center">
+<h1>🪙 DEV COIN FLIP</h1>
+<p>Wins: <span id="w">0</span> | Losses: <span id="l">0</span></p>
+<p id="coin" style="font-size:80px">🪙</p>
+<p id="res" style="font-size:22px;background:#111;padding:20px;border-radius:15px">Pick Head or Tail!</p>
+<div style="display:flex;gap:10px;justify-content:center">
+<button onclick="flip('HEAD')" style="padding:15px 30px;border-radius:15px;background:#00ff00;border:none;font-weight:bold">HEAD 👤</button>
+<button onclick="flip('TAIL')" style="padding:15px 30px;border-radius:15px;background:#222;color:#fff;border:1px solid #00ff00;font-weight:bold">TAIL 🪙</button>
+</div><br><a href="index.html" style="color:#00ff00">⬅️ All Apps</a>
 <script>
-let ys=0,cs=0;
-function f(p){let r=Math.random()<0.5?'Heads':'Tails';
-document.getElementById('coin').textContent=r==='Heads'?'👑':'🦅';
-if(p===r){ys++;document.getElementById('msg').textContent='You win! E be '+r+' 🎉';}
-else{cs++;document.getElementById('msg').textContent='Dan win! E be '+r+' 😤';}
-document.getElementById('ys').textContent=ys;
-document.getElementById('cs').textContent=cs;
-if(ys>=3){alert('DEV WIN! 🏆');}
-if(cs>=3){alert('DAN WIN! Rematch!');}}
-</script></body></html>
+let w=0,l=0;
+function flip(p){let r=Math.random()<0.5?'HEAD':'TAIL';document.getElementById('coin').innerText=r=='HEAD'?'👤':'🪙';let win=p==r;if(win){w++;document.getElementById('res').innerText="YOU WIN! 🏆 E be "+r}else{l++;document.getElementById('res').innerText="YOU LOSE! 😢 E be "+r}document.getElementById('w').innerText=w;document.getElementById('l').innerText=l;}
+</script>
+</body></html>
