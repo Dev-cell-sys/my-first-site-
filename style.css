@@ -1,0 +1,6 @@
+body{background:#0a0a0a!important;color:#fff!important;font-family:Arial,sans-serif!important}
+h1{font-size:32px!important;background:linear-gradient(90deg,#FFD700,#FF6B00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-align:center}
+input{border:2px solid #FFD700!important;border-radius:20px!important;padding:14px!important;background:#1a1a1a!important;color:#fff!important;width:90%!important}
+a{background:#1a1a1a;border:1px solid #333;border-radius:15px!important;padding:15px!important;display:block;text-decoration:none!important;color:#fff!important;font-weight:bold;transition:0.2s}
+a:hover{background:#FFD700!important;color:#000!important;transform:scale(1.03)}
+a:active{transform:scale(0.98)}
