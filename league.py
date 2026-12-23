@@ -1,0 +1,9 @@
+import pathlib
+p=pathlib.Path("index.html")
+t=p.read_text()
+box='<div style="background:linear-gradient(90deg,#FFD700,#FF6B00);color:#000;border-radius:15px;padding:15px;margin:15px;text-align:center"><h3>🏆 EMPIRE LEAGUE - SEASON 1!</h3><p>Win 3 Battles in a row = CHAMPION!</p><p>Prize: <b>1000 Coins + 👑 CHAMPION BADGE!</b></p><p>Your Wins in a row: <b id="leagueWins">0</b> / 3</p><button onclick="playLeague()" style="background:#000;color:#FFD700;border:none;padding:12px 25px;border-radius:10px;font-weight:bold;font-size:16px">⚔️ PLAY BATTLE!</button><p id="leagueMsg" style="font-weight:bold;margin-top:10px"></p><p id="leagueBadge" style="font-size:20px"></p></div>'
+script='<script>let leagueWins=parseInt(localStorage.getItem("leagueWins")||0);function playLeague(){let enemies=["Dragon Boss 🐉","Shadow King 👻","Fire Demon 🔥","Dark Knight ⚔️"];let e=enemies[Math.floor(Math.random()*enemies.length)];let win=Math.random()>0.4;if(win){leagueWins++;localStorage.setItem("leagueWins",leagueWins);if(leagueWins>=3){let c=parseInt(localStorage.getItem("coins")||0)+1000;localStorage.setItem("coins",c);localStorage.setItem("leagueWins",0);leagueWins=0;document.getElementById("leagueMsg").textContent="CHAMPION!!! 🏆 You beat "+e+" + 2 others! +1000 Coins!";document.getElementById("leagueBadge").textContent="👑 CHAMPION BADGE UNLOCKED! 👑";}else{document.getElementById("leagueMsg").textContent="You beat "+e+"! 🔥 "+leagueWins+"/3 wins! Keep going!";}}else{leagueWins=0;localStorage.setItem("leagueWins",0);document.getElementById("leagueMsg").textContent=e+" beat you! 😭 Start again! 0/3";}document.getElementById("leagueWins").textContent=leagueWins;}document.getElementById("leagueWins").textContent=leagueWins;</script>'
+if "EMPIRE LEAGUE" not in t:
+    t=t.replace("</body>",box+script+"</body>")
+    p.write_text(t)
+print("League Added!")
