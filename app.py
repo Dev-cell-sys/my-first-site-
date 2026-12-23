@@ -1,13 +1,12 @@
-import pathlib, json
+import pathlib
 p=pathlib.Path("index.html")
 t=p.read_text()
-# Add manifest link + install button
-if "manifest.json" not in t:
-    t=t.replace("</head>",'<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#FFD700"><meta name="mobile-web-app-capable" content="yes"></head>')
-    install='<div style="background:#fff;color:#000;border-radius:15px;padding:15px;margin:15px;text-align:center"><h3>📱 DOWNLOAD EMPIRE APP!</h3><p>Install Empire for your phone - Play like real app!</p><button onclick="installApp()" style="background:#000;color:#FFD700;border:none;padding:12px 25px;border-radius:10px;font-weight:bold;font-size:16px">📲 INSTALL APP NOW</button><p style="font-size:12px;color:#666">On Android: Press ⋮ > Add to Home Screen<br>On iPhone: Press Share ⬆️ > Add to Home Screen</p></div>'
-    script='<script>let deferred=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;});function installApp(){if(deferred){deferred.prompt();}else{alert("To Install:\\nAndroid: Press ⋮ (3 dots) > Add to Home Screen\\niPhone: Press Share > Add to Home Screen\\nThen Empire go show for your phone like real App! 📱");}}</script>'
-    t=t.replace("</body>",install+script+"</body>")
+box='<div style="background:#000;color:#fff;border:2px solid #FFD700;border-radius:15px;padding:15px;margin:15px;text-align:center"><h3>📱 EMPIRE APP - INSTALL NOW!</h3><p>Make Empire like real App on your phone!</p><button onclick="installApp()" style="background:#FFD700;color:#000;border:none;padding:12px 25px;border-radius:10px;font-weight:bold;font-size:16px">📲 INSTALL EMPIRE APP</button><p id="appMsg" style="font-weight:bold;margin-top:10px;color:#00FF00"></p><p style="font-size:12px;color:#aaa">Android: Menu (3 dots) → Add to Home Screen<br>iPhone: Share → Add to Home Screen</p></div>'
+script='<script>function installApp(){document.getElementById("appMsg").textContent="Follow this: Menu (3 dots) → Add to Home Screen → Empire App go show for your phone like WhatsApp! 📱👑";alert("📱 HOW TO INSTALL:\\n\\nANDROID: Press 3 dots (top right) → Add to Home Screen → Install\\n\\nIPHONE: Press Share button → Add to Home Screen\\n\\nEmpire go be real App! 👑");}</script>'
+if "EMPIRE APP" not in t:
+    t=t.replace("</body>",box+script+"</body>")
     p.write_text(t)
-# Create manifest.json
-pathlib.Path("manifest.json").write_text(json.dumps({"name":"Dev Empire","short_name":"Empire","start_url":"./index.html","display":"standalone","background_color":"#000000","theme_color":"#FFD700","icons":[{"src":"https://cdn-icons-png.flaticon.com/512/3135/3135715.png","sizes":"512x512","type":"image/png"}]}))
-print("App Ready!")
+print("App Added!")
+# Make PWA Manifest
+pathlib.Path("manifest.json").write_text(\'{"name":"Dev Empire","short_name":"Empire","display":"standalone","background_color":"#000","theme_color":"#FFD700","start_url":"."}\')
+print("Manifest Done!")
