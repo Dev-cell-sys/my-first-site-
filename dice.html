@@ -1,28 +1,16 @@
-<!DOCTYPE html><html><head>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dice Battle</title></head>
-<body style="background:#111;color:#fff;text-align:center;font-family:sans-serif;padding:20px">
-<h1>🎲 DICE BATTLE 🔊</h1>
-<p>You: <span id="ys">0</span> | Computer: <span id="cs">0</span></p>
-<p id="msg" style="font-size:22px">Tap ROLL!</p>
-<div style="font-size:80px">
-<span id="yd">🎲</span> VS <span id="cd">🎲</span>
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dev Dice Game</title></head>
+<body style="background:#0a0a0a;color:#00ff00;font-family:monospace;padding:15px;max-width:400px;margin:auto;text-align:center">
+<h1>🎲 DEV DICE GAME</h1>
+<p>Score: You <span id="u">0</span> - <span id="c">0</span> Computer</p>
+<div style="display:flex;justify-content:center;gap:20px">
+<div><p>You</p><p id="yd" style="font-size:60px">🎲</p></div>
+<div><p>Computer</p><p id="cd" style="font-size:60px">🎲</p></div>
 </div>
-<button onclick="roll()" style="padding:20px 40px;font-size:22px;border-radius:20px;border:none;background:#ffd700;font-weight:bold">🎲 ROLL!</button>
-<br><br><button onclick="location.reload()" style="padding:12px 25px;border-radius:20px;border:none;background:#00e5a0;font-weight:bold">🔄 PLAY AGAIN</button>
-<br><br><a href="index.html" style="color:#fff">⬅️ Back</a>
+<p id="res" style="font-size:22px;background:#111;padding:20px;border-radius:15px">Press ROLL!</p>
+<button onclick="roll()" style="padding:15px 40px;border-radius:15px;background:#00ff00;border:none;font-weight:bold;font-size:18px">ROLL 🎲</button>
+<br><br><a href="index.html" style="color:#00ff00">⬅️ All Apps</a>
 <script>
-let ys=0,cs=0;
-let dice=['⚀','⚁','⚂','⚃','⚄','⚅'];
-function beep(f){let a=new (window.AudioContext||window.webkitAudioContext)();let o=a.createOscillator();o.frequency.value=f;o.connect(a.destination);o.start();o.stop(a.currentTime+0.2);}
-function roll(){beep(500);let y=Math.floor(Math.random()*6);let c=Math.floor(Math.random()*6);
-document.getElementById('yd').textContent=dice[y];
-document.getElementById('cd').textContent=dice[c];
-if(y>c){ys++;beep(900);document.getElementById('msg').textContent='You win this round! 🎉';}
-else if(c>y){cs++;beep(200);document.getElementById('msg').textContent='Computer win this round 😤';}
-else{document.getElementById('msg').textContent='Draw! Roll again!';}
-document.getElementById('ys').textContent=ys;
-document.getElementById('cs').textContent=cs;
-if(ys>=5){beep(1000);alert('YOU WIN THE BATTLE! 🏆');}
-if(cs>=5){beep(150);alert('Computer win! Try again!');}}
-</script></body></html>
+let u=0,c=0;let d=['⚀','⚁','⚂','⚃','⚄','⚅'];
+function roll(){let y=Math.floor(Math.random()*6);let co=Math.floor(Math.random()*6);document.getElementById('yd').innerText=d[y];document.getElementById('cd').innerText=d[co];let r="";if(y>co){r="YOU WIN! 🏆";u++}else if(y<co){r="YOU LOSE! 😢";c++}else{r="DRAW! 🤝"}document.getElementById('res').innerText=r;document.getElementById('u').innerText=u;document.getElementById('c').innerText=c;}
+</script>
+</body></html>
