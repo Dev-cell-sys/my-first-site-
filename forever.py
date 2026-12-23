@@ -1,0 +1,9 @@
+import pathlib
+p=pathlib.Path("index.html")
+t=p.read_text()
+box='<div style="background:linear-gradient(180deg,#FFD700,#FF6B00);color:#000;border-radius:20px;padding:20px;margin:15px;text-align:center;border:5px solid #fff"><h2>👑 KING FOREVER - ETERNAL CROWN! 👑</h2><div id="crownStage" style="font-size:80px">👑</div><p id="foreverText">Are you ready to become KING FOREVER?</p><button id="crownBtn" onclick="crownKing()" style="background:#000;color:#FFD700;border:none;padding:15px 30px;border-radius:15px;font-weight:bold;font-size:18px">👑 CROWN ME FOREVER!</button><p id="foreverMsg" style="font-weight:bold;margin-top:10px;font-size:16px"></p><div id="confetti" style="font-size:30px"></div></div>'
+script='<script>function crownKing(){let name=prompt("Enter your KING NAME for Eternity:");if(!name)return;let c=parseInt(localStorage.getItem("coins")||0)+1000;localStorage.setItem("coins",c);localStorage.setItem("foreverKing",name);document.getElementById("crownStage").textContent="👑✨";document.getElementById("foreverText").innerHTML="<b>"+name+" - KING FOREVER!</b><br>From today, your name go live for Empire History!";document.getElementById("foreverMsg").textContent="🎉🎉🎉 CROWNED! +1000 Coins! You be ETERNAL KING! 🎉🎉🎉";document.getElementById("confetti").textContent="🎊🎉👑🎊🎉👑🎊🎉";document.getElementById("crownBtn").textContent="👑 YOU BE KING FOREVER! 👑";let msgs=["EMPIRE 10.0 COMPLETE!","YOU BE LEGEND!","KING FOREVER!"];let i=0;setInterval(()=>{document.getElementById("foreverText").innerHTML="<b>"+name+" - "+msgs[i%3]+"</b>";i++;},2000);}let fk=localStorage.getItem("foreverKing");if(fk){document.getElementById("foreverText").innerHTML="<b>"+fk+" - KING FOREVER! 👑</b>";document.getElementById("crownBtn").textContent="👑 YOU BE KING FOREVER! 👑";document.getElementById("confetti").textContent="🎊🎉👑🎊🎉";}</script>'
+if "KING FOREVER" not in t:
+    t=t.replace("</body>",box+script+"</body>")
+    p.write_text(t)
+print("Forever Added!")
