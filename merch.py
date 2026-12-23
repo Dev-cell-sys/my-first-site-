@@ -1,0 +1,9 @@
+import pathlib
+p=pathlib.Path("index.html")
+t=p.read_text()
+box='<div style="background:#fff;color:#000;border-radius:15px;padding:15px;margin:15px;text-align:center"><h3>👕 EMPIRE MERCH - REAL CLOTHES!</h3><p>Wear the Empire! 👑</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div style="border:2px solid #000;border-radius:10px;padding:10px"><p style="font-size:30px">👕</p><b>Empire T-Shirt</b><p>₦5,000</p><button onclick="buyMerch(\'Empire T-Shirt - 5000 Naira\')" style="background:#000;color:#FFD700;border:none;padding:8px 15px;border-radius:10px;font-weight:bold">ORDER</button></div><div style="border:2px solid #000;border-radius:10px;padding:10px"><p style="font-size:30px">🧢</p><b>Empire Cap</b><p>₦3,000</p><button onclick="buyMerch(\'Empire Cap - 3000 Naira\')" style="background:#000;color:#FFD700;border:none;padding:8px 15px;border-radius:10px;font-weight:bold">ORDER</button></div><div style="border:2px solid #000;border-radius:10px;padding:10px"><p style="font-size:30px">🏷️</p><b>Empire Sticker</b><p>₦500</p><button onclick="buyMerch(\'Empire Sticker - 500 Naira\')" style="background:#000;color:#FFD700;border:none;padding:8px 15px;border-radius:10px;font-weight:bold">ORDER</button></div><div style="border:2px solid #000;border-radius:10px;padding:10px"><p style="font-size:30px">👑</p><b>Empire Hoodie</b><p>₦8,000</p><button onclick="buyMerch(\'Empire Hoodie - 8000 Naira\')" style="background:#000;color:#FFD700;border:none;padding:8px 15px;border-radius:10px;font-weight:bold">ORDER</button></div></div></div>'
+script='<script>function buyMerch(item){window.open("https://wa.me/2348132036986?text=Hello%20Dev,%20I%20want%20to%20order%20"+encodeURIComponent(item),"_blank");}</script>'
+if "EMPIRE MERCH" not in t:
+    t=t.replace("</body>",box+script+"</body>")
+    p.write_text(t)
+print("Merch Added!")
