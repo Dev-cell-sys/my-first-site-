@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Naija Slang Quiz</title></head>
+<body style="background:#0a0a0a;color:#00ff00;font-family:monospace;padding:15px;max-width:450px;margin:auto;text-align:center">
+<h1>🇳🇬 NAIJA SLANG QUIZ</h1>
+<p>Score: <span id="s">0</span>/5</p>
+<div id="q" style="background:#111;padding:20px;border-radius:15px;text-align:left"></div>
+<br><a href="index.html" style="color:#00ff00">⬅️ All Apps</a>
+<script>
+let qs=[["Wetin be 'Sapa'?","Broke / No money","Soup","Dance","Broke / No money"],["Wetin be 'Japa'?","Sleep","Run comot Naija","Eat","Run comot Naija"],["Wetin be 'Wahala'?","Trouble","Water","Food","Trouble"],["Wetin be 'Odogwu'?","Big man / Boss","Dog","Small boy","Big man / Boss"],["Wetin be 'Shey you dey whine me?'","You dey joke me?","You dey dance?","You dey cook?","You dey joke me?"]];
+let i=0,score=0;show();
+function show(){if(i>=qs.length){document.getElementById('q').innerHTML="<h2>Done! "+score+"/5</h2><p>"+(score>=4?"YOU BE REAL NAIJA! 🇳🇬🏆":"You be oyibo 😂")+"</p><button onclick='location.reload()' style='padding:12px 25px;background:#00ff00;border:none;border-radius:10px;font-weight:bold'>PLAY AGAIN</button>";return}let q=qs[i];let h="<h3>Q"+(i+1)+": "+q[0]+"</h3>";for(let j=1;j<=3;j++){h+="<button onclick=\"ans('"+q[j]+"')\" style='display:block;width:100%;padding:12px;margin:5px;border-radius:10px;background:#222;color:#fff;border:1px solid #333;text-align:left'>"+q[j]+"</button>"}document.getElementById('q').innerHTML=h}
+function ans(a){if(a==qs[i][4]){score++;document.getElementById('s').innerText=score;alert("Correct! ✅")}else{alert("Wrong! Na: "+qs[i][4])}i++;show()}
+</script>
+</body></html>
