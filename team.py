@@ -1,0 +1,9 @@
+import pathlib
+p=pathlib.Path("index.html")
+t=p.read_text()
+box='<div style="background:linear-gradient(90deg,#8E2DE2,#4A00E0);color:#fff;border-radius:15px;padding:15px;margin:15px;text-align:center"><h3>🤝 EMPIRE TEAM - HIRE YOUR SQUAD!</h3><p>Make your friend Admin, Mod or Helper!</p><input id="teamName" placeholder="Friend Name..." style="padding:10px;border-radius:10px;border:none;width:80%;margin:3px"><select id="teamRole" style="padding:10px;border-radius:10px;width:85%;margin:3px"><option>🛡️ Mod - Fit Ban Bad Players</option><option>👑 Admin - Fit Do Everything</option><option>🤝 Helper - Fit Help New Players</option><option>🎨 Designer - Fit Make Empire Fine</option></select><button onclick="hireTeam()" style="background:#FFD700;color:#000;border:none;padding:10px 20px;border-radius:10px;font-weight:bold;margin-top:5px">HIRE NOW! 🤝</button><p id="teamMsg" style="font-weight:bold;margin-top:8px"></p><div id="teamList" style="background:rgba(255,255,255,0.2);border-radius:10px;padding:10px;margin-top:10px;text-align:left"></div></div>'
+script='<script>function hireTeam(){let n=document.getElementById("teamName").value;let r=document.getElementById("teamRole").value;if(!n){document.getElementById("teamMsg").textContent="Put friend name!";return;}let team=JSON.parse(localStorage.getItem("empireTeam")||"[]");team.push(n+" - "+r);localStorage.setItem("empireTeam",JSON.stringify(team));showTeam();document.getElementById("teamMsg").textContent=n+" hired as "+r+"! 🎉";}function showTeam(){let team=JSON.parse(localStorage.getItem("empireTeam")||"[]");let el=document.getElementById("teamList");if(el){el.innerHTML="<b>👑 YOUR TEAM:</b><br>"+(team.length?team.join("<br>"):"No team yet - Hire your first friend!");}}showTeam();</script>'
+if "EMPIRE TEAM" not in t:
+    t=t.replace("</body>",box+script+"</body>")
+    p.write_text(t)
+print("Team Added!")
