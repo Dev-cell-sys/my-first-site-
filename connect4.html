@@ -1,0 +1,14 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dev Connect 4</title></head>
+<body style="background:#0a0a0a;color:#00ff00;font-family:monospace;padding:15px;max-width:420px;margin:auto;text-align:center">
+<h1>🔴🟡 CONNECT 4</h1>
+<p id="msg" style="background:#111;padding:12px;border-radius:10px">Your turn! You be 🔴</p>
+<div id="board" style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px;background:#0000ff;padding:10px;border-radius:15px"></div>
+<br><button onclick="location.reload()" style="padding:12px 25px;border-radius:10px;background:#00ff00;border:none;font-weight:bold">PLAY AGAIN</button>
+<br><br><a href="index.html" style="color:#00ff00">⬅️ All Apps</a>
+<script>
+let b=Array(42).fill('');let over=false;let board=document.getElementById('board');
+for(let i=0;i<42;i++){let d=document.createElement('div');d.style.cssText='height:45px;background:#0a0a0a;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px';d.innerText='⚪';d.onclick=()=>drop(i%7);board.appendChild(d)}
+function drop(col){if(over)return;for(let r=5;r>=0;r--){let idx=r*7+col;if(!b[idx]){b[idx]='🔴';board.children[idx].innerText='🔴';if(win('🔴')){document.getElementById('msg').innerText='YOU WIN! 🏆';over=true;return}let empty=[];for(let c=0;c<7;c++){for(let rr=5;rr>=0;rr--){if(!b[rr*7+c]){empty.push(c);break}}}if(!empty.length){document.getElementById('msg').innerText='DRAW! 🤝';over=true;return}let cc=empty[Math.floor(Math.random()*empty.length)];for(let rr=5;rr>=0;rr--){let id2=rr*7+cc;if(!b[id2]){b[id2]='🟡';board.children[id2].innerText='🟡';if(win('🟡')){document.getElementById('msg').innerText='COMPUTER WIN! 😢';over=true}break}}return}}}
+function win(p){for(let r=0;r<6;r++)for(let c=0;c<7;c++){let i=r*7+c;if(b[i]==p&&c<=3&&b[i+1]==p&&b[i+2]==p&&b[i+3]==p)return true;if(b[i]==p&&r<=2&&b[i+7]==p&&b[i+14]==p&&b[i+21]==p)return true;if(b[i]==p&&c<=3&&r<=2&&b[i+8]==p&&b[i+16]==p&&b[i+24]==p)return true;if(b[i]==p&&c>=3&&r<=2&&b[i+6]==p&&b[i+12]==p&&b[i+18]==p)return true}return false}
+</script>
+</body></html>
