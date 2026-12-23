@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dev Typing Speed</title></head>
+<body style="background:#0a0a0a;color:#00ff00;font-family:monospace;padding:15px;max-width:450px;margin:auto;text-align:center">
+<h1>⌨️ TYPING SPEED</h1>
+<p id="word" style="font-size:30px;background:#111;padding:20px;border-radius:15px">Press START</p>
+<input id="inp" placeholder="Type word here" style="padding:15px;border-radius:15px;background:#222;color:#fff;border:1px solid #00ff00;width:80%;font-size:16px">
+<p>Score: <span id="s">0</span> | Time: <span id="t">30</span>s</p>
+<button onclick="start()" style="padding:15px 30px;border-radius:15px;background:#00ff00;border:none;font-weight:bold">START ⌨️</button>
+<br><br><a href="index.html" style="color:#00ff00">⬅️ All Apps</a>
+<script>
+let words=["hacker","dev","naija","bauchi","computer","phone","game","code","python","money","lagos","abuja"];let cur="",score=0,time=30,playing=false;
+document.getElementById('inp').addEventListener('input',function(){if(playing&&this.value==cur){score++;document.getElementById('s').innerText=score;this.value='';next()}});
+function next(){cur=words[Math.floor(Math.random()*words.length)];document.getElementById('word').innerText=cur}
+function start(){if(playing)return;score=0;time=30;playing=true;document.getElementById('s').innerText=0;next();let tm=setInterval(()=>{time--;document.getElementById('t').innerText=time;if(time<=0){clearInterval(tm);playing=false;alert('Done! You type '+score+' words! 🔥')}},1000)}
+</script>
+</body></html>
