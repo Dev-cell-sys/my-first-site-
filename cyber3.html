@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>White Hat Lab</title></head>
+<body style="background:#0a0a0a;color:#00ff00;font-family:monospace;padding:15px;max-width:500px;margin:auto;text-align:center">
+<h1>🛡️ WHITE HAT LAB</h1><p>Learn to PROTECT - Not to Destroy!</p>
+<p>🏆 XP: <b id="xp">0</b></p>
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+<button onclick="show('road')" style="padding:12px;border-radius:10px;border:1px solid #00ff00;background:#111;color:#00ff00;font-weight:bold">🗺️ ROADMAP</button>
+<button onclick="show('pass')" style="padding:12px;border-radius:10px;border:1px solid #00ff00;background:#111;color:#00ff00;font-weight:bold">🔐 PASSWORD DEFENSE</button>
+<button onclick="show('phish')" style="padding:12px;border-radius:10px;border:1px solid #00ff00;background:#111;color:#00ff00;font-weight:bold">🎣 PHISHING SPOT</button>
+</div><br>
+<div id="box" style="background:#111;border:1px solid #00ff00;padding:20px;border-radius:15px;text-align:left">
+<h2>White Hat = LEGAL Hacker! ✅</h2><p>> Companies pay you to FIND bug, then FIX am!</p><p>> Black Hat = Thief, go prison ❌</p><p>> You na White Hat! Pick lab!</p>
+</div><br><a href="index.html" style="color:#00ff00">⬅️ All Apps</a>
+<script>
+let xp=0;function addXP(n){xp+=n;document.getElementById('xp').innerText=xp;}
+function show(s){let b=document.getElementById('box');
+if(s=='road'){b.innerHTML='<h2>🗺️ HOW TO BECOME ETHICAL HACKER</h2><p><b>Step 1:</b> Learn Computer Basics (1 month)</p><p><b>Step 2:</b> Learn Networking + Linux (2 months)</p><p><b>Step 3:</b> Learn HTML / Python (2 months)</p><p><b>Step 4:</b> Practice LEGAL on TryHackMe.com / HackTheBox - FREE!</p><p><b>Step 5:</b> Get Certificate - CEH / CompTIA Security+</p><p><b>Step 6:</b> Apply Bug Bounty - Google, Facebook go pay you for finding bug!</p><p>Salary: N300k - N1M per month in Nigeria!</p><button onclick="addXP(50);document.getElementById(\'m\').innerText=\'✅ +50 XP! Roadmap saved!\'" style="padding:12px;border-radius:10px;border:none;background:#00ff00;font-weight:bold">I Go Follow Am! +50 XP</button><p id="m"></p>';}
+if(s=='pass'){b.innerHTML='<h2>🔐 PASSWORD DEFENSE</h2><p>Type password to test:</p><input id="pw" onkeyup="checkPw()" placeholder="Try password" style="width:100%;padding:12px;border-radius:10px;background:#000;color:#00ff00;border:1px solid #00ff00;box-sizing:border-box"><p id="r"></p><p>💡 Use 2FA! Even if hacker get password, 2FA go block am!</p>';}
+if(s=='phish'){b.innerHTML='<h2>🎣 SPOT PHISHING!</h2><p>SMS: "You win N500k! Click bit.ly/win-now"</p><p>Real or Scam?</p><button onclick="document.getElementById(\'m\').innerText=\'✅ CORRECT! +30 XP! Free money + short link = SCAM!\';addXP(30)" style="width:100%;padding:12px;margin:5px;border-radius:10px;border:none;background:#f44336;color:#fff">🎣 SCAM!</button><button onclick="document.getElementById(\'m\').innerText=\'❌ Wrong! Nobody go dash you N500k for free!\'" style="width:100%;padding:12px;margin:5px;border-radius:10px;border:none;background:#4caf50;color:#fff">✅ Real</button><p id="m"></p>';}
+}
+function checkPw(){let p=document.getElementById('pw').value;let s='';if(p.length<6)s='❌ WEAK - Hacker go crack am in 1 min!';else if(p.length<10)s='⚠️ MEDIUM - Add number + symbol!';else s='✅ STRONG! +20 XP';document.getElementById('r').innerText=s;if(s.includes('STRONG'))addXP(20);}
+</script></body></html>
