@@ -1,24 +1,13 @@
-<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quiz App</title><style>body{background:#111;color:#fff;font-family:sans-serif;text-align:center;padding:20px} .box{background:#222;padding:20px;border-radius:15px;max-width:500px;margin:auto} button{display:block;width:100%;margin:8px 0;padding:12px;border:none;border-radius:10px;font-size:16px} .opt{background:#333;color:#fff} .next{background:#00e5a0;font-weight:bold} a{color:#00e5a0}</style></head><body>
-<h1>🧠 Quiz App</h1><a href="index.html">← Back</a><br><br>
-<div class="box"><p id="q">Loading...</p><div id="opts"></div><p id="score">Score: 0</p><p id="msg"></p><button class="next" onclick="nextQ()">Next ➡️</button><button class="next" onclick="restart()">Restart 🔄</button></div>
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dev Hacker Quiz</title></head>
+<body style="background:#0a0a0a;color:#00ff00;font-family:monospace;padding:15px;max-width:450px;margin:auto;text-align:center">
+<h1>🧠 HACKER QUIZ</h1>
+<p>Score: <span id="s">0</span>/5</p>
+<div id="q" style="background:#111;padding:20px;border-radius:15px;text-align:left"></div>
+<br><a href="index.html" style="color:#00ff00">⬅️ All Apps</a>
 <script>
-const qs=[
-{q:"Wetin be capital of Nigeria?",o:["Lagos","Bauchi","Kano","Port Harcourt"],a:1},
-{q:"2 + 2 x 2 = ?",o:["6","8","4","10"],a:0},
-{q:"Which planet is called Red Planet?",o:["Venus","Mars","Jupiter","Saturn"],a:1},
-{q:"How many colours dey for rainbow?",o:["5","6","7","8"],a:2},
-{q:"Which animal is fastest?",o:["Cheetah","Lion","Horse","Eagle"],a:0},
-{q:"How many days dey for December?",o:["30","31","29","28"],a:1},
-{q:"What is the fastest means of getting to Lagos?",o:["Car","Bus","Aeroplane","Bicycle"],a:2},
-{q:"I have a head but no brain, what am I?",o:["Coin","Nail","Pin","Matchstick"],a:1}
-];
-let idx=0,score=0,answered=false;
-function showQ(){answered=false;document.getElementById('msg').textContent='';let qq=qs[idx];document.getElementById('q').textContent=(idx+1)+'. '+qq.q;let d=document.getElementById('opts');d.innerHTML='';qq.o.forEach((op,i)=>{let b=document.createElement('button');b.className='opt';b.textContent=op;b.onclick=()=>check(i,b);d.appendChild(b)});document.getElementById('score').textContent='Score: '+score+' / '+qs.length;}
-function check(i,b){if(answered)return;answered=true;if(i===qs[idx].a){score++;b.style.background='green';document.getElementById('msg').textContent='Correct! ✅';}else{b.style.background='red';document.getElementById('msg').textContent='Wrong! ❌ Correct na: '+qs[idx].o[qs[idx].a];}document.getElementById('score').textContent='Score: '+score+' / '+qs.length;}
-function nextQ(){idx++;if(idx>=qs.length){document.getElementById('msg').textContent='Finish! Your Score: '+score+' / '+qs.length;document.getElementById('q').textContent='Done! 🎉';document.getElementById('opts').innerHTML='';return;}showQ();}
-function restart(){idx=0;score=0;showQ();}
-showQ();
-</script><script>
-document.addEventListener('click',function(){try{let a=new (window.AudioContext||window.webkitAudioContext)();let o=a.createOscillator();o.frequency.value=600;o.connect(a.destination);o.start();o.stop(a.currentTime+0.1);}catch(e){}});
+let qs=[["Wetin be strong password?","123456","Dev@2026!Strong","password","Dev@2026!Strong"],["Wetin be phishing?","Fishing for fish","Fake link to steal password","Cooking","Fake link to steal password"],["Wetin hacker dey use Termux for?","Play music","Learn Linux & Hacking","Watch film","Learn Linux & Hacking"],["Wetin be 2FA?","Two Facebook Accounts","Extra security code","Two phones","Extra security code"],["Wetin be White Hat Hacker?","Bad hacker","Good hacker wey protect people","Hat seller","Good hacker wey protect people"]];
+let i=0,score=0;show();
+function show(){if(i>=qs.length){document.getElementById('q').innerHTML="<h2>Done! Score: "+score+"/5</h2><p>"+(score>=4?"YOU BE HACKER! 🏆":"Keep learning! 💪")+"</p><button onclick='location.reload()' style='padding:12px 25px;background:#00ff00;border:none;border-radius:10px;font-weight:bold'>PLAY AGAIN</button>";return}let q=qs[i];let h="<h3>Q"+(i+1)+": "+q[0]+"</h3>";for(let j=1;j<=3;j++){h+="<button onclick=\"ans('"+q[j]+"')\" style='display:block;width:100%;padding:12px;margin:5px;border-radius:10px;background:#222;color:#fff;border:1px solid #333;text-align:left'>"+q[j]+"</button>"}document.getElementById('q').innerHTML=h}
+function ans(a){if(a==qs[i][4]){score++;document.getElementById('s').innerText=score;alert("Correct! ✅")}else{alert("Wrong! Correct na: "+qs[i][4])}i++;show()}
 </script>
 </body></html>
