@@ -1,0 +1,12 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dev Find Emoji</title></head>
+<body style="background:#0a0a0a;color:#00ff00;font-family:monospace;padding:15px;max-width:450px;margin:auto;text-align:center">
+<h1>👀 FIND THE EMOJI</h1>
+<p>Find the DIFFERENT emoji!</p>
+<p>Level: <span id="lvl">1</span> | Score: <span id="s">0</span></p>
+<div id="grid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;background:#111;padding:15px;border-radius:15px"></div>
+<br><a href="index.html" style="color:#00ff00">⬅️ Dev Empire</a>
+<script>
+let lvl=1,score=0;play();
+function play(){let grid=document.getElementById('grid');grid.innerHTML='';let diff=Math.floor(Math.random()*25);let emojis=['🍎','⚽','🐱','🚀','🍕','🎮'];let base=emojis[Math.floor(Math.random()*emojis.length)];let diffEmoji=base=='🍎'?'🍏':base=='⚽'?'🏀':base=='🐱'?'🐶':base=='🚀'?'🛸':base=='🍕'?'🍔':'🎲';for(let i=0;i<25;i++){let b=document.createElement('button');b.style.cssText='padding:12px;font-size:22px;border-radius:10px;background:#222;border:1px solid #333';b.innerText=i==diff?diffEmoji:base;b.onclick=()=>{if(i==diff){score+=10;lvl++;document.getElementById('s').innerText=score;document.getElementById('lvl').innerText=lvl;alert('Sharp eye! 👀 +10');play()}else{alert('Wrong! Try again!')}};grid.appendChild(b)}}
+</script>
+</body></html>
