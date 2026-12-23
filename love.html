@@ -1,0 +1,12 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dev Love Calculator</title></head>
+<body style="background:#0a0a0a;color:#ff69b4;font-family:monospace;padding:15px;max-width:400px;margin:auto;text-align:center">
+<h1>❤️ LOVE CALCULATOR</h1>
+<p>Your Name:</p><input id="n1" placeholder="Your name" style="padding:15px;border-radius:15px;background:#222;color:#fff;border:1px solid #ff69b4;width:80%">
+<p>Crush Name:</p><input id="n2" placeholder="Crush name" style="padding:15px;border-radius:15px;background:#222;color:#fff;border:1px solid #ff69b4;width:80%">
+<br><br><button onclick="calc()" style="padding:15px 30px;border-radius:15px;background:#ff69b4;border:none;font-weight:bold;color:white">CALCULATE ❤️</button>
+<p id="r" style="background:#111;padding:20px;border-radius:15px;font-size:20px">Love % go show here</p>
+<br><a href="index.html" style="color:#ff69b4">⬅️ All Apps</a>
+<script>
+function calc(){let a=document.getElementById('n1').value;let b=document.getElementById('n2').value;if(!a||!b){alert('Enter both names!');return}let s=(a+b).length;let pct=(s*17+42)%101;let msg=pct>80?"TRUE LOVE! 💍":pct>60?"Strong Love! ❤️":pct>40?"Small Love 😊":"Friendzone 😂";document.getElementById('r').innerHTML=a+" + "+b+" = <b>"+pct+"%</b><br>"+msg}
+</script>
+</body></html>
