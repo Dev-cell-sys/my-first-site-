@@ -1,37 +1,11 @@
-<html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>To-Do</title>
-<style>body{background:#0a0a0a;color:white;text-align:center;font-family:sans-serif;padding:20px}input{padding:12px;margin:5px;border-radius:10px;border:none;width:70%;font-size:16px}button{padding:12px 15px;border-radius:10px;border:none;cursor:pointer;font-weight:bold}.task{background:#1e1e1e;padding:15px;border-radius:15px;margin:10px;text-align:left;display:flex;justify-content:space-between;align-items:center}.done{opacity:0.5;text-decoration:line-through}</style></head>
-<body>
-<h1>📝 My To-Do</h1>
-<a href="index.html" style="color:#00ffcc;">⬅ Back</a>
-<br><br>
-<input id="taskInput" placeholder="Wetin you wan do today?">
-<button onclick="addTask()" style="background:#00ffcc;">Add +</button>
-<br><p id="progress"></p>
-<div id="list"></div>
-<button onclick="clearDone()" style="background:#ff4444;color:white;margin-top:10px;">Clear Done</button>
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dev To-Do</title></head>
+<body style="background:#0a0a0a;color:#00ff00;font-family:monospace;padding:15px;max-width:400px;margin:auto;text-align:center">
+<h1>✅ DEV TO-DO APP</h1>
+<input id="t" placeholder="New task..." style="padding:12px;width:70%;border-radius:10px;border:1px solid #00ff00;background:#111;color:#fff">
+<button onclick="add()" style="padding:12px;border-radius:10px;background:#00ff00;border:none;font-weight:bold">ADD</button>
+<div id="list" style="text-align:left;margin-top:20px"></div>
+<br><a href="index.html" style="color:#00ff00">⬅️ All Apps</a>
 <script>
-let tasks=JSON.parse(localStorage.getItem('todos')||'[]');
-function show(){
-let html='';
-tasks.forEach((t,i)=>{
-html+='<div class="task '+(t.done?'done':'')+'"><span onclick="toggle('+i+')" style="cursor:pointer;">'+(t.done?'✅ ':'⬜ ')+t.text+'</span><button onclick="del('+i+')" style="background:#ff4444;color:white;">❌</button></div>';
-});
-document.getElementById('list').innerHTML=html||'<p>No task yet. Add one!</p>';
-let done=tasks.filter(t=>t.done).length;
-document.getElementById('progress').textContent=tasks.length?done+' / '+tasks.length+' done 🎉':'';
-}
-function addTask(){
-let v=document.getElementById('taskInput').value.trim();
-if(!v) return alert('Type task first!');
-tasks.unshift({text:v,done:false}); localStorage.setItem('todos',JSON.stringify(tasks));
-document.getElementById('taskInput').value=''; show();
-}
-function toggle(i){tasks[i].done=!tasks[i].done; localStorage.setItem('todos',JSON.stringify(tasks)); show();}
-function del(i){tasks.splice(i,1); localStorage.setItem('todos',JSON.stringify(tasks)); show();}
-function clearDone(){tasks=tasks.filter(t=>!t.done); localStorage.setItem('todos',JSON.stringify(tasks)); show();}
-show();
-</script>
-<script>
-document.addEventListener('click',function(){try{let a=new (window.AudioContext||window.webkitAudioContext)();let o=a.createOscillator();o.frequency.value=600;o.connect(a.destination);o.start();o.stop(a.currentTime+0.1);}catch(e){}});
+function add(){let v=document.getElementById('t').value; if(!v) return; let d=document.createElement('div'); d.style.cssText='background:#111;padding:12px;margin:5px;border-radius:10px;border:1px solid #333'; d.innerHTML='✅ '+v+' <button onclick="this.parentElement.remove()" style="float:right;background:red;color:white;border:none;border-radius:5px;padding:5px">X</button>'; document.getElementById('list').appendChild(d); document.getElementById('t').value='';}
 </script>
 </body></html>
