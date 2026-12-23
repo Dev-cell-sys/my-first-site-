@@ -1,23 +1,21 @@
-<!DOCTYPE html><html><head>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Simon Says</title></head>
-<body style="background:#111;color:#fff;text-align:center;font-family:sans-serif;padding:20px">
-<h1>🎵 SIMON SAYS</h1>
-<p>Level: <span id="lv">0</span> | Watch, then repeat!</p>
-<p id="msg" style="font-size:20px">Press START</p>
-<div style="display:grid;grid-template-columns:repeat(2,110px);gap:12px;justify-content:center;margin:20px">
-<button id="b0" onclick="tap(0)" style="width:110px;height:110px;border-radius:20px;background:#00cc44;font-size:30px">🟢</button>
-<button id="b1" onclick="tap(1)" style="width:110px;height:110px;border-radius:20px;background:#cc2222;font-size:30px">🔴</button>
-<button id="b2" onclick="tap(2)" style="width:110px;height:110px;border-radius:20px;background:#2266cc;font-size:30px">🔵</button>
-<button id="b3" onclick="tap(3)" style="width:110px;height:110px;border-radius:20px;background:#cccc22;font-size:30px">🟡</button>
-</div>
-<button onclick="start()" style="padding:15px 30px;border-radius:20px;border:none;background:#00e5a0;font-weight:bold;font-size:18px">▶️ START</button>
-<br><br><a href="index.html" style="color:#fff">⬅️ Back</a>
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dev Simon Says</title></head>
+<body style="background:#0a0a0a;color:#00ff00;font-family:monospace;padding:15px;max-width:400px;margin:auto;text-align:center">
+<h1>🎨 SIMON SAYS</h1>
+<p id="msg">Press START, watch colors, repeat am!</p>
+<p>Level: <span id="lvl">0</span></p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:300px;margin:auto">
+<button onclick="press(0)" id="c0" style="height:100px;border-radius:20px;background:red;border:none"></button>
+<button onclick="press(1)" id="c1" style="height:100px;border-radius:20px;background:blue;border:none"></button>
+<button onclick="press(2)" id="c2" style="height:100px;border-radius:20px;background:green;border:none"></button>
+<button onclick="press(3)" id="c3" style="height:100px;border-radius:20px;background:yellow;border:none"></button>
+</div><br>
+<button onclick="start()" style="padding:15px 30px;border-radius:15px;background:#00ff00;border:none;font-weight:bold">START ▶️</button>
+<br><br><a href="index.html" style="color:#00ff00">⬅️ All Apps</a>
 <script>
-let seq=[], idx=0, playing=false;
-let cols=['#00cc44','#cc2222','#2266cc','#cccc22'];
-function flash(i){let b=document.getElementById('b'+i);b.style.opacity='0.3';setTimeout(()=>b.style.opacity='1',300);}
-function start(){seq=[];next();}
-function next(){idx=0;seq.push(Math.floor(Math.random()*4));document.getElementById('lv').textContent=seq.length;document.getElementById('msg').textContent='Watch... 👀';playing=false;seq.forEach((c,i)=>setTimeout(()=>flash(c),500+i*600));setTimeout(()=>{playing=true;document.getElementById('msg').textContent='Your turn! Repeat am!';},500+seq.length*600);}
-function tap(i){if(!playing)return;flash(i);if(i===seq[idx]){idx++;if(idx===seq.length){document.getElementById('msg').textContent='Correct! Next level! 🎉';setTimeout(next,800);}}else{document.getElementById('msg').textContent='Wrong! Game Over! Level: '+seq.length+' 😤';playing=false;}}
-</script></body></html>
+let seq=[],user=[],playing=false,colors=["red","blue","green","yellow"];
+function start(){seq=[];user=[];playing=true;nextRound()}
+function nextRound(){user=[];seq.push(Math.floor(Math.random()*4));document.getElementById('lvl').innerText=seq.length;document.getElementById('msg').innerText='Watch...';let i=0;let iv=setInterval(()=>{flash(seq[i]);i++;if(i>=seq.length){clearInterval(iv);document.getElementById('msg').innerText='Your turn! Repeat am!'}},600)}
+function flash(n){let b=document.getElementById('c'+n);let old=b.style.opacity;b.style.opacity='0.3';setTimeout(()=>{b.style.opacity='1'},300)}
+function press(n){if(!playing)return;flash(n);user.push(n);if(user[user.length-1]!=seq[user.length-1]){document.getElementById('msg').innerText='WRONG! Game Over 😢 Level: '+seq.length;playing=false;return}if(user.length==seq.length){document.getElementById('msg').innerText='Correct! Next level...';setTimeout(nextRound,800)}}
+</script>
+</body></html>
