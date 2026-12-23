@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dev Age Calculator</title></head>
+<body style="background:#0a0a0a;color:#00ff00;font-family:monospace;padding:15px;max-width:400px;margin:auto;text-align:center">
+<h1>🎂 AGE CALCULATOR</h1>
+<p>Enter your Birthday:</p>
+<input type="date" id="d" style="padding:15px;border-radius:15px;background:#222;color:#fff;border:1px solid #00ff00;width:80%;font-size:16px">
+<br><br>
+<button onclick="calc()" style="padding:15px 30px;border-radius:15px;background:#00ff00;border:none;font-weight:bold">CALCULATE 🎂</button>
+<p id="r" style="background:#111;padding:20px;border-radius:15px;font-size:20px">Your age go show here</p>
+<br><a href="index.html" style="color:#00ff00">⬅️ All Apps</a>
+<script>
+function calc(){let d=document.getElementById('d').value;if(!d){alert('Pick date first!');return}let birth=new Date(d);let now=new Date();let age=now.getFullYear()-birth.getFullYear();let m=now.getMonth()-birth.getMonth();if(m<0||(m==0&&now.getDate()<birth.getDate())){age--}let days=Math.floor((now-birth)/(1000*60*60*24));document.getElementById('r').innerHTML="You be <b>"+age+" years old!</b><br>You don live "+days+" days! 🔥"}
+</script>
+</body></html>
