@@ -1,0 +1,27 @@
+<!DOCTYPE html><head><meta charset="UTF-8"></head>
+<body style="background:#111;color:white;text-align:center;font-family:sans-serif">
+<h1>🎰 LUCKY SPIN 🎰</h1>
+<h2>💰 Coins: <span id="c">0</span></h2>
+<div id="wheel" style="font-size:100px">🎰</div>
+<h2 id="result">Spin to win!</h2>
+<button onclick="spin()" style="font-size:25px;padding:15px 30px;background:gold;border:none;border-radius:15px">SPIN - 1000 Coins 🎰</button>
+<br><br><a href="index.html" style="color:cyan;font-size:20px">⬅ Back to Empire</a>
+<script>
+let coins=parseInt(localStorage.getItem("coins")||"0");
+document.getElementById("c").innerText=coins;
+function spin(){
+ if(coins<1000){alert("No coins!");return;}
+ coins-=1000;
+ let prizes=[0,500,1000,5000,10000,50000,100000];
+ let win=prizes[Math.floor(Math.random()*prizes.length)];
+ coins+=win;
+ localStorage.setItem("coins",coins);
+ let u=JSON.parse(localStorage.getItem("devUser")||"{}"); u.coins=coins; localStorage.setItem("devUser",JSON.stringify(u));
+ document.getElementById("c").innerText=coins;
+ document.getElementById("result").innerText= win==0 ? "😭 You lost! Try again!" : "🎉 YOU WON "+win+" COINS!";
+ document.getElementById("wheel").innerText="🎉";
+ setTimeout(()=>{document.getElementById("wheel").innerText="🎰"},1000);
+}
+</script>
+</body>
+
